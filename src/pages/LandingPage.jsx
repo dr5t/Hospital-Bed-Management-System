@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Search, 
   MapPin, 
@@ -13,9 +13,14 @@ import {
   Activity, 
   ShieldCheck, 
   ChevronRight,
-  Stethoscope
+  HeartPulse,
+  Monitor,
+  Calendar,
+  Lock,
+  Globe,
+  Plus
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useScroll, useTransform } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { firebaseService } from '../services/firebaseService';
 
@@ -23,23 +28,30 @@ const LandingPage = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
   const [stats, setStats] = useState({ hospitals: 0, beds: 0, users: 450 });
+  const [hospitals, setHospitals] = useState([]);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [locationQuery, setLocationQuery] = useState('');
+
+  const { scrollYProgress } = useScroll();
+  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
 
   useEffect(() => {
-    // Live stats from Firestore
     const unsubHospitals = firebaseService.getHospitals((data) => {
+      setHospitals(data.filter(h => h.status === 'approved'));
       setStats(prev => ({ ...prev, hospitals: data.length }));
-    });
-    // This is a simplification; in a real app you might have a dedicated stats doc
-    const unsubBeds = firebaseService.getHospitals((hospitals) => {
-      const total = hospitals.reduce((acc, h) => acc + (h.totalBeds || 0), 0);
+      const total = data.reduce((acc, h) => acc + (h.totalBeds || 0), 0);
       setStats(prev => ({ ...prev, beds: total }));
     });
 
-    return () => {
-      unsubHospitals();
-      unsubBeds();
-    };
+    return () => unsubHospitals();
   }, []);
+
+  const filteredHospitals = useMemo(() => {
+    return hospitals.filter(h => 
+      h.name.toLowerCase().includes(searchQuery.toLowerCase()) &&
+      h.location.toLowerCase().includes(locationQuery.toLowerCase())
+    ).slice(0, 4);
+  }, [hospitals, searchQuery, locationQuery]);
 
   const toggleTheme = () => {
     setIsDarkMode(!isDarkMode);
@@ -47,42 +59,49 @@ const LandingPage = () => {
   };
 
   const navLinks = [
-    { name: 'Solutions', href: '#' },
-    { name: 'Hospitals', href: '#' },
+    { name: 'For Hospitals', href: '#' },
+    { name: 'Patient Search', href: '#' },
+    { name: 'Global Impact', href: '#' },
     { name: 'Resources', href: '#' },
-    { name: 'Support', href: '#' },
   ];
 
   return (
-    <div className="min-h-screen page-fade-in relative">
+    <div className="min-h-screen page-fade-in relative bg-background selection:bg-primary selection:text-white">
+      {/* Dynamic Activity Ticker */}
+      <div className="ticker-container z-[60] relative">
+        <div className="ticker-content">
+          <span>&bull; LIVE NEWS: CITY GENERAL ADDED 5 ICU BEDS &bull; VERIFIED: MERCY MEDICAL CENTER JOINED THE NETWORK &bull; REAL-TIME DATA ACTIVE &bull; 99% ACCURACY GUARANTEED &bull; EMERGENCY SEARCH SYSTEM OPERATIONAL &bull; 242 NEW BEDS ADDED IN THE LAST HOUR &bull;</span>
+        </div>
+      </div>
+
       <div className="hero-gradient" />
       
       {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 glass px-6 py-4 flex justify-between items-center bg-white/40 dark:bg-black/40">
+      <nav className="fixed top-10 left-1/2 -translate-x-1/2 w-[90%] max-w-7xl z-50 glass px-8 py-4 flex justify-between items-center rounded-full">
         <div className="flex items-center gap-3">
-          <div className="bg-primary p-2.5 rounded-2xl shadow-lg shadow-primary/20">
-            <Hospital className="text-white" size={24} />
+          <div className="bg-text-primary p-2.5 rounded-2xl shadow-xl">
+            <Hospital className="text-background" size={24} />
           </div>
-          <span className="text-2xl font-bold tracking-tight bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-            BedManage
+          <span className="text-2xl font-black tracking-tight text-bolted">
+            BEDMANAGE
           </span>
         </div>
 
         {/* Desktop Menu */}
         <div className="hidden md:flex items-center gap-10">
-          <div className="flex gap-8">
+          <div className="flex gap-10">
             {navLinks.map((link) => (
-              <a key={link.name} href={link.href} className="text-sm text-text-secondary hover:text-primary font-semibold transition-all">
+              <a key={link.name} href={link.href} className="text-xs text-text-secondary hover:text-text-primary uppercase tracking-[0.2em] font-black transition-all">
                 {link.name}
               </a>
             ))}
           </div>
-          <div className="h-6 w-px bg-gray-200 dark:bg-zinc-800" />
+          <div className="h-4 w-px bg-gray-200 dark:bg-zinc-800" />
           <div className="flex items-center gap-4">
-            <button onClick={toggleTheme} className="p-2.5 rounded-2xl hover:bg-white/50 dark:hover:bg-zinc-800/50 transition-all border border-transparent hover:border-glass-border">
+            <button onClick={toggleTheme} className="p-2.5 rounded-2xl hover:bg-white/10 transition-all">
               {isDarkMode ? <Sun size={20} className="text-yellow-500" /> : <Moon size={20} className="text-primary" />}
             </button>
-            <Link to="/login" className="btn-primary px-8">Sign In</Link>
+            <Link to="/login" className="btn-primary !py-3 !px-6 !text-sm">Connect Application</Link>
           </div>
         </div>
 
@@ -93,209 +112,255 @@ const LandingPage = () => {
       </nav>
 
       {/* Hero Section */}
-      <header className="relative pt-40 pb-32 px-6">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+      <header className="relative pt-60 pb-40 px-6">
+        <div className="max-w-7xl mx-auto flex flex-col items-center text-center">
           <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1 }}
+            className="w-full"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-bold mb-8 border border-primary/20">
-              <ShieldCheck size={16} /> Now supporting 500+ Medical Centers
+            <div className="inline-flex items-center gap-3 px-6 py-3 rounded-full bg-white dark:bg-zinc-900 shadow-2xl text-primary text-xs font-black uppercase tracking-[0.2em] mb-12 border border-glass-border">
+              <Plus size={16} /> 1,240+ Hospitals Successfully Verified
             </div>
-            <h1 className="text-6xl lg:text-8xl font-black leading-[1.1] mb-8 text-text-primary">
-              Real-time <span className="text-primary">Life</span> <br />
-               Integration.
+            
+            <h1 className="text-7xl md:text-[10rem] font-serif leading-[0.9] text-text-primary mb-12">
+              Classic Care. <br />
+              <span className="italic font-normal opacity-40">Modern Reach.</span>
             </h1>
-            <p className="text-xl text-text-secondary mb-10 max-w-lg leading-relaxed">
-              Experience the future of healthcare logistics. Instantly locate ICU, Emergency, and Ward beds with live vacancy updates and verified hospital credentials.
+            
+            <p className="text-xl md:text-2xl text-text-secondary mb-16 max-w-3xl mx-auto leading-relaxed font-medium">
+               The digital epicenter for hospital logistics and critical bed management. <br />
+               <span className="text-text-primary font-bold">Fast. Verified. Decisive.</span>
             </p>
-            <div className="flex flex-wrap gap-5">
-              <button className="btn-primary shadow-xl shadow-primary/20 group">
-                Find a Bed Now <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+
+            <div className="flex flex-wrap justify-center gap-8 mb-24">
+              <button className="btn-primary !px-12 !py-6 !text-xl group">
+                Begin Life-Search <ArrowRight size={24} className="group-hover:translate-x-2 transition-transform" />
               </button>
-              <button className="px-8 py-4 glass border-primary/30 text-primary font-bold rounded-2xl hover:bg-primary/10 transition-all">
-                How it Works
+              <button className="px-10 py-6 glass border-glass-border text-text-primary font-black uppercase tracking-[0.1em] text-sm rounded-full hover:bg-white/20 transition-all">
+                The Network Standard
               </button>
             </div>
           </motion.div>
 
           <motion.div 
-             initial={{ opacity: 0, scale: 0.9, rotate: -2 }}
-             animate={{ opacity: 1, scale: 1, rotate: 0 }}
-             transition={{ duration: 1 }}
-             className="relative"
+            style={{ opacity }}
+            className="w-full max-w-6xl relative"
           >
-            <div className="rounded-[3rem] overflow-hidden shadow-[0_40px_100px_-15px_rgba(0,0,0,0.3)] border-[8px] border-white dark:border-zinc-900">
-              <img 
-                src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1000" 
-                alt="Hospital Bed" 
-                className="w-full h-[550px] object-cover"
-              />
-            </div>
-            
-            {/* Achievement Card */}
-            <motion.div 
-              initial={{ x: 50, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.5 }}
-              className="absolute -right-8 top-20 glass p-6 rounded-3xl shadow-2xl flex items-center gap-5 border-l-4 border-secondary max-w-[280px]"
-            >
-              <div className="bg-secondary/20 p-4 rounded-2xl">
-                <Stethoscope className="text-secondary" size={32} />
-              </div>
-              <div>
-                <p className="text-xs font-bold text-text-secondary uppercase tracking-[0.1em]">Verified Accuracy</p>
-                <p className="text-lg font-bold">99.9% Up-time</p>
-              </div>
-            </motion.div>
-
-            {/* Live Counter Card */}
-            <motion.div 
-              initial={{ x: -50, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ delay: 0.7 }}
-              className="absolute -left-10 -bottom-8 glass p-8 rounded-[2.5rem] shadow-2xl flex items-center gap-6 border-b-4 border-primary"
-            >
-              <div className="relative">
-                <div className="bg-primary/20 p-5 rounded-2xl">
-                  <Activity className="text-primary" size={36} />
-                </div>
-                <div className="absolute -top-1 -right-1 w-4 h-4 bg-green-500 rounded-full border-4 border-white animate-pulse" />
-              </div>
-              <div>
-                <p className="text-sm font-bold text-text-secondary">Live Vacancy</p>
-                <p className="text-3xl font-black text-primary">{stats.beds} <span className="text-xl text-text-secondary">Beds</span></p>
-              </div>
-            </motion.div>
+             <div className="rounded-[4rem] overflow-hidden shadow-[0_50px_150px_-20px_rgba(0,0,0,0.4)] border-[12px] border-white dark:border-zinc-900 group">
+                <img 
+                  src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=2000" 
+                  alt="Classic Hospital Architecture" 
+                  className="w-full h-[700px] object-cover group-hover:scale-105 transition-transform duration-[2s]"
+                />
+             </div>
+             
+             {/* Dynamic Badge */}
+             <div className="absolute top-10 right-10 glass p-6 rounded-[2rem] shadow-3xl text-left max-w-[200px] border-t-4 border-primary">
+                <span className="text-[10px] font-black uppercase text-primary tracking-widest mb-2 block">Live Protocol</span>
+                <p className="text-sm font-bold text-text-primary">All systems are currently operational and synchronized.</p>
+             </div>
           </motion.div>
         </div>
       </header>
 
-      {/* Modern Search Pill */}
-      <section className="px-6 -mt-16 relative z-20">
-        <div className="max-w-6xl mx-auto">
-          <div className="glass p-4 rounded-[2.5rem] shadow-2xl flex flex-col md:flex-row items-center gap-2 border-white/50">
-            <div className="flex-1 w-full flex items-center gap-4 px-8 py-4 hover:bg-gray-50 dark:hover:bg-zinc-800/50 rounded-3xl transition-all group">
-              <MapPin className="text-primary" size={24} />
-              <div className="flex flex-col flex-1">
-                <span className="text-[10px] uppercase font-black text-text-secondary tracking-wider">Location</span>
-                <input type="text" placeholder="Where are you looking?" className="bg-transparent border-none outline-none font-bold text-lg w-full placeholder:text-gray-400" />
-              </div>
-            </div>
-            
-            <div className="w-px h-10 bg-gray-200 dark:bg-zinc-800 hidden md:block" />
+      {/* Ultra-Modern Bento Grid Features */}
+      <section className="px-6 py-40">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex justify-between items-end mb-20">
+             <div>
+                <span className="text-primary font-black uppercase tracking-[0.3em] text-xs mb-4 block">System Capabilities</span>
+                <h2 className="text-6xl font-serif">A Multi-Tenant <br /> <span className="opacity-40 italic font-normal">Foundation.</span></h2>
+             </div>
+             <p className="text-text-secondary max-w-sm text-right font-medium">Engineered for absolute reliability under peak load conditions. Providing transparency when it matters most.</p>
+          </div>
 
-            <div className="flex-1 w-full flex items-center gap-4 px-8 py-4 hover:bg-gray-50 dark:hover:bg-zinc-800/50 rounded-3xl transition-all">
-              <Hospital className="text-secondary" size={24} />
-              <div className="flex flex-col flex-1">
-                <span className="text-[10px] uppercase font-black text-text-secondary tracking-wider">Facility</span>
-                <input type="text" placeholder="Search Hospital Name" className="bg-transparent border-none outline-none font-bold text-lg w-full placeholder:text-gray-400" />
-              </div>
-            </div>
+          <div className="bento-grid">
+             <motion.div whileHover={{ y: -10 }} className="premium-card bento-2-2 justify-center items-center text-center bg-gradient-to-br from-primary/5 to-secondary/5">
+                <div className="relative mb-8">
+                   <div className="w-32 h-32 bg-primary/20 rounded-full blur-3xl absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-pulse" />
+                   <Globe size={64} className="text-primary relative" />
+                </div>
+                <h3 className="text-4xl font-serif mb-4">Nationwide Routing</h3>
+                <p className="text-text-secondary font-medium px-10">Intelligent bed allocation across state and city borders with instant verified validation.</p>
+             </motion.div>
 
-            <button className="w-full md:w-auto p-6 bg-primary text-white rounded-[2rem] hover:bg-primary-hover shadow-xl shadow-primary/30 transition-all flex items-center justify-center gap-3 active:scale-95">
-              <Search size={28} />
-              <span className="md:hidden font-bold">Search Now</span>
-            </button>
+             <motion.div whileHover={{ y: -10 }} className="premium-card bento-2-1 flex-row items-center gap-8">
+                <div className="bg-secondary/10 p-6 rounded-3xl">
+                   <Lock size={32} className="text-secondary" />
+                </div>
+                <div>
+                   <h4 className="text-2xl font-serif mb-2">Tier-4 Security</h4>
+                   <p className="text-sm text-text-secondary font-medium">HIPAA compliant data architecture with military-grade encryption.</p>
+                </div>
+             </motion.div>
+
+             <motion.div whileHover={{ y: -10 }} className="premium-card bento-1-2 justify-between">
+                <div>
+                   <Monitor size={32} className="text-primary mb-6" />
+                   <h4 className="text-2xl font-serif leading-tight">Instant Monitoring</h4>
+                </div>
+                <div className="space-y-4">
+                   <div className="h-1 bg-gray-100 rounded-full overflow-hidden">
+                      <div className="w-4/5 h-full bg-primary" />
+                   </div>
+                   <p className="text-[10px] font-black text-text-secondary uppercase">Capacity: 82.4% Full</p>
+                </div>
+             </motion.div>
+
+             <motion.div whileHover={{ y: -10 }} className="premium-card bento-1-1 justify-center items-center">
+                <Calendar size={32} className="text-secondary" />
+                <p className="mt-4 font-black text-sm uppercase">Planning</p>
+             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Metrics Section */}
-      <section className="px-6 pt-40 pb-20">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-3 gap-10">
+      {/* Dynamic Search Platform */}
+      <section className="px-6 py-40 glass bg-white/20 dark:bg-black/20">
+        <div className="max-w-7xl mx-auto">
+          <div className="max-w-4xl mx-auto text-center mb-24">
+             <h2 className="text-5xl font-serif mb-12">Search the <span className="text-primary italic">Live Network</span></h2>
+             
+             {/* Classic Search Bar */}
+             <div className="glass p-3 rounded-full flex flex-col md:flex-row gap-2 border-primary/20 bg-white/60 dark:bg-zinc-900/60 shadow-3xl">
+                <div className="flex-1 flex items-center gap-4 px-10 py-5">
+                   <Search className="text-primary" size={24} />
+                   <input 
+                     type="text" 
+                     placeholder="Name of Medical Facility..." 
+                     className="bg-transparent border-none outline-none font-bold text-xl w-full text-text-primary"
+                     value={searchQuery}
+                     onChange={(e) => setSearchQuery(e.target.value)}
+                   />
+                </div>
+                <div className="w-px h-10 bg-gray-200 dark:bg-zinc-800 hidden md:block" />
+                <div className="flex-1 flex items-center gap-4 px-10 py-5">
+                   <MapPin className="text-secondary" size={24} />
+                   <input 
+                     type="text" 
+                     placeholder="City or Zip Code..." 
+                     className="bg-transparent border-none outline-none font-bold text-xl w-full text-text-primary"
+                     value={locationQuery}
+                     onChange={(e) => setLocationQuery(e.target.value)}
+                   />
+                </div>
+             </div>
+          </div>
+
+          {/* Dynamic Results Grid */}
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <AnimatePresence mode='popLayout'>
+              {filteredHospitals.length > 0 ? filteredHospitals.map((hospital) => (
+                <motion.div 
+                  layout
+                  initial={{ opacity: 0, scale: 0.9 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.9 }}
+                  key={hospital.id} 
+                  className="premium-card !p-0 group overflow-hidden"
+                >
+                   <img src={hospital.image} className="w-full h-48 object-cover group-hover:scale-110 transition-transform duration-700" alt={hospital.name} />
+                   <div className="p-8">
+                      <h4 className="text-xl font-serif mb-4">{hospital.name}</h4>
+                      <p className="text-sm text-text-secondary mb-6 flex items-center gap-2 font-bold uppercase tracking-wider">
+                         <MapPin size={14} /> {hospital.location}
+                      </p>
+                      <div className="flex justify-between items-center pt-6 border-t border-glass-border">
+                         <div className="flex flex-col">
+                            <span className="text-[10px] font-black text-text-secondary uppercase">Availability</span>
+                            <span className="text-2xl font-black text-primary">{hospital.availableBeds || 0}</span>
+                         </div>
+                         <button className="p-3 bg-gray-50 dark:bg-zinc-800 rounded-2xl hover:bg-primary hover:text-white transition-all">
+                            <ArrowRight size={20} />
+                         </button>
+                      </div>
+                   </div>
+                </motion.div>
+              )) : (
+                <div className="col-span-full py-20 text-center">
+                   <Activity size={48} className="text-gray-300 mx-auto mb-6 animate-pulse" />
+                   <p className="text-text-secondary font-bold text-xl">Searching live medical frequencies...</p>
+                </div>
+              )}
+            </AnimatePresence>
+          </div>
+        </div>
+      </section>
+
+      {/* Bolted Metrics */}
+      <section className="px-6 py-40">
+        <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12">
           {[
-            { label: 'Network Providers', value: stats.hospitals, icon: <Hospital />, color: 'bg-primary/10 text-primary', sub: 'Verified medical facilities' },
-            { label: 'Available Inventory', value: stats.beds, icon: <Bed />, color: 'bg-secondary/10 text-secondary', sub: 'Updated every 5 seconds' },
-            { label: 'Patient Inquiries', value: '45.2k', icon: <UserPlus />, color: 'bg-red-500/10 text-red-500', sub: 'Successfully routed cases' },
+            { label: 'Active Facilities', value: stats.hospitals, icon: <Hospital /> },
+            { label: 'Verified Beds', value: stats.beds, icon: <Bed /> },
+            { label: 'System Uptime', value: '99.9%', icon: <ShieldCheck /> },
+            { label: 'Daily Transfers', value: '2.4k', icon: <HeartPulse /> },
           ].map((stat, i) => (
             <motion.div 
-              key={i}
-              whileHover={{ scale: 1.02 }}
-              className="premium-card group"
+              key={i} 
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 }}
+              viewport={{ once: true }}
+              className="text-left"
             >
-              <div className={`${stat.color} w-16 h-16 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
-                {stat.icon}
-              </div>
-              <h3 className="text-5xl font-black mb-2">{stat.value}</h3>
-              <p className="text-lg font-bold">{stat.label}</p>
-              <p className="text-sm text-text-secondary mt-1">{stat.sub}</p>
+               <div className="text-primary mb-6">{stat.icon}</div>
+               <p className="text-7xl font-black text-bolted mb-2">{stat.value}</p>
+               <p className="text-sm font-black text-text-secondary uppercase tracking-[0.2em]">{stat.label}</p>
             </motion.div>
           ))}
         </div>
       </section>
 
-      {/* Hospital Platform Preview */}
-      <section className="px-6 py-20 overflow-hidden">
+      {/* Deep Footer */}
+      <footer className="px-6 py-40 border-t border-glass-border bg-text-primary text-background">
         <div className="max-w-7xl mx-auto">
-          <div className="glass rounded-[3rem] p-12 lg:p-20 relative overflow-hidden">
-            <div className="relative z-10 grid lg:grid-cols-2 gap-16 items-center">
-              <div>
-                <h2 className="text-5xl font-black mb-8 leading-tight">
-                  A Complete Management <span className="text-primary italic">OS</span> for Hospitals.
-                </h2>
-                <div className="space-y-6 mb-10">
-                  <div className="flex gap-4 items-start">
-                    <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-1"><ChevronRight size={14} className="text-white"/></div>
-                    <p className="text-lg font-medium">Real-time bed tracking with customizable ward types.</p>
-                  </div>
-                  <div className="flex gap-4 items-start">
-                    <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-1"><ChevronRight size={14} className="text-white"/></div>
-                    <p className="text-lg font-medium">Unified dashboard for admisions and patient tracking.</p>
-                  </div>
-                  <div className="flex gap-4 items-start">
-                    <div className="w-6 h-6 rounded-full bg-secondary flex items-center justify-center shrink-0 mt-1"><ChevronRight size={14} className="text-white"/></div>
-                    <p className="text-lg font-medium">Predictive analytics for occupancy forecasting.</p>
-                  </div>
-                </div>
-                <Link to="/register" className="btn-primary flex items-center gap-3 !rounded-[2rem]">
-                  Get Hospital Access <ArrowRight size={20} />
-                </Link>
+          <div className="grid lg:grid-cols-5 gap-20 mb-32">
+            <div className="lg:col-span-2">
+              <div className="flex items-center gap-3 mb-10">
+                 <div className="bg-primary p-3 rounded-2xl"><Hospital className="text-white" size={24} /></div>
+                 <span className="text-3xl font-black tracking-tight uppercase">BedManage</span>
               </div>
-              <div className="relative group">
-                 <div className="absolute -inset-4 bg-gradient-to-tr from-primary to-secondary rounded-[3rem] blur-3xl opacity-20 group-hover:opacity-40 transition-opacity" />
-                 <img src="https://images.unsplash.com/photo-1512678080530-7760d81faba6?auto=format&fit=crop&q=80&w=800" alt="Hospital Workflow" className="rounded-[2.5rem] shadow-2xl relative" />
-              </div>
+              <p className="text-xl text-gray-400 font-medium leading-relaxed max-w-sm">
+                Redefining the standard of care through data-driven logistics and real-time medical network synchronization.
+              </p>
+            </div>
+            <div>
+               <h5 className="font-black uppercase tracking-widest text-xs mb-10 text-primary">Global Network</h5>
+               <ul className="space-y-6 text-lg font-bold">
+                  <li><a href="#" className="hover:text-primary transition-colors">Emergency Protocol</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Hospital Onboarding</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Ambulance Integrated</a></li>
+               </ul>
+            </div>
+            <div>
+               <h5 className="font-black uppercase tracking-widest text-xs mb-10 text-primary">Intelligence</h5>
+               <ul className="space-y-6 text-lg font-bold">
+                  <li><a href="#" className="hover:text-primary transition-colors">Live Analytics</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Privacy Standard</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Developer API</a></li>
+               </ul>
+            </div>
+            <div>
+               <h5 className="font-black uppercase tracking-widest text-xs mb-10 text-primary">Legal</h5>
+               <ul className="space-y-6 text-lg font-bold">
+                  <li><a href="#" className="hover:text-primary transition-colors">Privacy Policy</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">Terms & Service</a></li>
+                  <li><a href="#" className="hover:text-primary transition-colors">HIPAA Compliance</a></li>
+               </ul>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="px-6 py-20 bg-white dark:bg-zinc-950/5 border-t border-gray-100 dark:border-zinc-800">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-4 gap-12 mb-20 text-left">
-          <div className="col-span-2">
-            <div className="flex items-center gap-3 mb-6">
-               <div className="bg-primary p-2 rounded-xl"><Hospital className="text-white" size={20} /></div>
-               <span className="text-xl font-bold tracking-tight">BedManage</span>
-            </div>
-            <p className="text-text-secondary max-w-sm mb-8 font-medium">
-              Revolutionizing emergency response and healthcare logistics with instant, verified bed availability tracking.
-            </p>
-          </div>
-          <div>
-            <h4 className="font-bold mb-6">Network</h4>
-            <ul className="space-y-4 text-sm text-text-secondary font-semibold">
-              <li><a href="#" className="hover:text-primary transition-colors">Find Hospitals</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Emergency Search</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Ambulance Routing</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4 className="font-bold mb-6">Corporate</h4>
-            <ul className="space-y-4 text-sm text-text-secondary font-semibold">
-              <li><a href="#" className="hover:text-primary transition-colors">For Providers</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">Security</a></li>
-              <li><a href="#" className="hover:text-primary transition-colors">API Docs</a></li>
-            </ul>
-          </div>
-        </div>
-        <div className="max-w-7xl mx-auto pt-10 border-t border-gray-50 dark:border-zinc-900 flex flex-col md:flex-row justify-between items-center gap-6">
-          <p className="text-sm font-bold text-text-secondary">&copy; 2024 BedManage Global. All rights reserved.</p>
-          <div className="flex gap-8 text-sm font-bold text-text-secondary">
-             <a href="#" className="hover:text-primary transition-colors">Privacy Policy</a>
-             <a href="#" className="hover:text-primary transition-colors">Terms of Use</a>
+          
+          <div className="flex flex-col md:flex-row justify-between items-center gap-8 pt-20 border-t border-white/10 opacity-50">
+             <p className="text-sm font-black">&copy; 2024 BEDMANAGE INFRASTRUCTURE GROUP. ALL SYSTEMS NOMINAL.</p>
+             <div className="flex gap-10">
+                <Globe size={20} />
+                <Lock size={20} />
+                <ShieldCheck size={20} />
+             </div>
           </div>
         </div>
       </footer>
