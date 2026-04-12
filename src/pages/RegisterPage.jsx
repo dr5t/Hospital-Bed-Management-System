@@ -41,23 +41,23 @@ const RegisterPage = () => {
     };
 
     return (
-        <div className="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col">
+        <div className="bg-surface font-body text-on-surface min-h-screen flex flex-col antialiased">
             <main className="flex-grow flex items-center justify-center relative py-12 px-4 overflow-hidden">
                 {/* Atmospheric Background Elements */}
-                <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-[#a3c9ff]/30 rounded-full blur-[120px]"></div>
+                <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-[#d3e4ff]/30 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-[#b6ebff]/20 rounded-full blur-[120px]"></div>
 
                 <div className="w-full max-w-4xl grid md:grid-cols-12 gap-0 shadow-2xl shadow-[#004983]/10 rounded-[3rem] overflow-hidden relative z-10">
-                    {/* Branding Sidebar */}
+                    {/* Branding/Visual Sidebar (Editorial Side) */}
                     <div className="md:col-span-5 bg-[#004983] p-12 text-white flex flex-col justify-between relative overflow-hidden">
                         <div className="absolute inset-0 opacity-10">
                             <img 
+                                src="/images/stitch/hero_hallway.jpg" 
                                 alt="hospital interior" 
                                 className="w-full h-full object-cover" 
-                                src="/images/stitch/hero_hallway.jpg" 
                             />
                         </div>
-                        <div className="relative z-10 text-white">
+                        <div className="relative z-10">
                             <Link to="/" className="flex items-center gap-2 mb-8">
                                 <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>dataset</span>
                                 <h1 className="font-headline font-extrabold text-2xl tracking-tight text-white">Clinical Horizon</h1>
@@ -68,7 +68,7 @@ const RegisterPage = () => {
                         
                         <div className="relative z-10 space-y-6">
                             <div className="flex items-start gap-4">
-                                <div className="bg-white/10 p-2 rounded-xl">
+                                <div className="bg-[#28619e] p-2 rounded-xl">
                                     <span className="material-symbols-outlined text-[#c5dbff]">speed</span>
                                 </div>
                                 <div>
@@ -77,7 +77,7 @@ const RegisterPage = () => {
                                 </div>
                             </div>
                             <div className="flex items-start gap-4">
-                                <div className="bg-white/10 p-2 rounded-xl">
+                                <div className="bg-[#28619e] p-2 rounded-xl">
                                     <span className="material-symbols-outlined text-[#c5dbff]">shield</span>
                                 </div>
                                 <div>
@@ -90,7 +90,7 @@ const RegisterPage = () => {
 
                     {/* Registration Form Area */}
                     <div className="md:col-span-7 glass-panel p-8 md:p-12 flex flex-col justify-center bg-white/70 backdrop-blur-xl">
-                        <div className="mb-10">
+                        <div className="mb-10 text-left">
                             <h3 className="font-headline text-3xl font-bold text-[#004983] mb-2">Create Account</h3>
                             <p className="text-on-surface-variant">Step into your new command center.</p>
                         </div>
@@ -103,8 +103,8 @@ const RegisterPage = () => {
                         )}
 
                         <form onSubmit={handleSubmit} className="space-y-6">
-                            {/* Role Selection */}
-                            <div className="space-y-3">
+                            {/* Role Selection (Segmented Control) */}
+                            <div className="space-y-3 text-left">
                                 <label className="font-headline text-sm font-semibold text-[#004983] uppercase tracking-wider">Account Role</label>
                                 <div className="grid grid-cols-2 p-1.5 bg-[#edeeef] rounded-full">
                                     <button
@@ -125,13 +125,13 @@ const RegisterPage = () => {
                                         }`}
                                     >
                                         <span className="material-symbols-outlined text-xl">admin_panel_settings</span>
-                                        <span className="text-sm font-medium">Administrator</span>
+                                        <span className="text-sm font-medium">Hospital Admin</span>
                                     </button>
                                 </div>
                             </div>
 
                             {/* Input Grid */}
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-left">
                                 <div className="space-y-1.5">
                                     <label className="font-headline text-xs font-semibold text-outline px-1">Full Name</label>
                                     <div className="group relative">
@@ -203,27 +203,27 @@ const RegisterPage = () => {
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <button 
                                 className="horizon-gradient w-full py-4 text-white rounded-full font-headline font-bold text-lg shadow-lg shadow-[#004983]/25 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 mt-4 disabled:opacity-50" 
                                 type="submit"
                                 disabled={loading}
                             >
-                                {loading ? 'Joining...' : 'Join the Network'}
+                                {loading ? 'Joining Service...' : 'Join the Network'}
                                 <span className="material-symbols-outlined">arrow_forward</span>
                             </button>
                         </form>
 
                         <div className="text-center mt-6">
-                            <p className="text-sm text-on-surface-variant font-body">Already a member? <Link to="/login" className="text-[#004983] font-bold hover:underline">Log in here</Link></p>
+                            <p className="text-sm text-on-surface-variant font-body">Already a member? <Link to="/login" className="text-[#004983] font-bold hover:underline ml-1">Log in here</Link></p>
                         </div>
                     </div>
                 </div>
             </main>
 
-            <footer className="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200">
+            <footer className="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200/50">
                 <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
-                    <p className="text-xs text-slate-500 font-body">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
+                    <p className="text-[10px] text-slate-500 font-body">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
                     <div className="flex gap-6">
                         <Link to="#" className="text-slate-400 hover:text-[#004983] text-xs font-body transition-colors">Privacy Policy</Link>
                         <Link to="#" className="text-slate-400 hover:text-[#004983] text-xs font-body transition-colors">Terms of Service</Link>
