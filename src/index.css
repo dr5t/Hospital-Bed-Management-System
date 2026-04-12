@@ -14,21 +14,19 @@
   --glass-bg: rgba(255, 255, 255, 0.65);
   --glass-border: rgba(255, 255, 255, 0.4);
   --shadow-premium: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 20px 25px -5px rgba(0, 0, 0, 0.05);
-  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
   --radius-2xl: 32px;
   --radius-xl: 24px;
   --radius-lg: 16px;
-  --grid-pattern: radial-gradient(circle, #e2e8f0 1.5px, transparent 1.5px);
 }
 
 [data-theme='dark'] {
   --background: #020617;
   --text-primary: #F8FAFC;
   --text-secondary: #94A3B8;
-  --glass-bg: rgba(15, 23, 42, 0.8);
+  --glass-bg: rgba(15, 23, 42, 0.85);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
-  --grid-pattern: radial-gradient(circle, #1e293b 1.5px, transparent 1.5px);
+  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
 }
 
 * {
@@ -40,12 +38,16 @@
 body {
   font-family: 'Inter', sans-serif;
   background-color: var(--background);
-  background-image: var(--grid-pattern);
+  background-image: radial-gradient(circle at 1px 1px, #e2e8f0 1px, transparent 0);
   background-size: 30px 30px;
   color: var(--text-primary);
   transition: var(--transition-smooth);
   overflow-x: hidden;
   line-height: 1.6;
+}
+
+[data-theme='dark'] body {
+  background-image: radial-gradient(circle at 1px 1px, #1e293b 1px, transparent 0);
 }
 
 h1, .font-serif {
@@ -62,9 +64,9 @@ h2, h3, h4, h5, h6 {
 
 /* Bolted Typography */
 .text-bolted {
-  font-weight: 900;
-  letter-spacing: -0.03em;
-  background: linear-gradient(135deg, var(--text-primary) 0%, var(--text-secondary) 100%);
+  font-weight: 950;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--primary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -72,20 +74,10 @@ h2, h3, h4, h5, h6 {
 /* Ultra Glass */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(25px) saturate(200%);
-  -webkit-backdrop-filter: blur(25px) saturate(200%);
+  backdrop-filter: blur(30px) saturate(200%);
+  -webkit-backdrop-filter: blur(30px) saturate(200%);
   border: 1px solid var(--glass-border);
   box-shadow: var(--shadow-premium);
-  position: relative;
-}
-
-.glass::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
-  pointer-events: none;
 }
 
 /* Premium Card (Bento Style) */
@@ -98,8 +90,6 @@ h2, h3, h4, h5, h6 {
   box-shadow: var(--shadow-premium);
   position: relative;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
 }
 
 .premium-card:hover {
@@ -108,32 +98,59 @@ h2, h3, h4, h5, h6 {
   border-color: var(--primary);
 }
 
-/* Apple-style Buttons */
+/* Elite Flowing Neon Buttons */
 .btn-primary {
-  background: var(--text-primary);
-  color: var(--background);
+  position: relative;
+  background: linear-gradient(-45deg, #0A84FF, #34C759, #00C6FF, #0A84FF);
+  background-size: 300% 300%;
+  color: white;
   padding: 1.25rem 2.5rem;
   border-radius: 100px;
   border: none;
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.1rem;
   cursor: pointer;
   transition: var(--transition-smooth);
-  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  animation: gradientFlow 6s ease infinite;
+  box-shadow: 0 0 15px rgba(10, 132, 255, 0.3), 0 0 30px rgba(10, 132, 255, 0.2);
 }
 
 .btn-primary:hover {
-  transform: scale(1.05);
-  box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.3);
-  background: var(--primary);
-  color: white;
+  transform: scale(1.05) translateY(-2px);
+  box-shadow: 0 0 25px rgba(10, 132, 255, 0.6), 0 0 50px rgba(52, 199, 89, 0.4);
+  letter-spacing: 0.15em;
 }
 
-/* Bento Grid Utilities */
+.btn-primary::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+  opacity: 0;
+  transition: 0.5s;
+}
+
+.btn-primary:hover::after {
+  opacity: 1;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Bento Grid */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -141,42 +158,48 @@ h2, h3, h4, h5, h6 {
   gap: 1.5rem;
 }
 
-.bento-1-1 { grid-column: span 1; grid-row: span 1; }
+.bento-2-2 { grid-column: span 2; grid-row: span 2; }
 .bento-2-1 { grid-column: span 2; grid-row: span 1; }
 .bento-1-2 { grid-column: span 1; grid-row: span 2; }
-.bento-2-2 { grid-column: span 2; grid-row: span 2; }
 
-/* Ticker Animation */
+/* Ticker */
 .ticker-container {
   overflow: hidden;
-  white-space: nowrap;
   background: var(--text-primary);
   color: var(--background);
-  padding: 0.75rem 0;
-  font-size: 0.75rem;
-  font-weight: 800;
-  text-transform: uppercase;
+  padding: 0.8rem 0;
+  font-size: 0.8rem;
+  font-weight: 900;
   letter-spacing: 0.2em;
 }
 
 .ticker-content {
   display: inline-block;
-  animation: ticket-scroll 30s linear infinite;
+  white-space: nowrap;
+  animation: tickerScroll 40s linear infinite;
 }
 
-@keyframes ticket-scroll {
-  0% { transform: translateX(100%); }
-  100% { transform: translateX(-100%); }
+@keyframes tickerScroll {
+  from { transform: translateX(100%); }
+  to { transform: translateX(-100%); }
 }
 
-/* Spotlight Effect */
-.spotlight {
+/* Spotlight Card Effect */
+.premium-card::before {
+  content: '';
   position: absolute;
+  top: var(--y);
+  left: var(--x);
   width: 400px;
   height: 400px;
   background: radial-gradient(circle, rgba(var(--primary-rgb), 0.15) 0%, transparent 70%);
-  pointer-events: none;
+  border-radius: 50%;
   transform: translate(-50%, -50%);
-  z-index: 10;
-  mix-blend-mode: soft-light;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.premium-card:hover::before {
+  opacity: 1;
 }
