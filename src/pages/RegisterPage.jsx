@@ -1,143 +1,247 @@
 import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Hospital, Lock, Mail, User, ArrowRight, AlertCircle, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { AlertCircle, User, Shield, BadgeCheck, Mail, Lock, Building2, ArrowRight, LayoutGrid } from 'lucide-react';
 
 const RegisterPage = () => {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    password: '',
-    role: 'user'
-  });
-  const [error, setError] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
-  const { register } = useAuth();
-  const navigate = useNavigate();
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [role, setRole] = useState('user');
+    const [fullName, setFullName] = useState('');
+    const [organization, setOrganization] = useState('');
+    const [error, setError] = useState('');
+    const [loading, setLoading] = useState(false);
+    
+    const { register } = useAuth();
+    const navigate = useNavigate();
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setIsLoading(true);
+    const handleSubmit = async (e) => {
+        e.preventDefault();
 
-    const result = await register(formData.email, formData.password, { 
-      name: formData.name, 
-      role: formData.role 
-    });
+        if (password !== confirmPassword) {
+            return setError('Passwords do not match');
+        }
 
-    if (result.success) {
-      navigate('/dashboard');
-    } else {
-      setError(result.message);
-      setIsLoading(false);
-    }
-  };
+        try {
+            setError('');
+            setLoading(true);
+            await register(email, password, { 
+                role, 
+                fullName, 
+                organization,
+                createdAt: new Date().toISOString()
+            });
+            navigate('/dashboard');
+        } catch (err) {
+            setError('Failed to create an account. ' + err.message);
+            console.error(err);
+        } finally {
+            setLoading(false);
+        }
+    };
 
-  return (
-    <div className="min-h-screen flex items-center justify-center px-6 py-12 bg-[#f0f4f8] dark:bg-zinc-950 transition-colors">
-      <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary/10 rounded-full blur-[100px]"></div>
-        <div className="absolute bottom-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary/10 rounded-full blur-[100px]"></div>
-      </div>
+    return (
+        <div className="min-h-screen relative flex flex-col bg-[#f8f9fa] text-[#191c1d]">
+            <main className="flex-grow flex items-center justify-center relative py-12 px-4 overflow-hidden">
+                {/* Atmospheric Background Elements */}
+                <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-[#004983]/10 rounded-full blur-[120px]"></div>
+                <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-[#004e61]/10 rounded-full blur-[120px]"></div>
 
-      <motion.div 
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        className="w-full max-w-md relative"
-      >
-        <div className="glass p-10 rounded-[2.5rem] shadow-2xl relative bg-white/40 dark:bg-zinc-900/40">
-          <div className="flex flex-col items-center mb-8">
-            <div className="bg-primary p-4 rounded-2xl mb-4 shadow-lg shadow-primary/20">
-              <Hospital className="text-white" size={32} />
-            </div>
-            <h1 className="text-3xl font-bold">Create Account</h1>
-            <p className="text-text-secondary mt-2 text-center">Join the medical management network</p>
-          </div>
+                <motion.div 
+                    initial={{ opacity: 0, y: 30 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.8 }}
+                    className="w-full max-w-5xl grid md:grid-cols-12 gap-0 shadow-2xl shadow-[#004983]/10 rounded-[3rem] overflow-hidden relative z-10 border border-white"
+                >
+                    {/* Branding/Visual Sidebar */}
+                    <div className="md:col-span-5 bg-[#004983] p-10 md:p-14 text-white flex flex-col justify-between relative overflow-hidden">
+                        <div className="absolute inset-0 opacity-10">
+                            <img 
+                                alt="hospital interior" 
+                                className="w-full h-full object-cover" 
+                                src="/images/stitch/hero_hallway.jpg" 
+                            />
+                        </div>
+                        <div className="relative z-10">
+                            <Link to="/" className="flex items-center gap-2 mb-10 group">
+                                <LayoutGrid className="w-8 h-8 group-hover:rotate-90 transition-transform duration-500" />
+                                <h1 className="font-['Manrope'] font-extrabold text-2xl tracking-tight">Clinical Horizon</h1>
+                            </Link>
+                            <h2 className="font-['Manrope'] text-4xl font-bold leading-tight mb-6">The future of bed management.</h2>
+                            <p className="text-[#c5dbff] text-lg leading-relaxed font-light">Join an ecosystem designed for serenity, precision, and patient-first care.</p>
+                        </div>
+                        
+                        <div className="relative z-10 space-y-8">
+                            <div className="flex items-start gap-4 group">
+                                <div className="bg-white/10 p-2 rounded-xl group-hover:bg-white/20 transition-colors">
+                                    <BadgeCheck className="text-[#c5dbff]" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold">Real-time Coordination</p>
+                                    <p className="text-sm opacity-70">Instant updates across wards and departments.</p>
+                                </div>
+                            </div>
+                            <div className="flex items-start gap-4 group">
+                                <div className="bg-white/10 p-2 rounded-xl group-hover:bg-white/20 transition-colors">
+                                    <Shield className="text-[#c5dbff]" />
+                                </div>
+                                <div>
+                                    <p className="font-semibold">Enterprise Security</p>
+                                    <p className="text-sm opacity-70">HIPAA compliant and high-encryption storage.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
 
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div className="space-y-2">
-              <label className="text-sm font-semibold flex items-center gap-2 px-1">
-                <User size={16} className="text-primary"/> Full Name
-              </label>
-              <input 
-                type="text" 
-                required
-                value={formData.name}
-                onChange={(e) => setFormData({...formData, name: e.target.value})}
-                placeholder="John Doe Mary"
-                className="w-full p-4 rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 focus:ring-2 focus:ring-primary outline-none transition-all"
-              />
-            </div>
+                    {/* Registration Form Area */}
+                    <div className="md:col-span-7 bg-white/80 backdrop-blur-xl p-8 md:p-14 flex flex-col justify-center">
+                        <div className="mb-10">
+                            <h3 className="font-['Manrope'] text-3xl font-bold text-[#004983] mb-2">Create Account</h3>
+                            <p className="text-[#424752]">Step into your new command center.</p>
+                        </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold flex items-center gap-2 px-1">
-                <Mail size={16} className="text-primary"/> Email Address
-              </label>
-              <input 
-                type="email" 
-                required
-                value={formData.email}
-                onChange={(e) => setFormData({...formData, email: e.target.value})}
-                placeholder="admin@hospital.com"
-                className="w-full p-4 rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 focus:ring-2 focus:ring-primary outline-none transition-all"
-              />
-            </div>
+                        {error && (
+                            <div className="bg-red-50 border border-red-100 text-red-600 px-4 py-3 rounded-xl flex items-center gap-3 mb-6 text-sm">
+                                <AlertCircle size={18} />
+                                {error}
+                            </div>
+                        )}
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold flex items-center gap-2 px-1">
-                <Lock size={16} className="text-primary"/> Password
-              </label>
-              <input 
-                type="password" 
-                required
-                value={formData.password}
-                onChange={(e) => setFormData({...formData, password: e.target.value})}
-                placeholder="••••••••"
-                className="w-full p-4 rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 focus:ring-2 focus:ring-primary outline-none transition-all"
-              />
-            </div>
+                        <form onSubmit={handleSubmit} className="space-y-6">
+                            {/* Role Selection */}
+                            <div className="space-y-3">
+                                <label className="font-['Manrope'] text-sm font-semibold text-[#004983] uppercase tracking-wider">Account Role</label>
+                                <div className="grid grid-cols-2 p-1.5 bg-[#edeeef] rounded-full">
+                                    <button
+                                        type="button"
+                                        onClick={() => setRole('user')}
+                                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${
+                                            role === 'user' ? 'bg-white shadow-sm text-[#004983]' : 'text-[#424752] hover:text-[#004983]'
+                                        }`}
+                                    >
+                                        <User size={18} />
+                                        <span className="text-sm font-medium">Regular User</span>
+                                    </button>
+                                    <button
+                                        type="button"
+                                        onClick={() => setRole('admin')}
+                                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${
+                                            role === 'admin' ? 'bg-white shadow-sm text-[#004983]' : 'text-[#424752] hover:text-[#004983]'
+                                        }`}
+                                    >
+                                        <Shield size={18} />
+                                        <span className="text-sm font-medium">Administrator</span>
+                                    </button>
+                                </div>
+                            </div>
 
-            <div className="space-y-2">
-              <label className="text-sm font-semibold flex items-center gap-2 px-1">
-                Role Assignment
-              </label>
-              <select 
-                value={formData.role} 
-                onChange={(e) => setFormData({...formData, role: e.target.value})}
-                className="w-full p-4 rounded-2xl bg-white/60 dark:bg-zinc-800/60 border border-gray-200 dark:border-zinc-700 focus:ring-2 focus:ring-primary outline-none transition-all appearance-none"
-              >
-                <option value="user">Regular User</option>
-                <option value="hospital_admin">Hospital Administrator</option>
-              </select>
-            </div>
+                            {/* Input Grid */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-semibold text-[#727783] px-1">Full Name</label>
+                                    <div className="group relative">
+                                        <User className="absolute left-4 top-1/2 -translate-y-1/2 text-[#727783] group-focus-within:text-[#004983] transition-colors w-5 h-5" />
+                                        <input 
+                                            className="w-full pl-12 pr-4 py-3.5 bg-[#edeeef]/50 border-none rounded-xl focus:ring-2 focus:ring-[#004983]/20 focus:bg-white transition-all" 
+                                            placeholder="Dr. John Doe" 
+                                            type="text"
+                                            required
+                                            value={fullName}
+                                            onChange={(e) => setFullName(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-semibold text-[#727783] px-1">Organization</label>
+                                    <div className="group relative">
+                                        <Building2 className="absolute left-4 top-1/2 -translate-y-1/2 text-[#727783] group-focus-within:text-[#004983] transition-colors w-5 h-5" />
+                                        <input 
+                                            className="w-full pl-12 pr-4 py-3.5 bg-[#edeeef]/50 border-none rounded-xl focus:ring-2 focus:ring-[#004983]/20 focus:bg-white transition-all" 
+                                            placeholder="City Central Hospital" 
+                                            type="text"
+                                            required
+                                            value={organization}
+                                            onChange={(e) => setOrganization(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="md:col-span-2 space-y-1.5">
+                                    <label className="text-xs font-semibold text-[#727783] px-1">Email Address</label>
+                                    <div className="group relative">
+                                        <Mail className="absolute left-4 top-1/2 -translate-y-1/2 text-[#727783] group-focus-within:text-[#004983] transition-colors w-5 h-5" />
+                                        <input 
+                                            className="w-full pl-12 pr-4 py-3.5 bg-[#edeeef]/50 border-none rounded-xl focus:ring-2 focus:ring-[#004983]/20 focus:bg-white transition-all" 
+                                            placeholder="john.doe@hospital.org" 
+                                            type="email"
+                                            required
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-semibold text-[#727783] px-1">Password</label>
+                                    <div className="group relative">
+                                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#727783] group-focus-within:text-[#004983] transition-colors w-5 h-5" />
+                                        <input 
+                                            className="w-full pl-12 pr-4 py-3.5 bg-[#edeeef]/50 border-none rounded-xl focus:ring-2 focus:ring-[#004983]/20 focus:bg-white transition-all" 
+                                            placeholder="••••••••" 
+                                            type="password"
+                                            required
+                                            value={password}
+                                            onChange={(e) => setPassword(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                                <div className="space-y-1.5">
+                                    <label className="text-xs font-semibold text-[#727783] px-1">Confirm Password</label>
+                                    <div className="group relative">
+                                        <Lock className="absolute left-4 top-1/2 -translate-y-1/2 text-[#727783] group-focus-within:text-[#004983] transition-colors w-5 h-5" />
+                                        <input 
+                                            className="w-full pl-12 pr-4 py-3.5 bg-[#edeeef]/50 border-none rounded-xl focus:ring-2 focus:ring-[#004983]/20 focus:bg-white transition-all" 
+                                            placeholder="••••••••" 
+                                            type="password"
+                                            required
+                                            value={confirmPassword}
+                                            onChange={(e) => setConfirmPassword(e.target.value)}
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button 
+                                type="submit"
+                                disabled={loading}
+                                className="btn-premium w-full !py-4 rounded-full text-white font-['Manrope'] font-bold text-lg shadow-xl shadow-[#004983]/25 disabled:opacity-50"
+                            >
+                                {loading ? 'Joining...' : 'Join the Network'}
+                                {!loading && <ArrowRight size={20} />}
+                            </button>
+                        </form>
 
-            {error && (
-              <motion.div 
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                className="p-4 rounded-xl bg-red-50 text-red-600 flex items-center gap-3 text-sm font-medium"
-              >
-                <AlertCircle size={18} /> {error}
-              </motion.div>
-            )}
+                        <div className="text-center mt-8">
+                            <p className="text-sm text-[#424752]">
+                                Already a member? <Link to="/login" className="text-[#004983] font-bold hover:underline">Log in here</Link>
+                            </p>
+                        </div>
+                    </div>
+                </motion.div>
+            </main>
 
-            <button 
-              type="submit" 
-              disabled={isLoading}
-              className="btn-primary w-full py-4 rounded-2xl text-lg flex items-center justify-center gap-2 disabled:opacity-70 mt-4"
-            >
-              {isLoading ? <Loader2 className="animate-spin" /> : <>Create Account <ArrowRight size={20} /></>}
-            </button>
-          </form>
-
-          <p className="text-center mt-8 text-text-secondary text-sm">
-            Already have an account? <Link to="/login" className="text-primary font-bold hover:underline">Sign In</Link>
-          </p>
+            <footer className="w-full py-8 bg-[#f1f5f9] border-t border-gray-200">
+                <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                    <p className="text-xs text-[#64748b]">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
+                    <div className="flex gap-6">
+                        <button className="text-xs text-[#64748b] hover:text-[#004983] transition-colors">Privacy Policy</button>
+                        <button className="text-xs text-[#64748b] hover:text-[#004983] transition-colors">Terms of Service</button>
+                        <button className="text-xs text-[#64748b] hover:text-[#004983] transition-colors">Security Compliance</button>
+                    </div>
+                </div>
+            </footer>
         </div>
-      </motion.div>
-    </div>
-  );
+    );
 };
 
 export default RegisterPage;
