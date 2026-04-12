@@ -24,8 +24,8 @@ const SidebarLink = ({ icon: Icon, label, href, active, onClick }) => (
     onClick={onClick}
     className={`flex items-center gap-4 px-6 py-4 transition-all duration-300 ${
       active 
-      ? 'bg-primary/10 text-primary border-r-4 border-primary font-bold' 
-      : 'text-text-secondary hover:bg-gray-50 dark:hover:bg-zinc-800'
+      ? 'bg-[#004983]/10 text-[#004983] border-r-4 border-[#004983] font-bold' 
+      : 'text-[#424752] hover:bg-white/50'
     }`}
   >
     <Icon size={22} />
@@ -75,10 +75,10 @@ const DashboardLayout = ({ children }) => {
             className="fixed md:relative z-40 w-72 h-screen glass bg-white dark:bg-zinc-900 border-r border-gray-100 dark:border-zinc-800 flex flex-col"
           >
             <div className="p-8 flex items-center gap-3">
-              <div className="bg-primary p-2 rounded-lg">
-                <Hospital className="text-white" size={20} />
+              <div className="bg-[#004983] p-2 rounded-xl shadow-lg shadow-[#004983]/20">
+                <Activity className="text-white" size={20} />
               </div>
-              <span className="text-xl font-bold text-primary">BedManage</span>
+              <span className="text-xl font-extrabold text-[#004983] font-['Manrope'] tracking-tight">Clinical Horizon</span>
             </div>
 
             <nav className="flex-1 mt-4 overflow-y-auto">
@@ -120,9 +120,9 @@ const DashboardLayout = ({ children }) => {
                <p className="font-bold text-sm">{user?.name}</p>
                <p className="text-xs text-text-secondary capitalize">{user?.role?.replace('_', ' ')}</p>
              </div>
-             <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold">
-               {user?.name?.charAt(0)}
-             </div>
+              <div className="w-10 h-10 rounded-full bg-[#004983]/10 flex items-center justify-center text-[#004983] font-bold border border-[#004983]/10">
+                {user?.name?.charAt(0)}
+              </div>
           </div>
         </header>
 

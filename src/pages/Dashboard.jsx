@@ -32,20 +32,20 @@ ChartJS.register(ArcElement, Tooltip, Legend, CategoryScale, LinearScale, BarEle
 const StatCard = ({ title, value, icon: Icon, color, trend }) => (
   <motion.div 
     whileHover={{ y: -5 }}
-    className="premium-card"
+    className="premium-card spotlight-card border border-white"
   >
     <div className="flex justify-between items-start mb-4">
       <div className={`p-3 rounded-2xl ${color} bg-opacity-10`}>
         <Icon className={color} size={24} />
       </div>
       {trend && (
-        <span className="text-xs font-bold text-secondary flex items-center gap-1">
+        <span className="text-[10px] font-extrabold text-[#727783] flex items-center gap-1 uppercase tracking-widest">
           <ArrowUpRight size={14} /> {trend}
         </span>
       )}
     </div>
-    <h3 className="text-text-secondary text-sm font-medium">{title}</h3>
-    <p className="text-3xl font-bold mt-1">{value}</p>
+    <h3 className="text-[#424752] text-xs font-extrabold uppercase tracking-widest">{title}</h3>
+    <p className="text-4xl font-extrabold mt-1 text-bolted">{value}</p>
   </motion.div>
 );
 
@@ -63,8 +63,8 @@ const UserDashboard = () => {
     <div className="space-y-8">
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-3xl font-bold">Find a Bed</h1>
-          <p className="text-text-secondary">Explore available medical resources in your area</p>
+          <h1 className="text-4xl font-extrabold font-['Manrope'] text-[#004983]">Find a Bed</h1>
+          <p className="text-[#424752] font-medium">Explore available medical resources in your area</p>
         </div>
         <div className="flex gap-4">
           <div className="relative">
@@ -72,7 +72,7 @@ const UserDashboard = () => {
             <input 
               type="text" 
               placeholder="Location or Hospital..."
-              className="pl-10 pr-4 py-3 rounded-xl glass border-none focus:ring-2 focus:ring-primary outline-none w-64"
+              className="pl-10 pr-4 py-3 rounded-xl glass border-none focus:ring-2 focus:ring-[#004983]/20 focus:bg-white outline-none w-64 transition-all"
               onChange={(e) => setSearchTerm(e.target.value)}
             />
           </div>
@@ -158,7 +158,7 @@ const HospitalAdminDashboard = () => {
           <h1 className="text-3xl font-bold">Hospital Overview</h1>
           <p className="text-text-secondary">Real-time metrics for your facility</p>
         </div>
-        <Link to="/bed-manage" className="btn-primary">Manage Operations</Link>
+        <Link to="/bed-manage" className="btn-premium">Manage Operations</Link>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
