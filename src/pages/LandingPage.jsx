@@ -3,14 +3,12 @@ import { useNavigate, Link } from 'react-router-dom';
 import { firebaseService } from '../services/firebaseService';
 
 const LandingPage = () => {
-    const [hospitals, setHospitals] = useState([]);
     const [stats, setStats] = useState({ totalBeds: 0, hospitalCount: 0 });
     const [scrolled, setScrolled] = useState(false);
     const navigate = useNavigate();
 
     useEffect(() => {
         const unsubscribe = firebaseService.getHospitals((data) => {
-            setHospitals(data);
             const beds = data.reduce((acc, curr) => acc + (curr.totalBeds || 0), 0);
             setStats({ totalBeds: beds, hospitalCount: data.length });
         });
@@ -25,197 +23,193 @@ const LandingPage = () => {
     }, []);
 
     return (
-        <div className="bg-surface font-body text-on-surface antialiased min-h-screen flex flex-col">
-            {/* Top Navigation */}
-            <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-md py-4 shadow-sm' : 'bg-transparent py-6'}`}>
-                <nav className="max-w-7xl mx-auto px-6 flex justify-between items-center">
-                    <div className="flex items-center gap-10">
-                        <Link to="/" className="flex items-center gap-2 group">
-                            <span className="material-symbols-outlined text-[#004983] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>dataset</span>
-                            <span className="text-2xl font-extrabold tracking-tighter text-[#004983] font-headline">Clinical Horizon</span>
-                        </Link>
-                        
-                        <div className="hidden md:flex items-center gap-8 text-sm font-semibold text-on-surface-variant">
-                            <Link to="/" className="text-[#004983]">Home</Link>
-                            <Link to="#" className="hover:text-[#004983] transition-colors">Find a Bed</Link>
-                            <Link to="#" className="hover:text-[#004983] transition-colors">Providers</Link>
-                            <Link to="#" className="hover:text-[#004983] transition-colors">Analytics</Link>
+        <div className="bg-surface font-body text-on-surface antialiased">
+            {/* TopNavBar */}
+            <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${scrolled ? 'bg-white/80 backdrop-blur-xl shadow-xl shadow-blue-900/5' : 'bg-transparent py-2'}`}>
+                <nav className="flex justify-between items-center px-8 py-4 w-full">
+                    <div className="flex items-center gap-8">
+                        <span className="text-2xl font-extrabold tracking-tight text-[#004983] font-headline">Clinical Horizon</span>
+                        <div className="hidden md:flex gap-6 items-center">
+                            <Link className="text-[#004983] font-bold border-b-2 border-[#004983] font-headline text-lg" to="/">Dashboard</Link>
+                            <Link className="text-slate-500 hover:text-[#004983] transition-all duration-300 font-headline text-lg" to="#">Hospital Network</Link>
+                            <Link className="text-slate-500 hover:text-[#004983] transition-all duration-300 font-headline text-lg" to="#">Resources</Link>
                         </div>
                     </div>
-
                     <div className="flex items-center gap-4">
-                        <div className="hidden lg:flex items-center bg-[#edeeef]/50 px-4 py-2 rounded-full border border-outline-variant/30 group">
-                            <span className="material-symbols-outlined text-outline text-lg">search</span>
-                            <input className="bg-transparent border-none focus:ring-0 text-xs w-40 ml-2 font-medium" placeholder="Search facilities..." type="text"/>
+                        <div className="hidden lg:flex bg-slate-100/50 rounded-full px-4 py-2 items-center gap-2">
+                            <span className="material-symbols-outlined text-slate-500 text-sm">search</span>
+                            <input className="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search facilities..." type="text"/>
                         </div>
-                        <Link to="/login" className="btn-primary !px-6 !py-2.5 text-sm shadow-lg shadow-[#004983]/10">
-                            Dashboard Access
-                        </Link>
+                        <div className="flex gap-2">
+                            <button className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90">
+                                <span className="material-symbols-outlined text-slate-600">dark_mode</span>
+                            </button>
+                            <button className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90">
+                                <span className="material-symbols-outlined text-slate-600">notifications</span>
+                            </button>
+                            <Link to="/login" className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90">
+                                <span className="material-symbols-outlined text-slate-600">account_circle</span>
+                            </Link>
+                        </div>
                     </div>
                 </nav>
             </header>
 
-            <main className="flex-grow">
-                {/* Hero Section */}
-                <section className="relative pt-40 pb-32 px-6 overflow-hidden min-h-[90vh] flex flex-col justify-center">
-                    {/* Atmospheric Backgrounds */}
-                    <div className="absolute top-[-20%] left-[-10%] w-[60%] h-[60%] bg-[#a3c9ff]/20 rounded-full blur-[120px]"></div>
-                    <div className="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-[#d3e4ff]/30 rounded-full blur-[100px]"></div>
-                    
-                    <div className="max-w-5xl mx-auto text-center relative z-10 w-full">
-                        <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#004983]/5 text-[#004983] font-headline font-bold text-xs uppercase tracking-widest mb-8 border border-[#004983]/10">
-                            <span className="relative flex h-2 w-2">
-                                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#004983] opacity-75"></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-[#004983]"></span>
-                            </span>
-                            Live Bed Tracking Protocol
-                        </span>
-                        
-                        <h1 className="text-6xl md:text-8xl font-extrabold font-headline tracking-tighter text-on-surface leading-[1.05] mb-8">
-                            Optimizing Healthcare <br/>
-                            <span className="text-[#004983]">Throughput Horizon.</span>
+            <main className="pt-24 min-h-screen">
+                {/* Hero Section: Split Layout */}
+                <section className="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    <div className="space-y-8">
+                        <div className="inline-flex items-center px-4 py-2 rounded-full bg-[#d3e4ff] text-[#004882] text-xs font-bold tracking-widest uppercase">
+                            System Version 4.0 Live
+                        </div>
+                        <h1 className="text-6xl lg:text-7xl font-extrabold font-headline leading-[1.1] tracking-tight text-on-surface">
+                            The Horizon of <span className="text-gradient">Patient Care</span>
                         </h1>
-                        <p className="text-xl text-on-surface-variant max-w-2xl mx-auto font-medium leading-relaxed font-body mb-12">
-                            A centralized ecosystem for the digital coordination of hospital beds. Ensure clinical efficiency through real-time data transparency.
+                        <p className="text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                            Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
                         </p>
+                        
+                        {/* Integrated Search Card */}
+                        <div className="glass-panel p-6 rounded-full shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl">
+                            <div className="flex flex-col md:flex-row gap-4">
+                                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-[#edeeef] rounded-full">
+                                    <span className="material-symbols-outlined text-[#004983]">local_hospital</span>
+                                    <div className="flex flex-col text-left">
+                                        <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Facility</span>
+                                        <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text"/>
+                                    </div>
+                                </div>
+                                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-[#edeeef] rounded-full">
+                                    <span className="material-symbols-outlined text-[#004983]">bed</span>
+                                    <div className="flex flex-col text-left">
+                                        <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Department</span>
+                                        <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text"/>
+                                    </div>
+                                </div>
+                                <button 
+                                    onClick={() => navigate('/login')}
+                                    className="btn-gradient text-white px-8 py-3 rounded-full font-bold shadow-lg shadow-[#004983]/20 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2"
+                                >
+                                    <span>Analyze</span>
+                                    <span className="material-symbols-outlined text-sm">trending_up</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
 
-                        {/* Search Card Pill */}
-                        <div className="max-w-4xl mx-auto">
-                            <div className="glass-panel p-2 rounded-[2.5rem] shadow-2xl shadow-[#004983]/10 border border-white">
-                                <div className="bg-white rounded-[2rem] p-6 md:p-8 grid grid-cols-1 md:grid-cols-4 gap-6 items-end">
-                                    <div className="space-y-2 text-left">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Location</label>
-                                        <div className="flex items-center bg-surface-container-high px-4 py-4 rounded-2xl border border-transparent focus-within:border-[#004983]/20 transition-all">
-                                            <span className="material-symbols-outlined text-[#004983] mr-3">map</span>
-                                            <input className="bg-transparent border-none focus:ring-0 text-sm font-bold w-full" placeholder="e.g. London" type="text"/>
-                                        </div>
+                    {/* High-Quality Visual Anchor */}
+                    <div className="relative group">
+                        <div className="absolute -inset-4 bg-gradient-to-tr from-[#004983]/10 to-[#004e61]/10 blur-3xl opacity-50 rounded-full"></div>
+                        <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-[#edeeef] shadow-2xl">
+                            <img 
+                                className="w-full h-full object-cover" 
+                                alt="hospital hallway" 
+                                src="/images/stitch/hero_hallway.jpg" 
+                            />
+                            {/* Glass Data Overlay */}
+                            <div className="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs bg-white/80">
+                                <div className="flex items-center gap-4 mb-4">
+                                    <div className="p-3 bg-[#d3e4ff] rounded-xl text-[#004882]">
+                                        <span className="material-symbols-outlined">insights</span>
                                     </div>
-                                    <div className="space-y-2 text-left">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Establishment</label>
-                                        <div className="flex items-center bg-surface-container-high px-4 py-4 rounded-2xl border border-transparent focus-within:border-[#004983]/20 transition-all">
-                                            <span className="material-symbols-outlined text-[#004983] mr-3">hospital</span>
-                                            <input className="bg-transparent border-none focus:ring-0 text-sm font-bold w-full" placeholder="Any Center" type="text"/>
-                                        </div>
+                                    <div className="text-left">
+                                        <h4 className="font-headline font-bold text-sm">Live Occupancy</h4>
+                                        <p className="text-xs text-on-surface-variant">Central Metropolitan</p>
                                     </div>
-                                    <div className="space-y-2 text-left">
-                                        <label className="text-[10px] font-bold uppercase tracking-widest text-outline ml-1">Criticality</label>
-                                        <div className="flex items-center bg-surface-container-high px-4 py-4 rounded-2xl border border-transparent focus-within:border-[#004983]/20 transition-all">
-                                            <span className="material-symbols-outlined text-[#004983] mr-3">medical_services</span>
-                                            <select className="bg-transparent border-none focus:ring-0 text-sm font-bold w-full appearance-none">
-                                                <option>All Bed Types</option>
-                                                <option>Emergency Room</option>
-                                                <option>ICU Units</option>
-                                            </select>
-                                        </div>
-                                    </div>
-                                    <div className="pt-4 md:pt-0">
-                                        <button 
-                                            onClick={() => navigate('/login')}
-                                            className="horizon-gradient w-full py-4 rounded-2xl text-white font-bold font-headline shadow-lg shadow-[#004983]/20 flex items-center justify-center gap-2 hover:scale-[1.02] transition-transform"
-                                        >
-                                            <span className="material-symbols-outlined">pageview</span>
-                                            Begin Life-Search
-                                        </button>
-                                    </div>
+                                </div>
+                                <div className="h-2 w-full bg-[#e1e3e4] rounded-full overflow-hidden">
+                                    <div className="h-full bg-[#004983] w-[82%]"></div>
+                                </div>
+                                <p className="mt-2 text-right text-xs font-bold text-[#004983]">82% Capacity</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                {/* Stats Counter Section */}
+                <section className="bg-surface-container-low py-16">
+                    <div className="max-w-[1440px] mx-auto px-8">
+                        <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-32 h-32 rounded-full border-4 border-[#004983]/20 flex items-center justify-center relative">
+                                    <div className="absolute inset-0 border-4 border-[#004983] border-t-transparent rounded-full rotate-45"></div>
+                                    <span className="text-3xl font-extrabold font-headline text-on-surface">98.4%</span>
+                                </div>
+                                <div className="space-y-1">
+                                    <h5 className="font-bold text-sm text-on-surface uppercase tracking-widest">Uptime</h5>
+                                    <p className="text-xs text-on-surface-variant">Mission critical reliability</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-32 h-32 rounded-full border-4 border-[#004e61]/20 flex items-center justify-center relative">
+                                    <div className="absolute inset-0 border-4 border-[#004e61] border-b-transparent rounded-full -rotate-12"></div>
+                                    <span className="text-3xl font-extrabold font-headline text-on-surface">14ms</span>
+                                </div>
+                                <div className="space-y-1">
+                                    <h5 className="font-bold text-sm text-on-surface uppercase tracking-widest">Latency</h5>
+                                    <p className="text-xs text-on-surface-variant">Real-time synchronization</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-32 h-32 rounded-full border-4 border-[#28619e]/20 flex items-center justify-center relative">
+                                    <div className="absolute inset-0 border-4 border-[#28619e] border-l-transparent rounded-full rotate-180"></div>
+                                    <span className="text-3xl font-extrabold font-headline text-on-surface">{stats.hospitalCount || 520}+</span>
+                                </div>
+                                <div className="space-y-1">
+                                    <h5 className="font-bold text-sm text-on-surface uppercase tracking-widest">Hospitals</h5>
+                                    <p className="text-xs text-on-surface-variant">Global network integration</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col items-center text-center space-y-4">
+                                <div className="w-32 h-32 rounded-full border-4 border-[#ba1a1a]/20 flex items-center justify-center relative">
+                                    <div className="absolute inset-0 border-4 border-[#ba1a1a] border-r-transparent rounded-full"></div>
+                                    <span className="text-3xl font-extrabold font-headline text-on-surface">24%</span>
+                                </div>
+                                <div className="space-y-1">
+                                    <h5 className="font-bold text-sm text-on-surface uppercase tracking-widest">Efficiency</h5>
+                                    <p className="text-xs text-on-surface-variant">Average increase in flow</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                {/* Stat Counters Section */}
-                <section className="py-24 bg-surface-container-low border-y border-outline-variant/30">
-                    <div className="max-w-7xl mx-auto px-8">
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center items-center">
-                            <div className="space-y-3">
-                                <p className="text-[#004983] font-headline text-5xl font-extrabold tracking-tighter">{stats.hospitalCount || 500}+</p>
-                                <p className="text-on-surface-variant font-bold tracking-widest uppercase text-[10px]">Establishments Linked</p>
-                            </div>
-                            <div className="flex justify-center hidden md:block">
-                                <div className="h-16 w-px bg-outline-variant/50"></div>
-                            </div>
-                            <div className="space-y-3">
-                                <p className="text-[#004983] font-headline text-5xl font-extrabold tracking-tighter">{stats.totalBeds.toLocaleString()}+</p>
-                                <p className="text-on-surface-variant font-bold tracking-widest uppercase text-[10px]">Beds Tracked Live</p>
-                            </div>
+                {/* Hospital CTA: Clinical Precision Section */}
+                <section className="py-24 px-8">
+                    <div className="max-w-7xl mx-auto rounded-[3rem] bg-[#004983] relative overflow-hidden group shadow-2xl">
+                        <div className="absolute inset-0 opacity-10 mix-blend-overlay">
+                            <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white to-transparent"></div>
                         </div>
-                    </div>
-                </section>
-
-                {/* Bento Matrix Section */}
-                <section className="py-32 px-8 bg-surface">
-                    <div className="max-w-7xl mx-auto">
-                        <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-                            <div className="max-w-xl">
-                                <h2 className="text-4xl md:text-5xl font-extrabold font-headline text-on-surface mb-6 leading-tight">Precision Engineered For Clinical Environments.</h2>
-                                <p className="text-on-surface-variant font-medium">Streamlining the administrative journey to prioritize critical patient care above all.</p>
-                            </div>
-                            <Link to="#" className="flex items-center gap-2 text-[#004983] font-bold border-b-2 border-[#004983] pb-1 hover:gap-4 transition-all">
-                                Core Capabilities <span className="material-symbols-outlined">arrow_forward</span>
-                            </Link>
-                        </div>
-
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-                            {/* Feature 1 */}
-                            <div className="md:col-span-8 bg-surface-container rounded-[2.5rem] p-10 border border-outline-variant/30 relative overflow-hidden group">
-                                <div className="relative z-10 max-w-sm">
-                                    <span className="material-symbols-outlined text-[#004983] text-4xl mb-6">sensors</span>
-                                    <h3 className="text-3xl font-extrabold font-headline mb-4">Real-time Telemetry</h3>
-                                    <p className="text-on-surface-variant font-medium leading-relaxed">Latency-free data synchronization across the entire facility network. Know exactly when a bed becomes available.</p>
-                                </div>
-                                <div className="absolute right-[-10%] bottom-[-10%] w-[300px] h-[300px] opacity-10 group-hover:opacity-20 transition-opacity">
-                                    <img src="/images/stitch/monitor.jpg" alt="monitor" className="w-full h-full object-contain" />
+                        <div className="relative px-8 md:px-20 py-20 flex flex-col md:flex-row items-center justify-between gap-12 text-left">
+                            <div className="max-w-2xl space-y-6">
+                                <h2 className="text-4xl md:text-5xl font-extrabold font-headline text-white leading-tight">
+                                    Ready to Orchestrate Your Facility?
+                                </h2>
+                                <p className="text-[#c5dbff] text-lg">
+                                    Join the leading healthcare institutions using Clinical Horizon to reduce wait times and improve patient outcomes through intelligent logistics.
+                                </p>
+                                <div className="flex flex-wrap gap-4 pt-4">
+                                    <Link to="/register" className="bg-white text-[#004983] px-8 py-4 rounded-full font-bold shadow-xl hover:bg-[#d3e4ff] transition-colors flex items-center gap-2">
+                                        Request Facility Demo
+                                        <span className="material-symbols-outlined">arrow_forward</span>
+                                    </Link>
+                                    <button className="border-2 border-white/30 text-white px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-colors">
+                                        View Case Studies
+                                    </button>
                                 </div>
                             </div>
-
-                            {/* Feature 2 */}
-                            <div className="md:col-span-4 bg-[#004e61] rounded-[2.5rem] p-10 text-white border border-white/10 flex flex-col justify-between">
-                                <span className="material-symbols-outlined text-4xl opacity-50">verified_user</span>
-                                <div>
-                                    <h3 className="text-2xl font-extrabold font-headline mb-4 tracking-tight">HIPAA Compliant Matrix</h3>
-                                    <p className="opacity-70 text-sm font-medium">Enterprise-grade encryption protecting sensitive patient flow data and institutional privacy.</p>
-                                </div>
-                            </div>
-
-                            {/* Feature 3 */}
-                            <div className="md:col-span-4 bg-[#d3e4ff] rounded-[2.5rem] p-10 border border-[#004983]/10 flex flex-col justify-between">
-                                <span className="material-symbols-outlined text-[#004983] text-4xl">automation</span>
-                                <div>
-                                    <h3 className="text-2xl font-extrabold font-headline text-[#001c38] mb-4 tracking-tight">Predictive Flow</h3>
-                                    <p className="text-[#004882] text-sm font-semibold uppercase tracking-tighter">AI-Driven Capacity Management</p>
-                                </div>
-                            </div>
-
-                            {/* Feature 4 */}
-                            <div className="md:col-span-8 glass-panel rounded-[2.5rem] p-10 border border-outline-variant/50 flex flex-col md:flex-row items-center gap-10">
-                                <div className="w-48 h-48 rounded-[2rem] overflow-hidden shadow-xl border-4 border-white flex-shrink-0">
-                                    <img className="w-full h-full object-cover" src="/images/stitch/hero_lobby.jpg" />
-                                </div>
-                                <div>
-                                    <h3 className="text-3xl font-extrabold font-headline mb-4 text-[#004983]">Multi-Facility Hub</h3>
-                                    <p className="text-on-surface-variant font-medium leading-relaxed">Command any number of medical centers from a unified Clinical Horizon portal.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Testimonial Banner */}
-                <section className="py-32 px-6">
-                    <div className="max-w-7xl mx-auto bg-[#004983] rounded-[3.5rem] p-12 md:p-24 relative overflow-hidden">
-                        <div className="absolute top-0 right-0 w-1/2 h-full opacity-[0.05]">
-                            <img className="w-full h-full object-cover" src="/images/stitch/dr_elena.jpg" />
-                        </div>
-                        <div className="max-w-2xl relative z-10 text-white">
-                            <span className="material-symbols-outlined text-5xl mb-8 opacity-50">format_quote</span>
-                            <h2 className="text-4xl md:text-5xl font-extrabold font-headline leading-tight mb-8">"Providing an unprecedented layer of speed to patient transitions."</h2>
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 rounded-full border-2 border-white/20 overflow-hidden">
-                                     <img src="/images/stitch/dr_elena.jpg" className="w-full h-full object-cover" />
-                                </div>
-                                <div>
-                                    <p className="font-bold">Dr. Elena Sterling</p>
-                                    <p className="text-sm opacity-60">Director of Clinical Coordination</p>
+                            <div className="w-full md:w-auto">
+                                <div className="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20 text-left">
+                                    <div className="flex items-center gap-4 mb-6">
+                                        <img className="w-16 h-16 rounded-full object-cover border-2 border-white/40" src="/images/stitch/dr_elena.jpg" />
+                                        <div>
+                                            <p className="text-white font-bold">Dr. Elena Rodriguez</p>
+                                            <p className="text-[#c5dbff] text-xs">Chief of Operations, Metro Health</p>
+                                        </div>
+                                    </div>
+                                    <p className="text-white/90 italic font-body leading-relaxed max-w-xs">
+                                        "Clinical Horizon transformed our patient flow. We've seen a 30% reduction in ED boarding times in just six months."
+                                    </p>
                                 </div>
                             </div>
                         </div>
@@ -223,22 +217,17 @@ const LandingPage = () => {
                 </section>
             </main>
 
-            {/* Global Footer */}
-            <footer className="py-20 bg-surface border-t border-outline-variant/20">
-                <div className="max-w-7xl mx-auto px-6">
-                    <div className="grid grid-cols-1 md:grid-cols-2 justify-between items-center gap-12">
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-2">
-                                <span className="material-symbols-outlined text-[#004983] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>dataset</span>
-                                <span className="text-2xl font-extrabold tracking-tighter text-[#004983] font-headline">Clinical Horizon</span>
-                            </div>
-                            <p className="text-xs text-outline font-medium">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
-                        </div>
-                        <div className="flex flex-wrap items-center md:justify-end gap-x-10 gap-y-4">
-                            <Link to="#" className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-[#004983] transition-colors">Privacy Disclosure</Link>
-                            <Link to="#" className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-[#004983] transition-colors">Service Standards</Link>
-                            <Link to="#" className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-[#004983] transition-colors">Security Validation</Link>
-                        </div>
+            {/* Footer */}
+            <footer className="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200/50">
+                <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+                    <div className="flex flex-col md:flex-row items-center gap-8">
+                        <span className="text-[#004983] font-extrabold font-headline">Clinical Horizon</span>
+                        <p className="font-['Inter'] text-xs text-slate-500">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
+                    </div>
+                    <div className="flex gap-6">
+                        <Link className="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" to="#">Privacy Policy</Link>
+                        <Link className="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" to="#">Terms of Service</Link>
+                        <Link className="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" to="#">Security Compliance</Link>
                     </div>
                 </div>
             </footer>
