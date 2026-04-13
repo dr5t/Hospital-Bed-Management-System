@@ -135,7 +135,65 @@ function App() {
                   <UserDashboardView />
                 } 
               />
-              <Route path="*" element={<Navigate to="/" />} />
+              <Route 
+                path="/maintenance" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <MaintenanceQueue />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/discharge" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <DischargeFlow />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/logs" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
+                    <AuditLogs />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/notifications" 
+                element={
+                  <ProtectedRoute>
+                    <NotificationCenter />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/help" 
+                element={
+                  <ProtectedRoute>
+                    <HelpCenter />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/staffing" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <StaffRoster />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/settings" 
+                element={
+                  <ProtectedRoute>
+                    <AccountSettings />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route path="/privacy" element={<PrivacyTerms />} />
+              <Route path="/password-reset" element={<PasswordReset />} />
+              <Route path="*" element={<HighFidelityNotFound />} />
             </Routes>
         </Suspense>
       </Router>

@@ -38,27 +38,64 @@ const DashboardLayout = ({ children }) => {
     '/admin': { label: 'Network Control', parent: 'Global Command' },
     '/bed-grid': { label: 'Inventory Grid', parent: 'Asset Hub' },
     '/hospital-overview': { label: 'Facility Stats', parent: 'Network' },
+    '/maintenance': { label: 'Maintenance Queue', parent: 'Asset Hub' },
+    '/discharge': { label: 'Discharge Flow', parent: 'Care Matrix' },
+    '/logs': { label: 'System Activity', parent: 'Global Command' },
+    '/notifications': { label: 'Alert Center', parent: 'Account Hub' },
+    '/help': { label: 'Resource Center', parent: 'Account Hub' },
+    '/staffing': { label: 'Workforce Roster', parent: 'Workflow' },
+    '/settings': { label: 'Institutional Profile', parent: 'Account Hub' },
+    '/nearby': { label: 'Facility Search', parent: 'Account Hub' },
   };
 
   const currentMeta = menuMapping[location.pathname] || { label: 'Dashboard', parent: 'System' };
 
-  const getNavLinks = () => {
-    const common = [
-      { label: 'Dashboard', icon: 'dashboard', href: '/dashboard', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
-    ];
+  const getNavCategories = () => {
+    const roles = user?.role ? [user.role] : [];
     
-    const roleBased = [
-      { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin', 'admin', 'superadmin'] },
-      { label: 'Bed Grid', icon: 'grid_view', href: '/bed-grid', roles: ['hospital_admin', 'admin', 'superadmin'] },
-      { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin', 'admin', 'superadmin'] },
-      { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin', 'admin', 'superadmin'] },
-      { label: 'Workflow Approval', icon: 'verified', href: '/approvals', roles: ['admin', 'superadmin'] },
-      { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
-      { label: 'Hospital Overview', icon: 'business', href: '/hospital-overview', roles: ['admin', 'superadmin'] },
-      { label: 'Patient Locator', icon: 'near_me', href: '/nearby', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
-    ];
-
-    return [...common, ...roleBased].filter(link => link.roles.includes(user?.role));
+    return [
+      {
+        id: 'command',
+        label: 'Command',
+        links: [
+          { label: 'Dashboard', icon: 'dashboard', href: '/dashboard', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
+          { label: 'Audit Logs', icon: 'history_edu', href: '/logs', roles: ['admin', 'superadmin'] },
+        ]
+      },
+      {
+        id: 'clinical',
+        label: 'Clinical',
+        links: [
+          { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Discharge', icon: 'logout', href: '/discharge', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Staffing', icon: 'groups', href: '/staffing', roles: ['hospital_admin', 'admin', 'superadmin'] },
+        ]
+      },
+      {
+        id: 'assets',
+        label: 'Assets',
+        links: [
+          { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Bed Grid', icon: 'grid_view', href: '/bed-grid', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Maintenance', icon: 'build_circle', href: '/maintenance', roles: ['hospital_admin', 'admin', 'superadmin'] },
+        ]
+      },
+      {
+        id: 'account',
+        label: 'Hub',
+        links: [
+          { label: 'Notifications', icon: 'notifications_active', href: '/notifications', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Settings', icon: 'settings', href: '/settings', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Help Center', icon: 'help_center', href: '/help', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Patient Locator', icon: 'near_me', href: '/nearby', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+        ]
+      }
+    ].map(cat => ({
+      ...cat,
+      links: cat.links.filter(link => link.roles.includes(user?.role))
+    })).filter(cat => cat.links.length > 0);
   };
 
   return (
@@ -77,13 +114,18 @@ const DashboardLayout = ({ children }) => {
             </p>
         </div>
 
-        <nav className="flex-1 px-4 space-y-1 mt-6">
-          {getNavLinks().map((link) => (
-            <SidebarLink 
-              key={link.label}
-              {...link}
-              active={location.pathname === link.href}
-            />
+        <nav className="flex-1 px-4 mt-6 space-y-6 overflow-y-auto no-scrollbar pb-10">
+          {getNavCategories().map((category) => (
+            <div key={category.id} className="space-y-1">
+              <h3 className="px-4 text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">{category.label}</h3>
+              {category.links.map((link) => (
+                <SidebarLink 
+                  key={link.label}
+                  {...link}
+                  active={location.pathname === link.href}
+                />
+              ))}
+            </div>
           ))}
         </nav>
 
