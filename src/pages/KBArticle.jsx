@@ -16,7 +16,7 @@ const KBArticle = () => {
                             { name: 'Admin Logs', icon: 'history_edu' },
                             { name: 'Legal/Terms', icon: 'gavel' },
                         ].map((nav, i) => (
-                            <button key={i} className={`w-full flex items-center gap-4 p-4 rounded-xl transition-all ${nav.active ? 'bg-primary/5 text-primary border border-primary/10' : 'text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-surface-container-low'}`}>
+                            <button key={i} className={`w-full flex items-center gap-4 p-4 rounded-xl btn-neon-flow ${nav.active ? 'bg-primary/5 text-primary border border-primary/10' : 'text-on-surface-variant opacity-60'}`}>
                                 <span className="material-symbols-outlined text-xl">{nav.icon}</span>
                                 <span className="text-xs font-black uppercase tracking-widest">{nav.name}</span>
                             </button>
@@ -27,7 +27,7 @@ const KBArticle = () => {
                 <div className="bg-tertiary p-8 rounded-[2.5rem] text-white shadow-xl shadow-tertiary/20">
                     <h4 className="text-[10px] font-black uppercase tracking-widest opacity-80 mb-2">Support Direct</h4>
                     <p className="font-headline font-black text-lg leading-tight mb-6">Can't find the institutional protocol?</p>
-                    <button className="w-full py-4 bg-white text-tertiary rounded-xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg active:scale-95 transition-all">Chat with Support</button>
+                    <button className="w-full py-4 bg-white text-tertiary rounded-xl btn-neon-flow text-[10px] shadow-lg">Chat with Support</button>
                 </div>
             </aside>
 
@@ -115,11 +115,11 @@ const KBArticle = () => {
                         <div className="mt-20 pt-10 border-t border-outline-variant/10 flex flex-col items-center gap-6">
                             <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-on-surface-variant">Was this protocol helpful?</h3>
                             <div className="flex gap-4">
-                                <button className="px-10 py-3 bg-surface-container rounded-2xl flex items-center gap-3 hover:bg-primary/5 hover:text-primary transition-all">
+                                <button className="px-10 py-3 bg-surface-container rounded-2xl btn-neon-flow flex items-center gap-3">
                                     <span className="material-symbols-outlined text-xl">thumb_up</span>
                                     <span className="text-[10px] font-black uppercase tracking-widest">Helpful</span>
                                 </button>
-                                <button className="px-10 py-3 bg-surface-container rounded-2xl flex items-center gap-3 hover:bg-error/5 hover:text-error transition-all">
+                                <button className="px-10 py-3 bg-surface-container rounded-2xl btn-neon-flow flex items-center gap-3">
                                     <span className="material-symbols-outlined text-xl">thumb_down</span>
                                     <span className="text-[10px] font-black uppercase tracking-widest">Improve</span>
                                 </button>
