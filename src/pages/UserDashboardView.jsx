@@ -38,7 +38,7 @@ const UserDashboardView = () => {
                                 type="text"
                             />
                         </div>
-                        <button className="bg-primary text-white px-10 py-4 rounded-[1.75rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3">
+                        <button className="btn-neon-flow bg-primary text-white px-10 py-4 rounded-[1.75rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 flex items-center gap-3">
                             <span>Locate Units</span>
                             <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>near_me</span>
                         </button>
@@ -52,7 +52,7 @@ const UserDashboardView = () => {
                                 <span className="material-symbols-outlined text-xl group-hover:translate-y-1 transition-transform">expand_more</span>
                             </div>
                         </div>
-                        <button className="w-20 bg-surface-container-low/50 rounded-[2rem] flex items-center justify-center border border-white/40 shadow-inner hover:bg-white transition-all group">
+                        <button className="btn-neon-flow w-20 bg-surface-container-low/50 rounded-[2rem] flex items-center justify-center border border-white/40 shadow-inner group">
                             <span className="material-symbols-outlined text-on-surface-variant text-2xl group-hover:rotate-90 transition-transform">tune</span>
                         </button>
                     </div>
@@ -104,7 +104,7 @@ const UserDashboardView = () => {
                                         ))}
                                     </div>
 
-                                    <button className={`w-full py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl transition-all active:scale-95 ${hospital.active ? 'bg-primary text-white shadow-primary/20 hover:shadow-primary/30' : 'bg-white text-primary border-2 border-primary/10'}`}>
+                                    <button className={`btn-neon-flow w-full py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl ${hospital.active ? 'bg-primary text-white shadow-primary/20' : 'bg-white text-primary border-2 border-primary/10'}`}>
                                         {hospital.active ? 'Request Admission' : 'View Full Matrix'}
                                         <span className="material-symbols-outlined text-lg">{hospital.active ? 'clinical_notes' : 'arrow_forward'}</span>
                                     </button>
@@ -147,10 +147,10 @@ const UserDashboardView = () => {
 
                             {/* Map Controls */}
                             <div className="absolute bottom-10 right-10 flex flex-col gap-4">
-                                <button className="w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary hover:scale-110 active:scale-95 transition-all">
+                                <button className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined text-2xl font-black">add</span>
                                 </button>
-                                <button className="w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary hover:scale-110 active:scale-95 transition-all">
+                                <button className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined text-2xl font-black">remove</span>
                                 </button>
                             </div>
