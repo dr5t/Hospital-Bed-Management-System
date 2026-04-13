@@ -180,7 +180,7 @@ const MaintenanceQueue = () => {
                         <h4 className="font-manrope font-black text-2xl text-primary mb-3">Predictive Cleaning</h4>
                         <p className="text-sm font-medium text-on-surface-variant/80 leading-relaxed mb-8">AI suggests Ward 4 Beds will require immediate deep turnover in the next 45 minutes based on patient discharge velocity.</p>
                     </div>
-                    <button className="w-full py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest shadow-xl shadow-primary/20 transition-all hover:bg-primary-container active:scale-95">Enable Auto-Queue</button>
+                    <button className="btn-neon-flow w-full py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest">Enable Auto-Queue</button>
                 </div>
                 
                 <div className="md:col-span-2 bg-slate-900 rounded-3xl relative overflow-hidden group">
