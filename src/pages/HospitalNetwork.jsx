@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const HospitalNetwork = () => {
     return (
         <div className="bg-surface text-on-surface min-h-screen font-body">
-            {/* TopNavBar */}
+                             
             <nav className="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm flex justify-between items-center px-8 h-16">
                 <div className="flex items-center gap-8">
                     <Link to="/" className="text-xl font-bold text-primary dark:text-blue-100 tracking-tighter font-headline">Clinical Horizon</Link>
@@ -29,7 +29,7 @@ const HospitalNetwork = () => {
             </nav>
 
             <div className="pt-20 px-8 pb-12 max-w-[1440px] mx-auto text-left">
-                {/* Header Section */}
+                                      
                 <header className="mb-12">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                         <div>
@@ -49,9 +49,9 @@ const HospitalNetwork = () => {
                     </div>
                 </header>
 
-                {/* Bento Grid Layout */}
+                                         
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                    {/* Map Card */}
+                                    
                     <div className="lg:col-span-8 bg-surface-container-lowest rounded-[2.5rem] overflow-hidden relative shadow-xl shadow-blue-900/5 h-[450px] border border-white/60">
                         <div className="absolute top-8 left-8 z-10">
                             <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-lg border border-white/40">
@@ -85,7 +85,7 @@ const HospitalNetwork = () => {
                         </div>
                     </div>
 
-                    {/* Transfer pulse card */}
+                                               
                     <div className="lg:col-span-4 flex flex-col gap-8">
                         <div className="bg-primary p-10 rounded-[2.5rem] text-white flex-grow relative overflow-hidden group">
                             <div className="absolute -right-16 -bottom-16 opacity-10 group-hover:scale-110 transition-transform duration-700">
@@ -115,7 +115,7 @@ const HospitalNetwork = () => {
                         </div>
                     </div>
 
-                    {/* Facility Directory */}
+                                              
                     <div className="lg:col-span-12">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4">
                             <h2 className="text-2xl font-black font-headline text-on-surface uppercase tracking-tight">Facility Directory</h2>
@@ -190,7 +190,7 @@ const HospitalNetwork = () => {
                 </div>
             </div>
 
-            {/* Redirection FAB */}
+                                   
             <button className="btn-neon-flow fixed bottom-10 right-10 horizon-gradient text-white px-8 py-5 rounded-[2rem] shadow-2xl flex items-center gap-4 z-50">
                 <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_share</span>
                 <span className="font-black text-xs uppercase tracking-[0.2em]">Initiate Redirection</span>

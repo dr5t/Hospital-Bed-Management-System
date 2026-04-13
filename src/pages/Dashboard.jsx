@@ -5,7 +5,7 @@ const Dashboard = () => {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
+                              
         <div className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 text-left">
           <div>
             <h1 className="text-3xl font-extrabold text-on-surface tracking-tight mb-2 font-headline">Hospital Capacity Overview</h1>
@@ -20,7 +20,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Metric Cards (Bento Grid Style) */}
+                                               
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           <div className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left transition-all hover:scale-[1.02] cursor-pointer">
             <div className="flex justify-between items-start mb-6">
@@ -71,7 +71,7 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Middle Section: Live Status & Visual Breakdown */}
+                                                              
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
           <div className="lg:col-span-2 bg-white/70 backdrop-blur-md p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 text-left">
             <div className="flex justify-between items-center mb-10">
@@ -138,9 +138,9 @@ const Dashboard = () => {
           </div>
         </div>
 
-        {/* Table Section: Admissions & Discharges */}
+                                                      
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-          {/* Recent Admissions */}
+                                   
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Recent Admissions</h2>
@@ -185,7 +185,7 @@ const Dashboard = () => {
             </div>
           </div>
 
-          {/* Pending Discharges */}
+                                    
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Pending Discharges</h2>

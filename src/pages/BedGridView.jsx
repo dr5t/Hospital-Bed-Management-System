@@ -17,7 +17,7 @@ const BedGridView = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                {/* Header Section with Stats */}
+                                                 
                 <section className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-4 text-left">
                     <div>
                         <h1 className="text-4xl font-extrabold text-primary tracking-tighter mb-4 font-headline uppercase">Bed Inventory</h1>
@@ -27,7 +27,7 @@ const BedGridView = () => {
                         </div>
                     </div>
                     
-                    {/* Summary Bento */}
+                                         
                     <div className="flex gap-4">
                         {[
                             { label: 'Available', val: '38', color: 'tertiary' },
@@ -42,7 +42,7 @@ const BedGridView = () => {
                     </div>
                 </section>
 
-                {/* Filter Bar */}
+                                  
                 <div className="bg-surface-container-low/50 backdrop-blur-md rounded-[2.5rem] p-5 border border-white/60 flex flex-wrap items-center justify-between gap-8 shadow-inner">
                     <div className="flex flex-wrap items-center gap-4">
                         <div className="relative group">
@@ -80,7 +80,7 @@ const BedGridView = () => {
                     </div>
                 </div>
 
-                {/* Bed Grid */}
+                                
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
                     {beds.map((bed, i) => (
                         <motion.div 
@@ -140,7 +140,7 @@ const BedGridView = () => {
                                 </div>
                             )}
 
-                            {/* Action Overlay */}
+                                                  
                             <div className="absolute inset-0 bg-primary/20 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                 <div className="bg-white px-6 py-3 rounded-2xl shadow-2xl scale-90 group-hover:scale-100 transition-transform">
                                     <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">View Details</p>
@@ -149,7 +149,7 @@ const BedGridView = () => {
                         </motion.div>
                     ))}
                     
-                    {/* Add Bed Placeholder */}
+                                               
                     <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 btn-neon-flow bg-white group hover:border-primary/50 transition-colors">
                         <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                             <span className="material-symbols-outlined text-3xl">add</span>
@@ -159,7 +159,7 @@ const BedGridView = () => {
                 </div>
             </div>
 
-            {/* Floating Telemetry Hub */}
+                                          
             <div className="fixed bottom-10 right-10 z-[100] flex flex-col items-end gap-6">
                 <motion.div 
                     initial={{ opacity: 0, x: 20 }}

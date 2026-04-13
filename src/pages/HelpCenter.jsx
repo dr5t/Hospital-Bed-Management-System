@@ -24,7 +24,7 @@ const HelpCategory = ({ title, description, icon, colorClass, delay }) => (
 const HelpCenter = () => {
     return (
         <div className="space-y-12 max-w-7xl mx-auto pb-20">
-            {/* Search Hero Section */}
+                                       
             <div className="relative bg-primary rounded-[2.5rem] p-12 overflow-hidden shadow-2xl shadow-primary/20">
                 <div className="relative z-10 max-w-2xl">
                     <h2 className="font-manrope font-black text-5xl text-white mb-6 tracking-tighter leading-[1.05]">Clinical Knowledge Hub</h2>
@@ -51,13 +51,13 @@ const HelpCenter = () => {
                     </div>
                 </div>
 
-                {/* Abstract Geometric Decoration */}
+                                                     
                 <div className="absolute right-[-10%] top-[-20%] opacity-10">
                     <span className="material-symbols-outlined text-[400px] text-white rotate-[15deg] select-none" style={{ fontVariationSettings: "'FILL' 1" }}>menu_book</span>
                 </div>
             </div>
 
-            {/* Category Grid */}
+                                 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <HelpCategory 
                     title="Platform Basics" 
@@ -103,7 +103,7 @@ const HelpCenter = () => {
                 />
             </div>
 
-            {/* Support Call-to-Action */}
+                                          
             <div className="bg-surface-container rounded-[2.5rem] p-12 border border-outline-variant/10 flex flex-col md:flex-row items-center justify-between gap-12 relative overflow-hidden group">
                 <div className="relative z-10 flex-1">
                     <h3 className="font-manrope font-black text-3xl text-primary mb-4 tracking-tighter">Need Institutional Support?</h3>
@@ -118,7 +118,7 @@ const HelpCenter = () => {
                 </div>
             </div>
 
-            {/* FAQ Accordion Section (Simplified for Prototype) */}
+                                                                    
             <div className="max-w-3xl mx-auto space-y-4 py-10">
                 <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-center text-on-surface-variant mb-12">Institutional FAQ</h4>
                 {[

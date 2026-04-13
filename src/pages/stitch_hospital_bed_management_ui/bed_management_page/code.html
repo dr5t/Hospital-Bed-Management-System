@@ -86,7 +86,7 @@
     </style>
 </head>
 <body class="bg-background text-on-surface">
-<!-- TopNavBar -->
+                  
 <nav class="flex justify-between items-center px-8 w-full sticky top-0 z-50 backdrop-blur-md bg-slate-100/50 dark:bg-slate-800/50 h-16">
 <div class="flex items-center gap-8">
 <span class="text-xl font-bold text-blue-900 dark:text-blue-200 font-manrope">Clinical Horizon</span>
@@ -109,7 +109,7 @@
 </div>
 </nav>
 <div class="flex">
-<!-- SideNavBar -->
+                   
 <aside class="hidden lg:flex flex-col h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 py-8 px-4 gap-2 z-40 mt-16">
 <div class="mb-6 px-2">
 <h2 class="text-lg font-black text-blue-900 dark:text-white font-manrope">Bed Management</h2>
@@ -144,9 +144,9 @@
 </a>
 </div>
 </aside>
-<!-- Main Content -->
+                     
 <main class="flex-1 lg:ml-64 p-8 min-h-screen bg-surface">
-<!-- Page Header -->
+                    
 <header class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
 <div>
 <h1 class="text-3xl font-extrabold font-manrope tracking-tight text-primary">Ward Inventory</h1>
@@ -159,7 +159,7 @@
                     </button>
 </div>
 </header>
-<!-- Stats Grid -->
+                   
 <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
 <div class="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 shadow-sm flex items-center gap-5">
 <div class="bg-primary/10 p-4 rounded-xl">
@@ -189,9 +189,9 @@
 </div>
 </div>
 </section>
-<!-- Content Area: The Bento Grid Approach -->
+                                              
 <div class="grid grid-cols-1 xl:grid-cols-4 gap-8">
-<!-- Main Table Section -->
+                           
 <div class="xl:col-span-3 bg-surface-container-low rounded-[2rem] p-8">
 <div class="flex items-center justify-between mb-8">
 <h2 class="text-xl font-bold font-manrope text-on-surface">Live Inventory</h2>
@@ -211,7 +211,7 @@
 </tr>
 </thead>
 <tbody>
-<!-- Row 1 -->
+              
 <tr class="bg-surface-container-lowest group hover:shadow-md transition-all">
 <td class="px-6 py-5 rounded-l-2xl">
 <div class="font-manrope font-bold text-lg text-primary">GM-302</div>
@@ -227,7 +227,7 @@
 <button class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg text-xs font-bold transition-all">Edit Status</button>
 </td>
 </tr>
-<!-- Row 2 -->
+              
 <tr class="bg-surface-container-lowest group hover:shadow-md transition-all">
 <td class="px-6 py-5 rounded-l-2xl">
 <div class="font-manrope font-bold text-lg text-primary">ICU-108</div>
@@ -243,7 +243,7 @@
 <button class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg text-xs font-bold transition-all">Edit Status</button>
 </td>
 </tr>
-<!-- Row 3 -->
+              
 <tr class="bg-surface-container-lowest group hover:shadow-md transition-all">
 <td class="px-6 py-5 rounded-l-2xl">
 <div class="font-manrope font-bold text-lg text-primary">PD-415</div>
@@ -259,7 +259,7 @@
 <button class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg text-xs font-bold transition-all">Edit Status</button>
 </td>
 </tr>
-<!-- Row 4 -->
+              
 <tr class="bg-surface-container-lowest group hover:shadow-md transition-all">
 <td class="px-6 py-5 rounded-l-2xl">
 <div class="font-manrope font-bold text-lg text-primary">OR-201</div>
@@ -275,7 +275,7 @@
 <button class="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg text-xs font-bold transition-all">Edit Status</button>
 </td>
 </tr>
-<!-- Row 5 -->
+              
 <tr class="bg-surface-container-lowest group hover:shadow-md transition-all">
 <td class="px-6 py-5 rounded-l-2xl">
 <div class="font-manrope font-bold text-lg text-primary">GM-304</div>
@@ -295,9 +295,9 @@
 </table>
 </div>
 </div>
-<!-- Side Panel: Stats & Highlights -->
+                                       
 <div class="xl:col-span-1 space-y-6">
-<!-- Capacity Progress -->
+                          
 <div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm">
 <h4 class="text-sm font-bold font-manrope text-on-surface mb-6 uppercase tracking-wider">Ward Capacity</h4>
 <div class="space-y-6">
@@ -330,7 +330,7 @@
 </div>
 </div>
 </div>
-<!-- Maintenance Alert Glass Card -->
+                                     
 <div class="relative overflow-hidden rounded-[2rem] p-8 bg-error-container/30 border border-error/10">
 <div class="relative z-10">
 <span class="material-symbols-outlined text-error mb-2">engineering</span>
@@ -338,10 +338,10 @@
 <p class="text-xs text-on-error-container/80 leading-relaxed mb-4">4 beds in North Wing have overdue safety inspections.</p>
 <button class="w-full py-2 bg-error text-white text-xs font-bold rounded-xl shadow-lg shadow-error/20">Schedule Inspections</button>
 </div>
-<!-- Background Decorative Gradient -->
+                                       
 <div class="absolute -right-4 -bottom-4 w-24 h-24 bg-error/10 rounded-full blur-2xl"></div>
 </div>
-<!-- Quick View -->
+                   
 <div class="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm">
 <h4 class="text-sm font-bold font-manrope text-on-surface mb-6 uppercase tracking-wider">Shift Manager</h4>
 <div class="flex items-center gap-4">
@@ -356,7 +356,7 @@
 </div>
 </main>
 </div>
-<!-- Modal Overlay (Add Bed) - Hidden by default but structurally presented for the UI -->
+                                                                                          
 <div class="fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/40 backdrop-blur-sm px-4 hidden">
 <div class="bg-white rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl">
 <div class="p-8 border-b border-outline-variant/10">
@@ -395,7 +395,7 @@
 </div>
 </div>
 </div>
-<!-- Floating Action Button for Mobile -->
+                                          
 <button class="md:hidden fixed bottom-8 right-8 w-16 h-16 bg-primary text-white rounded-full flex items-center justify-center shadow-2xl z-50">
 <span class="material-symbols-outlined text-3xl">add</span>
 </button>

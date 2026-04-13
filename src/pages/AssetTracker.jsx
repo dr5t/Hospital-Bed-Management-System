@@ -9,7 +9,7 @@ const AssetCard = ({ name, id, category, status, location, battery, health }) =>
         exit={{ opacity: 0, scale: 0.9 }}
         className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10 group hover:shadow-xl hover:-translate-y-2 transition-all relative overflow-hidden"
     >
-        {/* Progress Bar Background */}
+                                       
         <div className="absolute bottom-0 left-0 right-0 h-1 bg-surface-container-high">
             <div className={`h-full transition-all duration-1000 ${health > 80 ? 'bg-tertiary' : health > 40 ? 'bg-primary' : 'bg-error'}`} style={{ width: `${health}%` }}></div>
         </div>
@@ -58,7 +58,7 @@ const AssetCard = ({ name, id, category, status, location, battery, health }) =>
 const AssetTracker = () => {
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-            {/* Context Header */}
+                                  
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.4em] text-[10px] uppercase ml-1">Asset Control</span>
@@ -76,7 +76,7 @@ const AssetTracker = () => {
                 </div>
             </div>
 
-            {/* Category Filter Bar */}
+                                       
             <div className="flex items-center gap-4 bg-surface-container p-2 rounded-[2rem] w-fit border border-outline-variant/5">
                 {['All Assets', 'Ventilators', 'Vital Monitors', 'Infusion Pumps', 'Diagnostic'].map((cat, i) => (
                     <button key={i} className={`px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${i === 0 ? 'bg-white text-primary shadow-sm' : 'text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/50'}`}>
@@ -85,7 +85,7 @@ const AssetTracker = () => {
                 ))}
             </div>
 
-            {/* Quick Stats Bento */}
+                                     
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 {[
                     { label: 'Active Deployment', value: '142', color: 'text-primary' },
@@ -100,7 +100,7 @@ const AssetTracker = () => {
                 ))}
             </div>
 
-            {/* Live Asset Grid */}
+                                   
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <AssetCard name="Respirator V22" id="SN-89201" category="Ventilator" status="IN_USE" location="ICU Unit A - Bed 12" battery={88} health={94} />
                 <AssetCard name="VitalSync G5" id="SN-10923" category="Monitor" status="AVAILABLE" location="Central Storage B" battery={100} health={98} />
@@ -110,7 +110,7 @@ const AssetTracker = () => {
                 <AssetCard name="Oxygen Concentrator" id="SN-55201" category="Diagnostic" status="AVAILABLE" location="ER Triage Area" battery={76} health={91} />
             </div>
 
-            {/* Fleet Health Alert */}
+                                      
             <div className="bg-error-container/30 border-2 border-error/10 p-10 rounded-[3rem] flex items-center justify-between group">
                 <div className="flex items-center gap-8">
                     <div className="w-16 h-16 bg-error/10 rounded-full flex items-center justify-center text-error group-hover:scale-110 transition-transform">

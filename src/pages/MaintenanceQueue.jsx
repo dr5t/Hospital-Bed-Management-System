@@ -57,7 +57,7 @@ const MaintenanceQueue = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-            {/* Header & Primary Action */}
+                                           
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Maintenance Queue</h2>
@@ -73,7 +73,7 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-            {/* Statistics Horizon Bar */}
+                                          
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <SummaryCard label="Active Turnovers" value="14" colorClass="text-primary" />
                 <SummaryCard label="Pending Repairs" value="06" colorClass="text-tertiary" />
@@ -87,7 +87,7 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-            {/* Main Queue Table Section */}
+                                            
             <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-xl shadow-blue-900/5 border border-outline-variant/10">
                 <div className="p-8 border-b border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex items-center gap-4">
@@ -170,7 +170,7 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-            {/* Maintenance Insights Bento */}
+                                              
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="bg-surface-container-low p-10 rounded-3xl border border-outline-variant/10 flex flex-col justify-between">
                     <div>

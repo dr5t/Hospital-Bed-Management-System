@@ -24,7 +24,7 @@ const ChatBubble = ({ sender, role, time, message, isSelf, avatar }) => (
 const StaffChat = () => {
     return (
         <div className="max-w-7xl mx-auto h-[calc(100vh-12rem)] flex gap-8">
-            {/* Sidebar: Coordination Channels */}
+                                                  
             <div className="w-80 flex flex-col gap-6 h-full">
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-8">
@@ -70,9 +70,9 @@ const StaffChat = () => {
                 </div>
             </div>
 
-            {/* Main Chat Interface */}
+                                       
             <div className="flex-1 bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-sm border border-outline-variant/10 flex flex-col overflow-hidden">
-                {/* Chat Header */}
+                                   
                 <div className="px-10 py-6 border-b border-outline-variant/5 flex items-center justify-between bg-surface-container/30">
                     <div className="flex items-center gap-6">
                         <div className="relative">
@@ -103,7 +103,7 @@ const StaffChat = () => {
                     </div>
                 </div>
 
-                {/* Messages Feed */}
+                                     
                 <div className="flex-1 overflow-y-auto p-10 space-y-10 no-scrollbar">
                     <div className="flex justify-center">
                         <span className="px-6 py-1.5 bg-surface-container-high rounded-full text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em]">Institutional Log Started Today</span>
@@ -137,7 +137,7 @@ const StaffChat = () => {
                     />
                 </div>
 
-                {/* Input Area */}
+                                  
                 <div className="p-10 bg-surface-container/20 border-t border-outline-variant/10">
                     <div className="flex items-center gap-6 bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-sm ring-1 ring-outline-variant/20 focus-within:ring-4 focus-within:ring-primary/10 transition-all">
                         <button className="w-12 h-12 rounded-xl flex items-center justify-center text-outline-variant hover:text-primary transition-all">

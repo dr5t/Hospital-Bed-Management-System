@@ -6,7 +6,7 @@ const UserDashboardView = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                {/* Header Section */}
+                                      
                 <header className="text-left flex flex-col md:flex-row md:items-end justify-between gap-8">
                     <div>
                         <motion.h1 
@@ -27,7 +27,7 @@ const UserDashboardView = () => {
                     </div>
                 </header>
 
-                {/* Bento Grid Search & Filters */}
+                                                   
                 <div className="grid grid-cols-1 md:grid-cols-12 gap-8 mb-12">
                     <div className="md:col-span-8 bg-white rounded-[2.5rem] p-2 flex items-center shadow-2xl shadow-blue-900/5 border border-white/60">
                         <div className="flex-1 flex items-center px-6">
@@ -58,9 +58,9 @@ const UserDashboardView = () => {
                     </div>
                 </div>
 
-                {/* Content Area: Map & List Split */}
+                                                      
                 <div className="grid grid-cols-1 xl:grid-cols-12 gap-10">
-                    {/* Hospital List */}
+                                         
                     <div className="xl:col-span-5 space-y-8 text-left">
                         <h2 className="text-2xl font-black font-headline text-primary tracking-tighter uppercase flex items-center gap-4">
                             <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>list_alt</span>
@@ -113,7 +113,7 @@ const UserDashboardView = () => {
                         </div>
                     </div>
 
-                    {/* Map Integration Visual */}
+                                                  
                     <div className="xl:col-span-7">
                         <motion.div 
                             initial={{ opacity: 0, scale: 0.95 }}
@@ -126,9 +126,9 @@ const UserDashboardView = () => {
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuA71QBKMnnrLBrI9aqgqM40RwGWbgyIlVODEj0rQu0AKMXfhdPpL77nEdq1TolwQLid-Z1mIKvBEPoMUzntogtfwSi-Nd49hs4ISSoA1vPa5A2IP6HMMAViZXlFF-GOTE5HKvQpJpQ_dgVEI5g_Kzbky6X-PV1rZIZ-qcsJ5-7xQ_n0VQzu-1rwWRG0pB8OlvKncpNCO0ZD4-nNOWIRcxCItPa701PKpt2d10A8qomp2kZveq00TQB1DpTnZwWtjmOzybmou4bYadbY"
                             />
                             
-                            {/* Map Overlays */}
+                                                
                             <div className="absolute inset-0 pointer-events-none">
-                                {/* Marker 1: St Jude */}
+                                                         
                                 <div className="absolute top-[35%] left-[50%] flex flex-col items-center">
                                     <div className="bg-primary text-white p-4 rounded-full shadow-2xl scale-110 animate-bounce cursor-pointer pointer-events-auto">
                                         <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
@@ -136,7 +136,7 @@ const UserDashboardView = () => {
                                     <div className="mt-4 bg-white px-6 py-2.5 rounded-full shadow-2xl font-black text-[10px] text-primary uppercase tracking-widest border border-primary/10">ST. JUDE</div>
                                 </div>
                                 
-                                {/* Marker 2: Cedars */}
+                                                        
                                 <div className="absolute top-[65%] left-[30%] flex flex-col items-center">
                                     <div className="bg-tertiary text-white p-3 rounded-full shadow-2xl cursor-pointer pointer-events-auto opacity-70">
                                         <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
@@ -145,7 +145,7 @@ const UserDashboardView = () => {
                                 </div>
                             </div>
 
-                            {/* Map Controls */}
+                                                
                             <div className="absolute bottom-10 right-10 flex flex-col gap-4">
                                 <button className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined text-2xl font-black">add</span>
@@ -155,7 +155,7 @@ const UserDashboardView = () => {
                                 </button>
                             </div>
 
-                            {/* Legend Panel */}
+                                                
                             <div className="absolute top-10 right-10 bg-white/90 backdrop-blur-3xl p-8 rounded-[2rem] shadow-2xl border border-white/60 text-left">
                                 <h4 className="text-[10px] font-black font-headline text-primary tracking-[0.3em] uppercase mb-6 opacity-60">Saturation Key</h4>
                                 <div className="space-y-4">

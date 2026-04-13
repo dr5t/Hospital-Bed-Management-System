@@ -44,7 +44,7 @@ const TransferCard = ({ room, type, name, status, destination, reqTime, priority
 const PatientTransfer = () => {
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-            {/* Header Section */}
+                                  
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase ml-1">Horizon Workflow</span>
@@ -62,9 +62,9 @@ const PatientTransfer = () => {
                 </div>
             </div>
 
-            {/* Main Bento Grid */}
+                                   
             <div className="grid grid-cols-12 gap-8">
-                {/* Request Form (Left Column) */}
+                                                  
                 <div className="col-span-12 lg:col-span-5 space-y-8">
                     <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-10 shadow-sm border border-outline-variant/10">
                         <div className="flex items-center gap-4 mb-10">
@@ -120,7 +120,7 @@ const PatientTransfer = () => {
                         </form>
                     </div>
 
-                    {/* Performance Tracking Component */}
+                                                          
                     <div className="bg-surface-container rounded-[2.5rem] p-8 border border-outline-variant/10">
                         <div className="flex items-center justify-between mb-8">
                             <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Active Tracking: PX-902</span>
@@ -145,7 +145,7 @@ const PatientTransfer = () => {
                     </div>
                 </div>
 
-                {/* Queue Display (Right Column) */}
+                                                    
                 <div className="col-span-12 lg:col-span-7 space-y-8">
                     <div className="flex items-center justify-between px-4">
                         <div className="flex items-center gap-4">
@@ -183,7 +183,7 @@ const PatientTransfer = () => {
                         </div>
                     </div>
 
-                    {/* Capacity Summary Stats */}
+                                                  
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
                         {[
                             { label: 'Avg Transit', value: '22m', color: 'text-primary' },

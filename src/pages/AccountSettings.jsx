@@ -33,7 +33,7 @@ const SettingRow = ({ label, description, children, icon }) => (
 const AccountSettings = () => {
     return (
         <div className="max-w-5xl mx-auto space-y-10 pb-20">
-            {/* Header Hero */}
+                               
             <div className="flex flex-col md:flex-row justify-between items-center gap-8 bg-surface-container rounded-3xl p-10 border border-outline-variant/10 shadow-sm relative overflow-hidden">
                 <div className="flex items-center gap-8 relative z-10">
                     <div className="relative group cursor-pointer hover:scale-105 transition-transform duration-500">
@@ -61,7 +61,7 @@ const AccountSettings = () => {
                 <span className="material-symbols-outlined absolute -right-10 -bottom-10 text-[200px] text-primary/5 rotate-[-15deg] select-none" style={{ fontVariationSettings: "'FILL' 1" }}>manage_accounts</span>
             </div>
 
-            {/* Profile Information Settings */}
+                                                
             <SettingGroup title="Institutional Identity">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2">
@@ -84,7 +84,7 @@ const AccountSettings = () => {
                 </SettingRow>
             </SettingGroup>
 
-            {/* Security & Access */}
+                                     
             <SettingGroup title="Security & Authentication">
                 <SettingRow 
                     icon="lock_reset"
@@ -109,7 +109,7 @@ const AccountSettings = () => {
                 </SettingRow>
             </SettingGroup>
 
-            {/* Clinical Preferences */}
+                                        
             <SettingGroup title="Clinical UX Configuration">
                 <SettingRow 
                     icon="dark_mode"
@@ -143,7 +143,7 @@ const AccountSettings = () => {
                 </SettingRow>
             </SettingGroup>
 
-            {/* Danger Zone */}
+                               
             <div className="bg-error-container/10 border-2 border-dashed border-error/20 rounded-3xl p-10 flex flex-col md:flex-row items-center justify-between gap-8 group hover:bg-error-container/20 transition-colors">
                 <div className="flex items-center gap-6">
                     <div className="w-16 h-16 rounded-2xl bg-error/10 flex items-center justify-center text-error group-hover:scale-110 transition-transform">

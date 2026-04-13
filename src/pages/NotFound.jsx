@@ -7,11 +7,11 @@ const NotFound = () => {
 
     return (
         <div className="min-h-[80vh] flex flex-col items-center justify-center text-center px-6 relative overflow-hidden">
-            {/* Background Aesthetic Elements */}
+                                                 
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10"></div>
             <div className="absolute top-1/4 right-1/4 w-[300px] h-[300px] bg-tertiary/5 rounded-full blur-[100px] -z-10 animate-pulse"></div>
 
-            {/* Error Graphic */}
+                                 
             <motion.div 
                 initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
@@ -22,7 +22,7 @@ const NotFound = () => {
                     <span className="material-symbols-outlined text-[100px] text-primary/20 select-none" style={{ fontVariationSettings: "'FILL' 1" }}>clinical_notes</span>
                     <span className="absolute inset-0 flex items-center justify-center font-manrope font-black text-6xl text-primary tracking-tighter mix-blend-multiply opacity-80">404</span>
                 </div>
-                {/* Decorative orbiting icons */}
+                                                 
                 <motion.div 
                     animate={{ rotate: 360 }}
                     transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
@@ -33,7 +33,7 @@ const NotFound = () => {
                 </div>
             </motion.div>
 
-            {/* Text Content */}
+                                
             <div className="max-w-xl space-y-6 relative z-10">
                 <h1 className="font-manrope font-black text-5xl text-primary tracking-tighter leading-tight">Patient Record Not Located</h1>
                 <p className="text-on-surface-variant font-medium text-lg leading-relaxed opacity-70">
@@ -42,7 +42,7 @@ const NotFound = () => {
                 </p>
             </div>
 
-            {/* Actions */}
+                           
             <div className="flex flex-col sm:flex-row gap-6 mt-16 relative z-10">
                 <button 
                     onClick={() => navigate(-1)}
@@ -59,7 +59,7 @@ const NotFound = () => {
                 </button>
             </div>
 
-            {/* Institutional Link */}
+                                      
             <div className="mt-20 opacity-30 select-none">
                 <div className="flex items-center gap-3 justify-center text-primary">
                     <div className="w-6 h-6 bg-primary rounded-md flex items-center justify-center">

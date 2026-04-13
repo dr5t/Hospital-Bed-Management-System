@@ -39,7 +39,7 @@ const DischargeFlow = () => {
 
     return (
         <div className="space-y-12 max-w-7xl mx-auto pb-20">
-            {/* Page Header */}
+                               
             <div className="flex justify-between items-end">
                 <div>
                     <h2 className="font-manrope font-black text-4xl text-primary tracking-tighter">Patient Discharge Workflow</h2>
@@ -54,16 +54,16 @@ const DischargeFlow = () => {
                 </div>
             </div>
 
-            {/* Premium Stepper */}
+                                   
             <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 py-12 shadow-xl shadow-blue-900/5 flex justify-between items-center max-w-4xl mx-auto border border-outline-variant/10">
                 {steps.map((step) => (
                     <StepIndicator key={step.id} {...step} currentStep={currentStep} step={step.id} />
                 ))}
             </div>
 
-            {/* Workflow Content Grid */}
+                                         
             <div className="grid grid-cols-12 gap-10">
-                {/* Left Column: Form/Workflow */}
+                                                  
                 <div className="col-span-12 lg:col-span-8 space-y-8">
                     <AnimatePresence mode="wait">
                         <motion.div 
@@ -207,7 +207,7 @@ const DischargeFlow = () => {
                     </AnimatePresence>
                 </div>
 
-                {/* Right Column: Patient Snapshot */}
+                                                      
                 <aside className="col-span-12 lg:col-span-4 space-y-8">
                     <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant/10 shadow-sm">
                         <div className="flex items-center gap-6 mb-8 pb-8 border-b border-outline-variant/10">

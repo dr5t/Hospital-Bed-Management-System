@@ -108,7 +108,7 @@ const DashboardLayout = ({ children }) => {
 
   return (
     <div className="flex min-h-screen bg-surface">
-      {/* SideNavBar */}
+                        
       <aside className={`bg-[#f3f4f5] dark:bg-slate-900 border-r border-outline-variant/10 h-screen w-64 fixed left-0 top-0 pt-0 flex flex-col transition-all duration-300 z-[60] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-8 pb-4">
             <div className="flex items-center gap-3 mb-2">
@@ -161,9 +161,9 @@ const DashboardLayout = ({ children }) => {
         </div>
       </aside>
 
-      {/* Main Content Canvas */}
+                                 
       <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${isSidebarOpen ? 'md:ml-64' : 'ml-0'}`}>
-        {/* TopNavBar */}
+                         
         <header className="nav-gradient-animate backdrop-blur-md sticky top-0 z-50 neon-border animate-neon-pulse shadow-sm">
           <div className="flex justify-between items-center px-8 py-4 w-full">
             <div className="flex items-center gap-4">
@@ -174,7 +174,7 @@ const DashboardLayout = ({ children }) => {
                 <span className="material-symbols-outlined">{isSidebarOpen ? 'menu_open' : 'menu'}</span>
               </button>
               
-              {/* Premium Breadcrumbs */}
+                                         
               <div className="hidden sm:flex items-center gap-2 px-4 border-l border-outline-variant/20 ml-2">
                   <span className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">{currentMeta.parent}</span>
                   <span className="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
@@ -212,7 +212,7 @@ const DashboardLayout = ({ children }) => {
           </div>
         </header>
 
-        {/* Content Area */}
+                            
         <main className="flex-1 p-8 min-h-0 bg-surface">
           <AnimatePresence mode="wait">
               <motion.div

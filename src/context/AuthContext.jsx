@@ -1,7 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-// NOTE: Firebase is currently bypassed for UI-first development.
-// All users and sessions are managed via localStorage.
+                                                                 
+                                                       
 
 const AuthContext = createContext();
 
@@ -10,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    // Initializing session from localStorage
+                                             
     const storedUser = localStorage.getItem('horizon_user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -19,7 +19,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    // Simulate network delay
+                             
     await new Promise(resolve => setTimeout(resolve, 800));
     
     const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
@@ -31,7 +31,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('horizon_user', JSON.stringify(userData));
       return { success: true, user: userData };
     } else {
-      // Fallback for demo: if no users exist, allow login for demo@hospital.org
+                                                                                
       if (email === 'demo@hospital.org') {
           const demoUser = { uid: 'demo123', email, name: 'Demo Doctor', role: 'hospital_admin', hospitalId: 'h1' };
           setUser(demoUser);
@@ -48,11 +48,11 @@ export const AuthProvider = ({ children }) => {
     const newUser = {
       uid: Math.random().toString(36).substr(2, 9),
       email,
-      password, // In a real app, we'd never store plain text passwords
+      password,                                                        
       name: userData.fullName || userData.name,
       role: userData.role || 'user',
       organization: userData.organization || 'Clinical Horizon',
-      hospitalId: 'h1', // Default for demonstration
+      hospitalId: 'h1',                             
       createdAt: new Date().toISOString()
     };
 
@@ -60,7 +60,7 @@ export const AuthProvider = ({ children }) => {
     storedUsers.push(newUser);
     localStorage.setItem('horizon_users_db', JSON.stringify(storedUsers));
 
-    // Log the user in immediately
+                                  
     const { password: _, ...finalUser } = newUser;
     setUser(finalUser);
     localStorage.setItem('horizon_user', JSON.stringify(finalUser));

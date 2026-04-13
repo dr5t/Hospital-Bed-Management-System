@@ -43,7 +43,7 @@ const VisitorRow = ({ name, type, relation, patient, timeIn, timeOut, status }) 
 const VisitorManagement = () => {
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-            {/* Header with Policy Alert */}
+                                            
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.4em] text-[10px] uppercase ml-1">Facility Operations</span>
@@ -61,7 +61,7 @@ const VisitorManagement = () => {
                 </div>
             </div>
 
-            {/* Live Statistics Bento */}
+                                         
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                 {[
                     { label: 'Current On-Site', value: '42', icon: 'groups', sub: 'Capacity: 150' },
@@ -83,7 +83,7 @@ const VisitorManagement = () => {
                 ))}
             </div>
 
-            {/* Visitor Registry Table */}
+                                          
             <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10 overflow-hidden">
                 <div className="flex items-center justify-between mb-10">
                     <div className="flex items-center gap-6">

@@ -88,7 +88,7 @@
     </style>
 </head>
 <body class="bg-surface text-on-surface antialiased flex">
-<!-- SideNavBar Anchor -->
+                          
 <aside class="w-64 h-screen fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col pt-20 pb-8 z-40 font-['Inter'] text-sm tracking-wide">
 <div class="px-6 mb-8">
 <div class="flex items-center gap-3">
@@ -135,7 +135,7 @@
 </div>
 </aside>
 <main class="flex-1 ml-64 min-h-screen">
-<!-- TopNavBar Anchor -->
+                         
 <header class="w-full h-16 sticky top-0 z-50 bg-slate-50 flex items-center justify-between px-8 font-['Manrope'] antialiased">
 <div class="flex items-center gap-8">
 <h1 class="text-xl font-bold tracking-tight text-blue-900">Clinical Horizon</h1>
@@ -163,9 +163,9 @@
 </div>
 </div>
 </header>
-<!-- Content Canvas -->
+                       
 <div class="p-10 max-w-7xl mx-auto">
-<!-- Patient Banner -->
+                       
 <div class="mb-12 flex justify-between items-end">
 <div>
 <div class="flex items-center gap-4 mb-2">
@@ -180,14 +180,14 @@
 <button class="px-8 py-3 rounded-xl font-bold bg-gradient-to-br from-primary to-primary-container text-white shadow-lg shadow-primary/20 active:scale-95 transition-all">Finalize &amp; Sign</button>
 </div>
 </div>
-<!-- Workflow Grid -->
+                      
 <div class="grid grid-cols-12 gap-8">
-<!-- Stepper Progress (Vertical) -->
+                                    
 <div class="col-span-3 space-y-8">
 <div class="sticky top-24">
 <h3 class="text-xs font-bold text-on-surface-variant uppercase tracking-[0.2em] mb-6">Workflow Progress</h3>
 <div class="space-y-0">
-<!-- Step 1: Complete -->
+                         
 <div class="relative pb-8 group">
 <div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-primary"></div>
 <div class="flex items-center gap-4">
@@ -197,7 +197,7 @@
 <span class="font-bold text-primary">Patient Identification</span>
 </div>
 </div>
-<!-- Step 2: Active -->
+                       
 <div class="relative pb-8">
 <div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-surface-container-highest"></div>
 <div class="flex items-center gap-4">
@@ -219,7 +219,7 @@
                                     </div>
 </div>
 </div>
-<!-- Step 3: Pending -->
+                        
 <div class="relative pb-8">
 <div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-surface-container-highest"></div>
 <div class="flex items-center gap-4 opacity-50">
@@ -227,7 +227,7 @@
 <span class="font-bold text-on-surface-variant">Logistics &amp; Follow-up</span>
 </div>
 </div>
-<!-- Step 4: Pending -->
+                        
 <div class="relative">
 <div class="flex items-center gap-4 opacity-50">
 <div class="w-6 h-6 rounded-full bg-surface-container-highest z-10"></div>
@@ -237,9 +237,9 @@
 </div>
 </div>
 </div>
-<!-- Main Content Area (Bento Layout) -->
+                                         
 <div class="col-span-9 space-y-8">
-<!-- Section 1: Final Vitals -->
+                                
 <section class="bg-surface-container-lowest p-8 rounded-full border border-outline-variant/10 shadow-sm">
 <div class="flex items-center justify-between mb-8">
 <div>
@@ -294,7 +294,7 @@
 </div>
 </div>
 </section>
-<!-- Section 2: Summary & Notes (Editorial Style) -->
+                                                     
 <section class="grid grid-cols-2 gap-8">
 <div class="bg-surface-container-lowest p-8 rounded-full border border-outline-variant/10 shadow-sm space-y-6">
 <h3 class="text-xl font-bold text-on-surface">Discharge Summary</h3>
@@ -340,9 +340,9 @@
                             </button>
 </div>
 </section>
-<!-- Section 3: Follow-up & Logistics -->
+                                         
 <section class="bg-slate-900 text-white p-8 rounded-full shadow-2xl relative overflow-hidden">
-<!-- Decorative glow -->
+                        
 <div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/20 rounded-full blur-[100px]"></div>
 <div class="relative z-10 flex items-start justify-between">
 <div class="flex-1">
@@ -371,7 +371,7 @@
 </div>
 </div>
 </section>
-<!-- Section 4: Bed Turnover Trigger -->
+                                        
 <section class="bg-error-container/30 p-8 rounded-full border border-error/10">
 <div class="flex items-center justify-between">
 <div class="flex items-center gap-6">
@@ -396,7 +396,7 @@
 </div>
 </div>
 </main>
-<!-- Contextual FAB - Restricted to Discharge Screen Context -->
+                                                                
 <button class="fixed bottom-10 right-10 w-16 h-16 bg-primary text-white rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
 <span class="material-symbols-outlined text-3xl">chat_bubble</span>
 <div class="absolute right-20 bg-slate-900 text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">

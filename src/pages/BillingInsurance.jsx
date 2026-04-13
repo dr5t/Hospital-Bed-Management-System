@@ -32,7 +32,7 @@ const TransactionRow = ({ desc, date, amount, status, patient }) => (
 const BillingInsurance = () => {
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-            {/* Billing Header */}
+                                  
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.4em] text-[10px] uppercase ml-1">Institutional Ledger</span>
@@ -50,7 +50,7 @@ const BillingInsurance = () => {
                 </div>
             </div>
 
-            {/* Financial Overview Cards */}
+                                            
             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
                 <div className="md:col-span-8 bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10">
                     <div className="flex items-center justify-between mb-10">
@@ -98,7 +98,7 @@ const BillingInsurance = () => {
                 </div>
 
                 <div className="md:col-span-4 space-y-8">
-                    {/* Insurance Verification Widget */}
+                                                         
                     <div className="bg-primary p-10 rounded-[3rem] shadow-2xl shadow-primary/20 text-white relative overflow-hidden group">
                         <div className="relative z-10">
                             <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-80">Quick Verify</span>
@@ -114,7 +114,7 @@ const BillingInsurance = () => {
                         <span className="material-symbols-outlined absolute -right-6 -bottom-6 text-white/5 text-[10rem] group-hover:rotate-12 transition-transform">verified_user</span>
                     </div>
 
-                    {/* Revenue Cycle Health */}
+                                                
                     <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10">
                         <h3 className="text-xl font-black font-headline tracking-tighter mb-8">Cycle Health</h3>
                         <div className="space-y-8">

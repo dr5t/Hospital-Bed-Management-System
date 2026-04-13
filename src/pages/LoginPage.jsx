@@ -21,16 +21,16 @@ const LoginPage = () => {
 
     return (
         <div className="bg-surface font-body text-on-surface antialiased min-h-screen relative overflow-hidden flex items-center justify-center">
-            {/* Background Atmospheric Elements */}
+                                                   
             <div className="fixed inset-0 z-0 pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-tertiary/5 rounded-full blur-[100px]"></div>
                 <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03]"></div>
             </div>
 
-            {/* Login Shell */}
+                               
             <main className="relative z-10 w-full max-w-[1200px] px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                {/* Brand Narrative (Asymmetric Column) */}
+                                                           
                 <div className="hidden lg:flex flex-col space-y-8 pr-12 text-left">
                     <div className="space-y-4">
                         <span className="inline-flex items-center px-4 py-1 rounded-full bg-primary/10 text-primary font-headline font-bold text-xs tracking-wider uppercase">
@@ -45,7 +45,7 @@ const LoginPage = () => {
                         </p>
                     </div>
 
-                    {/* Dynamic Feature Pills */}
+                                                 
                     <div className="grid grid-cols-2 gap-4">
                         <div className="bg-surface-container-low p-5 rounded-xl border border-outline-variant/10 shadow-sm">
                             <span className="material-symbols-outlined text-primary mb-2">bed</span>
@@ -60,10 +60,10 @@ const LoginPage = () => {
                     </div>
                 </div>
 
-                {/* Glassmorphic Login Card */}
+                                               
                 <div className="flex flex-col items-center">
                     <div className="glass-panel w-full max-w-md p-8 md:p-12 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 bg-white/70">
-                        {/* Logo Anchor */}
+                                           
                         <div className="flex flex-col items-center mb-10">
                             <div className="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mb-4 shadow-lg shadow-primary/20">
                                 <span className="material-symbols-outlined text-white text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>clinical_notes</span>
@@ -72,14 +72,14 @@ const LoginPage = () => {
                             <p className="text-on-surface-variant text-sm font-bold uppercase tracking-wider opacity-70">Bed Management Systems</p>
                         </div>
 
-                        {/* Error Message */}
+                                             
                         {error && (
                             <div className="mb-6 p-4 bg-error-container text-error text-xs font-bold rounded-xl animate-in fade-in slide-in-from-top-2">
                                 {error}
                             </div>
                         )}
 
-                        {/* Form */}
+                                    
                         <form onSubmit={handleSubmit} className="space-y-6 text-left">
                             <div>
                                 <label className="block text-[10px] font-headline font-black uppercase tracking-[0.2em] text-on-surface-variant mb-2 ml-1" htmlFor="username">Identity Access</label>
@@ -115,7 +115,7 @@ const LoginPage = () => {
                                 </div>
                             </div>
 
-                            {/* Role Awareness Notification */}
+                                                               
                             <div className="bg-tertiary-container/10 p-4 rounded-xl flex items-start gap-3 border border-tertiary/5">
                                 <span className="material-symbols-outlined text-tertiary text-lg mt-0.5">info</span>
                                 <p className="text-xs text-on-tertiary-fixed-variant leading-relaxed font-medium">
@@ -131,7 +131,7 @@ const LoginPage = () => {
                             </button>
                         </form>
 
-                        {/* Footer Links */}
+                                            
                         <div className="mt-10 pt-8 border-t border-outline-variant/30 text-center">
                             <p className="text-sm text-on-surface-variant font-medium">
                                 New medical staff member? 
@@ -140,7 +140,7 @@ const LoginPage = () => {
                         </div>
                     </div>
 
-                    {/* Footer Compliance */}
+                                             
                     <footer className="mt-8 text-center px-4">
                         <div className="flex flex-wrap justify-center gap-4 mb-3">
                             <a className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-primary transition-colors font-headline" href="#">Privacy Policy</a>
@@ -154,7 +154,7 @@ const LoginPage = () => {
                 </div>
             </main>
 
-            {/* Visual Decor: Fluid shapes */}
+                                              
             <div className="fixed top-[15%] right-[10%] w-64 h-64 border border-primary/5 rounded-full z-0 opacity-50"></div>
             <div className="fixed top-[12%] right-[8%] w-80 h-80 border border-primary/5 rounded-full z-0 opacity-30"></div>
         </div>

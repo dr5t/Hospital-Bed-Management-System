@@ -98,7 +98,7 @@ const AdmissionsHistory = () => {
 
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-            {/* Header with Perspective */}
+                                           
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.4em] text-[10px] uppercase ml-1">Analytical Core</span>
@@ -117,7 +117,7 @@ const AdmissionsHistory = () => {
                 </div>
             </div>
 
-            {/* Top KPI Bento Grid */}
+                                      
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
                 {[
                     { label: 'Total Admissions', value: '1,284', grow: '+12%', icon: 'login', color: 'text-primary' },
@@ -144,9 +144,9 @@ const AdmissionsHistory = () => {
                 ))}
             </div>
 
-            {/* Main Analytical Section */}
+                                           
             <div className="grid grid-cols-12 gap-8">
-                {/* Occupancy Trends (Large Chart) */}
+                                                      
                 <div className="col-span-12 lg:col-span-8 bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10">
                     <div className="flex items-center justify-between mb-10">
                         <div>
@@ -169,7 +169,7 @@ const AdmissionsHistory = () => {
                     </div>
                 </div>
 
-                {/* Departmental Loading (Secondary Chart) */}
+                                                              
                 <div className="col-span-12 lg:col-span-4 flex flex-col gap-8">
                     <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10 flex-1">
                         <h2 className="text-xl font-black font-headline tracking-tight text-on-surface mb-8">Capacity by Ward</h2>
@@ -190,7 +190,7 @@ const AdmissionsHistory = () => {
                 </div>
             </div>
 
-            {/* Historical Log Table */}
+                                        
             <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10">
                 <div className="flex items-center justify-between mb-10">
                     <h2 className="text-2xl font-black font-headline tracking-tight">Access Recent History</h2>

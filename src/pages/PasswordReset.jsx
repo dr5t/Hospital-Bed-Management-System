@@ -14,7 +14,7 @@ const PasswordReset = () => {
 
     return (
         <div className="min-h-screen flex items-center justify-center p-6 bg-surface-container relative overflow-hidden">
-            {/* Background Decorative Rings */}
+                                               
             <div className="absolute top-[-10%] right-[-10%] w-[500px] h-[500px] border-[40px] border-primary/5 rounded-full -z-10"></div>
             <div className="absolute bottom-[-5%] left-[-5%] w-[300px] h-[300px] bg-tertiary/5 rounded-full blur-[100px] -z-10"></div>
 
@@ -24,7 +24,7 @@ const PasswordReset = () => {
                 className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-[3rem] shadow-2xl shadow-blue-900/10 border border-outline-variant/10 overflow-hidden"
             >
                 <div className="p-12">
-                    {/* Brand Identity */}
+                                          
                     <div className="flex items-center gap-4 mb-16">
                         <div className="w-12 h-12 bg-primary rounded-[1rem] flex items-center justify-center shadow-lg shadow-primary/20">
                             <span className="material-symbols-outlined text-white text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
@@ -125,7 +125,7 @@ const PasswordReset = () => {
                 </div>
             </motion.div>
 
-            {/* Support Footer */}
+                                  
             <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-8 opacity-40 grayscale group hover:opacity-100 hover:grayscale-0 transition-all">
                 <div className="flex items-center gap-2">
                     <span className="material-symbols-outlined text-sm">support_agent</span>

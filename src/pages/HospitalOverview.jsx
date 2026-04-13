@@ -6,7 +6,7 @@ const HospitalOverview = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                {/* Hero Stats: Bento Grid */}
+                                              
                 <section className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
@@ -65,9 +65,9 @@ const HospitalOverview = () => {
                     </motion.div>
                 </section>
 
-                {/* Main Analytics Area: Asymmetric Layout */}
+                                                              
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                    {/* Occupancy Chart Card */}
+                                                
                     <div className="lg:col-span-2 space-y-10 text-left">
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <div className="flex justify-between items-center mb-12">
@@ -81,7 +81,7 @@ const HospitalOverview = () => {
                                 </div>
                             </div>
                             
-                            {/* Chart Placeholder */}
+                                                     
                             <div className="h-72 flex items-end justify-between gap-10 px-4">
                                 {[
                                     { day: 'Mon', h1: '70%', h2: '60%' },
@@ -113,7 +113,7 @@ const HospitalOverview = () => {
                             </div>
                         </section>
 
-                        {/* Ward Heatmap */}
+                                            
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <h3 className="text-2xl font-black font-headline text-primary tracking-tighter uppercase mb-8">Clinical Saturation Heatmap</h3>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -133,9 +133,9 @@ const HospitalOverview = () => {
                         </section>
                     </div>
 
-                    {/* Live Feed & Actions Panel */}
+                                                     
                     <div className="space-y-10 text-left">
-                        {/* Quick Command Hub */}
+                                                 
                         <section className="bg-primary p-10 rounded-[3rem] text-white shadow-2xl shadow-primary/30 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:scale-110 transition-transform"></div>
                             <h3 className="text-2xl font-black font-headline tracking-tight uppercase mb-8 relative z-10">Command Hub</h3>
@@ -159,7 +159,7 @@ const HospitalOverview = () => {
                             </div>
                         </section>
 
-                        {/* Live Activity Telemetry */}
+                                                       
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <h3 className="text-xl font-black font-headline text-primary tracking-tighter uppercase mb-8">Live Telemetry</h3>
                             <div className="space-y-8">
@@ -187,7 +187,7 @@ const HospitalOverview = () => {
                     </div>
                 </div>
 
-                {/* Resource Management Matrix */}
+                                                  
                 <section className="bg-white rounded-[3rem] overflow-hidden shadow-2xl shadow-blue-900/5 border border-white/60 text-left">
                     <div className="p-10 border-b border-outline-variant/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>

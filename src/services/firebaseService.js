@@ -1,5 +1,5 @@
-// NOTE: Firebase is currently bypassed for UI-first development.
-// This service returns static mock data for visual demonstration.
+                                                                 
+                                                                  
 
 const MOCK_HOSPITALS = [
   {
@@ -44,11 +44,11 @@ const MOCK_PATIENTS = [
 ];
 
 export const firebaseService = {
-  // Hospitals
+              
   getHospitals: (callback) => {
-    // Simulate real-time update
+                                
     setTimeout(() => callback(MOCK_HOSPITALS), 100);
-    return () => {}; // No-op unsubscribe
+    return () => {};                     
   },
 
   registerHospital: async (hospitalData) => {
@@ -61,7 +61,7 @@ export const firebaseService = {
     return { success: true };
   },
 
-  // Beds
+         
   getBeds: (hospitalId, callback) => {
     setTimeout(() => callback(MOCK_BEDS), 100);
     return () => {};
@@ -77,7 +77,7 @@ export const firebaseService = {
     return { success: true };
   },
 
-  // Patients
+             
   getPatients: (hospitalId, callback) => {
     setTimeout(() => callback(MOCK_PATIENTS), 100);
     return () => {};

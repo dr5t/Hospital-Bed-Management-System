@@ -26,7 +26,7 @@ export const migrateToFirebase = async () => {
   const batch = writeBatch(db);
 
   try {
-    // 1. Migrate Hospitals
+                           
     for (const hospital of INITIAL_HOSPITALS) {
       const hospitalRef = doc(collection(db, "hospitals"));
       batch.set(hospitalRef, {
@@ -35,9 +35,9 @@ export const migrateToFirebase = async () => {
       });
     }
 
-    // 2. Add sample beds for h1 simulation
-    // In a real migration, you'd map these to the new hospital IDs
-    // For this demo, we'll just add some generic ones
+                                           
+                                                                   
+                                                      
     const bedRef = doc(collection(db, "beds"));
     batch.set(bedRef, {
       hospitalId: 'h1_placeholder',

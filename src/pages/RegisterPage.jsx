@@ -30,12 +30,12 @@ const RegisterPage = () => {
     return (
         <div className="bg-surface font-body text-on-surface min-h-screen flex flex-col antialiased">
             <main className="flex-grow flex items-center justify-center relative py-12 px-4 overflow-hidden">
-                {/* Atmospheric Background Elements */}
+                                                       
                 <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary-fixed/30 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-tertiary-fixed/20 rounded-full blur-[120px]"></div>
 
                 <div className="w-full max-w-5xl grid md:grid-cols-12 gap-0 shadow-[0_32px_64px_-16px_rgba(0,73,131,0.15)] rounded-[3rem] overflow-hidden relative z-10 bg-white/40 border border-white/40">
-                    {/* Branding/Visual Sidebar (Editorial Side) */}
+                                                                    
                     <div className="hidden md:flex md:col-span-5 bg-primary p-12 text-on-primary flex flex-col justify-between relative overflow-hidden text-left">
                         <div className="absolute inset-0 opacity-15">
                             <img 
@@ -76,7 +76,7 @@ const RegisterPage = () => {
                         </div>
                     </div>
 
-                    {/* Registration Form Area */}
+                                                  
                     <div className="md:col-span-7 glass-panel p-8 md:p-14 flex flex-col justify-center bg-white/80">
                         <div className="mb-10 text-left">
                             <h3 className="font-headline text-4xl font-black text-primary mb-2 tracking-tighter">Create Account</h3>
@@ -90,7 +90,7 @@ const RegisterPage = () => {
                         )}
 
                         <form onSubmit={handleSubmit} className="space-y-8 text-left">
-                            {/* Role Selection */}
+                                                  
                             <div className="space-y-4">
                                 <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] px-1">Account Role</label>
                                 <div className="grid grid-cols-2 p-1.5 bg-surface-container-high/60 rounded-full border border-outline-variant/10">
@@ -113,7 +113,7 @@ const RegisterPage = () => {
                                 </div>
                             </div>
 
-                            {/* Input Grid */}
+                                              
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Full Name</label>
@@ -187,7 +187,7 @@ const RegisterPage = () => {
                                 </div>
                             </div>
 
-                            {/* Terms */}
+                                         
                             <div className="flex items-start gap-4 px-2">
                                 <input className="mt-1 w-5 h-5 rounded-lg text-primary focus:ring-primary/20 border-outline-variant bg-surface-container" type="checkbox" required />
                                 <span className="text-xs text-on-surface-variant font-medium leading-relaxed">
@@ -195,7 +195,7 @@ const RegisterPage = () => {
                                 </span>
                             </div>
 
-                            {/* CTA */}
+                                       
                             <button className="w-full py-5 horizon-gradient-reverse bg-primary text-white rounded-2xl font-headline font-black text-sm tracking-[0.2em] uppercase shadow-2xl shadow-primary/25 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3 mt-4" type="submit">
                                 Join the Network
                                 <span className="material-symbols-outlined">arrow_forward</span>
@@ -209,7 +209,7 @@ const RegisterPage = () => {
                 </div>
             </main>
 
-            {/* Footer */}
+                          
             <footer className="w-full py-10 mt-auto bg-slate-50 border-t border-slate-200/50">
                 <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">

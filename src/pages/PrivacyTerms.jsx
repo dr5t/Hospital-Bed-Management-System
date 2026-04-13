@@ -17,7 +17,7 @@ const PrivacyTerms = () => {
     return (
         <div className="min-h-screen bg-surface-container py-20 px-6">
             <div className="max-w-4xl mx-auto">
-                {/* Header Section */}
+                                      
                 <div className="text-center mb-20 space-y-6">
                     <motion.div 
                         initial={{ opacity: 0, y: 20 }}
@@ -31,7 +31,7 @@ const PrivacyTerms = () => {
                     <p className="text-on-surface-variant font-medium text-lg opacity-60">Last Updated: Oct 24, 2023 • System Version 4.2.0-ST</p>
                 </div>
 
-                {/* Main Content Card */}
+                                         
                 <motion.div 
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ const PrivacyTerms = () => {
                     </div>
                 </motion.div>
 
-                {/* Footer Navigation */}
+                                         
                 <div className="mt-16 text-center">
                     <button 
                         onClick={() => window.history.back()}

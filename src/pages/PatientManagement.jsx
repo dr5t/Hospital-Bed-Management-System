@@ -13,7 +13,7 @@ const PatientManagement = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto">
-                {/* Header Section */}
+                                      
                 <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 text-left">
                     <div>
                         <h2 className="text-4xl font-extrabold text-primary tracking-tight mb-3 font-headline">Patient Registry</h2>
@@ -31,7 +31,7 @@ const PatientManagement = () => {
                     </div>
                 </header>
 
-                {/* Stats Bento Grid */}
+                                        
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                     <div className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 transition-all hover:scale-[1.02] text-left group">
                         <div className="flex items-start justify-between mb-6">
@@ -68,7 +68,7 @@ const PatientManagement = () => {
                     </div>
                 </div>
 
-                {/* Admissions Feed Area */}
+                                            
                 <section className="text-left">
                     <div className="flex items-center justify-between mb-8 px-2">
                         <h3 className="text-2xl font-black text-primary font-headline tracking-tight flex items-center gap-3">
@@ -134,9 +134,9 @@ const PatientManagement = () => {
                 </section>
             </div>
 
-            {/* Contextual Floating Actions */}
+                                               
             <div className="fixed bottom-10 right-10 flex flex-col items-end gap-6 z-[120]">
-                {/* Visual Telemetry Bubble */}
+                                               
                 <motion.div 
                     initial={{ opacity: 0, scale: 0.9, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}

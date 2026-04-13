@@ -14,7 +14,7 @@ const Admissions = () => {
     return (
         <DashboardLayout>
             <div className="max-w-5xl mx-auto">
-                {/* Header & Breadcrumb */}
+                                           
                 <div className="mb-12 text-left">
                     <nav className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-6 bg-surface-container-low w-fit px-4 py-1.5 rounded-full border border-outline-variant/10 shadow-sm">
                         <span>Admissions</span>
@@ -25,7 +25,7 @@ const Admissions = () => {
                     <p className="text-on-surface-variant text-lg font-medium">Initiate a new clinical record and assign ward resources.</p>
                 </div>
 
-                {/* Stepper */}
+                               
                 <div className="flex items-center justify-between mb-16 relative px-8">
                     <div className="absolute top-1/2 left-0 w-full h-1 bg-surface-container-highest -z-10 -translate-y-1/2 rounded-full overflow-hidden">
                         <motion.div 
@@ -53,9 +53,9 @@ const Admissions = () => {
                     ))}
                 </div>
 
-                {/* Form Card */}
+                                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                    {/* Left: Main Form Fields */}
+                                                  
                     <div className="lg:col-span-2 space-y-10 text-left">
                         <AnimatePresence mode="wait">
                             {step === 1 && (
@@ -151,7 +151,7 @@ const Admissions = () => {
                         </div>
                     </div>
 
-                    {/* Right: Contextual Helper */}
+                                                    
                     <div className="space-y-8 text-left">
                         <div className="bg-primary p-10 rounded-[2.5rem] text-white overflow-hidden relative shadow-2xl group">
                             <div className="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-110 transition-transform"></div>

@@ -55,7 +55,7 @@ const NotificationItem = ({ priority, category, title, timestamp, message, icon,
 const NotificationCenter = () => {
     return (
         <div className="space-y-8 max-w-7xl mx-auto pb-20">
-            {/* Horizon Bar: Emergency Alert */}
+                                                
             <motion.div 
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -79,7 +79,7 @@ const NotificationCenter = () => {
                 </div>
             </motion.div>
 
-            {/* Dashboard Stats Bento Grid */}
+                                              
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatBox label="Unread Alerts" value="12" icon="mark_email_unread" colorClass="text-primary" />
                 <StatBox label="Critical Priority" value="03" icon="priority_high" colorClass="text-error" borderClass="border-error/5" />
@@ -87,7 +87,7 @@ const NotificationCenter = () => {
                 <StatBox label="Efficiency Rating" value="94%" icon="trending_up" colorClass="text-on-tertiary-fixed-variant" />
             </div>
 
-            {/* Filter & Search Row */}
+                                       
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-2">
                 <div className="flex space-x-2 p-1.5 bg-surface-container-low rounded-2xl w-fit shadow-inner border border-outline-variant/10">
                     <button className="px-6 py-2 rounded-xl btn-neon-flow horizon-gradient text-white shadow-lg shadow-primary/20 text-[10px]">All Logs</button>
@@ -107,7 +107,7 @@ const NotificationCenter = () => {
                 </div>
             </div>
 
-            {/* Notification Log Feed */}
+                                         
             <div className="space-y-6">
                 <NotificationItem 
                     priority="Critical"
@@ -155,7 +155,7 @@ const NotificationCenter = () => {
                 />
             </div>
 
-            {/* Load More Section */}
+                                     
             <div className="flex justify-center py-10">
                 <button className="group flex flex-col items-center space-y-2 text-primary btn-neon-flow p-6 rounded-3xl">
                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">View Older Notifications</span>
@@ -163,7 +163,7 @@ const NotificationCenter = () => {
                 </button>
             </div>
 
-            {/* FAB: Urgent Report */}
+                                      
             <button className="fixed bottom-8 right-10 btn-neon-flow horizon-gradient text-white w-20 h-20 rounded-2xl shadow-2xl flex flex-col items-center justify-center z-[100] group border-4 border-white/20 dark:border-slate-900 shadow-primary/40">
                 <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>add_alert</span>
                 <span className="text-[8px] font-black uppercase tracking-tighter mt-1 relative z-10">BROADCAST</span>

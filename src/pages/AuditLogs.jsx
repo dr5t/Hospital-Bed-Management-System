@@ -58,7 +58,7 @@ const AuditLogs = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-            {/* Summary Horizon Bar */}
+                                       
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatCard label="Total Events" value="12,842" colorClass="text-primary" />
                 <StatCard label="Active Admins" value="08" colorClass="text-primary" />
@@ -66,7 +66,7 @@ const AuditLogs = () => {
                 <StatCard label="Storage Status" value="92%" colorClass="text-tertiary" />
             </div>
 
-            {/* Main Audit Table Section */}
+                                            
             <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
                 <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-variant/10">
                     <div>
@@ -149,7 +149,7 @@ const AuditLogs = () => {
                     </table>
                 </div>
                 
-                {/* Pagination */}
+                                  
                 <div className="px-6 py-4 flex items-center justify-between border-t border-outline-variant/10">
                     <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Showing 1 to 4 of 1,284 entries</span>
                     <div className="flex gap-1">
@@ -166,7 +166,7 @@ const AuditLogs = () => {
                 </div>
             </div>
 
-            {/* Bento Info Cards */}
+                                    
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="md:col-span-2 horizon-gradient p-10 rounded-3xl text-white relative overflow-hidden shadow-2xl shadow-primary/20">
                     <div className="relative z-10">

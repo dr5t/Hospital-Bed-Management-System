@@ -9,7 +9,7 @@ const Login = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
-        // Simulate authentication
+                                  
         setTimeout(() => {
             navigate('/dashboard');
         }, 1500);
@@ -17,15 +17,15 @@ const Login = () => {
 
     return (
         <div className="bg-surface font-body text-on-surface antialiased min-h-screen relative overflow-hidden flex items-center justify-center">
-            {/* Background Atmospheric Elements */}
+                                                   
             <div className="fixed inset-0 z-0 pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-tertiary/5 rounded-full blur-[100px]"></div>
             </div>
 
-            {/* Login Shell */}
+                               
             <main className="relative z-10 w-full max-w-[1200px] px-6 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                {/* Brand Narrative (Asymmetric Column) */}
+                                                           
                 <div className="hidden lg:flex flex-col space-y-10 pr-12 text-left">
                     <div className="space-y-6">
                         <motion.div 
@@ -54,7 +54,7 @@ const Login = () => {
                         </motion.p>
                     </div>
 
-                    {/* Dynamic Feature Pills */}
+                                                 
                     <div className="grid grid-cols-2 gap-6">
                         <motion.div 
                             whileHover={{ y: -5 }}
@@ -79,7 +79,7 @@ const Login = () => {
                     </div>
                 </div>
 
-                {/* Glassmorphic Login Card */}
+                                               
                 <motion.div 
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -87,7 +87,7 @@ const Login = () => {
                 >
                     <div className="bg-white/80 backdrop-blur-3xl w-full max-w-md p-10 md:p-14 rounded-[3rem] shadow-2xl shadow-blue-900/10 border border-white/60 relative overflow-hidden group">
                         
-                        {/* Logo Anchor */}
+                                           
                         <div className="flex flex-col items-center mb-12 text-center">
                             <motion.div 
                                 whileHover={{ rotate: 360 }}
@@ -100,7 +100,7 @@ const Login = () => {
                             <p className="text-on-surface-variant text-xs font-black uppercase tracking-[0.2em] mt-2 opacity-60 relative z-10">Bed Management Systems</p>
                         </div>
 
-                        {/* Form */}
+                                    
                         <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
                             <div className="text-left">
                                 <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-3 ml-1" htmlFor="username">Identity Access</label>
@@ -133,7 +133,7 @@ const Login = () => {
                                 </div>
                             </div>
 
-                            {/* Status Indicator */}
+                                                    
                             <div className="bg-tertiary/5 p-5 rounded-[1.5rem] flex items-start gap-4 text-left border border-tertiary/10">
                                 <span className="material-symbols-outlined text-tertiary text-2xl mt-0.5" style={{ fontVariationSettings: "'FILL' 1" }}>info</span>
                                 <p className="text-[11px] text-on-tertiary-fixed-variant leading-relaxed font-bold">
@@ -160,7 +160,7 @@ const Login = () => {
                             </button>
                         </form>
 
-                        {/* Registration Prompt */}
+                                                   
                         <div className="mt-12 pt-10 border-t border-outline-variant/10 text-center relative z-10 text-left">
                             <p className="text-sm text-on-surface-variant font-medium flex items-center justify-center gap-3">
                                 New medical staff member? 
@@ -168,11 +168,11 @@ const Login = () => {
                             </p>
                         </div>
 
-                        {/* Decorative Blur */}
+                                               
                         <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
 
-                    {/* Footer Compliance */}
+                                             
                     <footer className="mt-12 text-center px-4 opacity-50">
                         <div className="flex flex-wrap justify-center gap-6 mb-4">
                             {['Privacy Policy', 'Terms of Service', 'Security Compliance'].map((item) => (
@@ -184,7 +184,7 @@ const Login = () => {
                 </motion.div>
             </main>
 
-            {/* Visual Decor Elements */}
+                                         
             <div className="fixed top-[15%] right-[10%] w-64 h-64 border-2 border-primary/5 rounded-full z-0 opacity-50 scale-150"></div>
             <div className="fixed top-[12%] right-[8%] w-80 h-80 border-2 border-primary/5 rounded-full z-0 opacity-30 scale-150"></div>
         </div>

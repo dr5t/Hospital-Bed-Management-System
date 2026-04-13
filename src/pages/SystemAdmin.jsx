@@ -6,7 +6,7 @@ const SystemAdmin = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                {/* Hero Metrics: The Horizon Bar */}
+                                                     
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left">
                     {[
                         { label: 'TOTAL SITES', val: '124', icon: 'apartment', color: 'primary', trend: '+12% vs last quarter', success: true },
@@ -44,9 +44,9 @@ const SystemAdmin = () => {
                     ))}
                 </div>
 
-                {/* Main Layout: Bento Grid Style */}
+                                                     
                 <div className="grid grid-cols-12 gap-10">
-                    {/* Pending Approvals Table */}
+                                                   
                     <div className="col-span-12 lg:col-span-8 space-y-8 text-left">
                         <div className="flex justify-between items-end px-4">
                             <div>
@@ -102,7 +102,7 @@ const SystemAdmin = () => {
                         </div>
                     </div>
 
-                    {/* Global Status Map Area */}
+                                                  
                     <div className="col-span-12 lg:col-span-4 space-y-8 text-left">
                         <h2 className="text-3xl font-black font-headline text-primary tracking-tighter uppercase px-2">Active Network</h2>
                         <div className="relative bg-white/70 backdrop-blur-md border border-white/60 rounded-[3rem] h-[550px] overflow-hidden shadow-2xl shadow-blue-900/5 group">
@@ -112,7 +112,7 @@ const SystemAdmin = () => {
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMMW3OJ6_DRVZaPo3Yz26NaF-kItNaxQ89iT3FWpksadjqQzC--EAqzrrgm1W5KQ8Hw9KcLK-TRwGpzinkq0aRy6TyzcgVzjgVsbR9ISMUlTiac-nIiuMr_aZeDC06M4XjtKwt10y6CRYZUrGdox0_mcWbnoukkwkE5zAVY43UcrQ7xbmOvsTLY5w74NRdZHLN1S-W3pbWOIN3XlUw_SSCK-3UufjtB8hzzqZIsfD_FgGonlyNarcHhgqsb7azwtthQ0UKagzAgIb"
                             />
                             
-                            {/* Map UI Overlays */}
+                                                   
                             <div className="absolute inset-x-8 top-8 z-10">
                                 <div className="bg-primary/90 backdrop-blur-xl p-5 rounded-[2rem] border border-white/20 shadow-2xl">
                                     <div className="flex items-center gap-3 mb-4">
@@ -160,7 +160,7 @@ const SystemAdmin = () => {
                     </div>
                 </div>
 
-                {/* Administrative Logs Module */}
+                                                  
                 <div className="space-y-8 text-left">
                     <div className="flex items-center gap-4 px-4">
                         <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>history_edu</span>

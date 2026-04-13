@@ -12,7 +12,7 @@ const StatCounter = ({ value }) => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   
   const displayValue = useTransform(springValue, (latest) => {
-    // Check if it's a whole number or has decimals
+                                                   
     return Number.isInteger(value) ? Math.floor(latest) : latest.toFixed(1);
   });
 
@@ -32,7 +32,7 @@ const StatCounter = ({ value }) => {
 const LandingPage = () => {
   return (
     <div className="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
-      {/* TopNavBar */}
+                       
       <header className="fixed top-0 w-full z-50 nav-gradient-animate backdrop-blur-xl neon-border animate-neon-pulse">
         <nav className="flex justify-between items-center px-8 py-4 w-full">
           <div className="flex items-center gap-8">
@@ -68,7 +68,7 @@ const LandingPage = () => {
       </header>
 
       <main className="min-h-screen">
-        {/* Hero Section: Split Layout */}
+                                          
         <section className="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 text-left">
             <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold tracking-widest uppercase">
@@ -81,7 +81,7 @@ const LandingPage = () => {
               Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
             </p>
 
-            {/* Integrated Search Card */}
+                                          
             <div className="glass-panel p-6 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl bg-white/80">
               <div className="flex flex-col md:flex-row gap-4">
                 <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
@@ -106,7 +106,7 @@ const LandingPage = () => {
             </div>
           </div>
 
-          {/* High-Quality Visual Anchor */}
+                                            
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full"></div>
             <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl">
@@ -115,7 +115,7 @@ const LandingPage = () => {
                 alt="high-tech hospital hallway"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
               />
-              {/* Glass Data Overlay */}
+                                        
               <div className="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs text-left bg-white/60">
                 <div className="flex items-center gap-4 mb-4">
                   <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed">
@@ -135,7 +135,7 @@ const LandingPage = () => {
           </div>
         </section>
 
-        {/* Stats Counter Section */}
+                                     
         <section className="bg-surface-container-low py-24 overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -154,7 +154,7 @@ const LandingPage = () => {
                   className="flex flex-col items-center text-center space-y-6 group"
                 >
                   <div className="relative w-40 h-40 flex items-center justify-center">
-                    {/* Background Circle */}
+                                             
                     <svg className="absolute inset-0 w-full h-full -rotate-90">
                       <circle
                         cx="80"
@@ -165,7 +165,7 @@ const LandingPage = () => {
                         strokeWidth="8"
                         className="text-surface-container-highest opacity-30"
                       />
-                      {/* Progress Circle */}
+                                             
                       <motion.circle
                         cx="80"
                         cy="80"
@@ -183,7 +183,7 @@ const LandingPage = () => {
                       />
                     </svg>
                     
-                    {/* Val Counter */}
+                                       
                     <div className="flex flex-col items-center z-10">
                       <div className="flex items-baseline">
                         <StatCounter value={stat.val} />
@@ -202,7 +202,7 @@ const LandingPage = () => {
           </div>
         </section>
 
-        {/* Hospital CTA Section */}
+                                    
         <section className="py-24 px-8">
           <div className="max-w-7xl mx-auto rounded-[3rem] bg-primary relative overflow-hidden group shadow-2xl">
             <div className="absolute inset-0 opacity-10 mix-blend-overlay">
@@ -249,7 +249,7 @@ const LandingPage = () => {
         </section>
       </main>
 
-      {/* Footer */}
+                    
       <footer className="w-full py-12 bg-slate-50 border-t border-slate-200/50">
         <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col md:flex-row items-center gap-8">

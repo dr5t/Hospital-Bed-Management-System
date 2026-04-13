@@ -54,7 +54,7 @@ const StaffRoster = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-            {/* Header & Action Row */}
+                                       
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
@@ -66,7 +66,7 @@ const StaffRoster = () => {
                 </button>
             </div>
 
-            {/* Ratios & Metrics Bento Grid */}
+                                               
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <MetricCard 
                     label="Staff : Bed Ratio" 
@@ -109,7 +109,7 @@ const StaffRoster = () => {
                 </div>
             </div>
 
-            {/* Timeline Roster View */}
+                                        
             <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
                 <div className="p-6 bg-surface-container/50 flex flex-col md:flex-row justify-between items-center gap-4">
                     <div className="flex items-center gap-8">
@@ -196,7 +196,7 @@ const StaffRoster = () => {
                 </div>
             </div>
 
-            {/* Bottom Content: Detailed Ratios & Availability */}
+                                                                  
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
                     <h4 className="font-manrope font-black text-2xl flex items-center gap-3 tracking-tight">

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const KBArticle = () => {
     return (
         <div className="max-w-7xl mx-auto grid grid-cols-12 gap-12 pb-20">
-            {/* Left Sidebar: Navigation & Tags */}
+                                                   
             <aside className="col-span-12 lg:col-span-3 space-y-10">
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10">
                     <h3 className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.3em] mb-6">Subject Hubs</h3>
@@ -111,7 +111,7 @@ const KBArticle = () => {
                             </section>
                         </div>
 
-                        {/* Article Footer: Was this helpful? */}
+                                                                 
                         <div className="mt-20 pt-10 border-t border-outline-variant/10 flex flex-col items-center gap-6">
                             <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-on-surface-variant">Was this protocol helpful?</h3>
                             <div className="flex gap-4">
@@ -128,7 +128,7 @@ const KBArticle = () => {
                     </div>
                 </div>
 
-                {/* Related Articles Bento Grid */}
+                                                   
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="p-8 bg-surface-container-low rounded-[2.5rem] border border-outline-variant/10 group cursor-pointer hover:bg-white transition-all">
                         <span className="text-[9px] font-black text-primary uppercase tracking-widest block mb-4">Read Next</span>
