@@ -78,6 +78,9 @@
     --radius-xl: 1.5rem;
     --radius-2xl: 2rem;
     --radius-full: 9999px;
+
+    /* 6. Layout Constants */
+    --header-height: 88px;
   }
 
   .dark {
@@ -95,6 +98,7 @@
     @apply font-body bg-background text-on-surface antialiased;
     line-height: 1.6;
     overflow-x: hidden;
+    padding-top: var(--header-height);
   }
 }
 
@@ -109,9 +113,32 @@
     @apply horizon-card hover:shadow-lg hover:-translate-y-1 active:scale-[0.98] cursor-pointer;
   }
 
-  /* Glassmorphism Refined */
+  /* Glassmorphism Refined for Visibility */
   .glass-surface {
-    @apply bg-white/70 dark:bg-slate-900/40 backdrop-blur-xl border border-white/20 dark:border-slate-800/20 shadow-lg;
+    @apply bg-white/90 dark:bg-slate-900/80 backdrop-blur-2xl border border-white/40 dark:border-slate-800/20 shadow-xl;
+  }
+
+  .glass-panel {
+    @apply glass-surface;
+    box-shadow: 0 8px 32px rgba(0, 73, 131, 0.12);
+  }
+
+  /* Button Design System: Neon Flow */
+  .btn-gradient {
+    @apply bg-primary text-white transition-all duration-300;
+    box-shadow: 0 8px 20px -4px rgba(0, 73, 131, 0.3);
+  }
+
+  .btn-neon-flow {
+    @apply transition-all duration-500 relative overflow-hidden flex items-center justify-center gap-2 font-black uppercase tracking-[0.15em] active:scale-95;
+  }
+
+  .btn-neon-flow:hover {
+    @apply shadow-2xl scale-[1.02] text-white;
+    background: linear-gradient(90deg, var(--primary), var(--tertiary), var(--primary));
+    background-size: 200% auto;
+    animation: gradientFlow 2s linear infinite;
+    box-shadow: 0 0 20px rgba(0, 73, 131, 0.5), 0 0 40px rgba(0, 73, 131, 0.2);
   }
 
   /* Branded Gradients */

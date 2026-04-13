@@ -179,7 +179,7 @@ const Login = () => {
                                 <Link key={item} className="text-[10px] font-black text-primary uppercase tracking-[0.15em] hover:opacity-100 transition-opacity" to="#">{item}</Link>
                             ))}
                         </div>
-                        <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.2em]">© 2024 Clinical Horizon Bed Management Systems</p>
+                        <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.2em]">© 2026 Clinical Horizon Bed Management Systems</p>
                     </footer>
                 </motion.div>
             </main>

@@ -213,7 +213,7 @@ const RegisterPage = () => {
             <footer className="w-full py-10 mt-auto bg-slate-50 border-t border-slate-200/50">
                 <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">
-                        © 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.
+                        © 2026 Clinical Horizon Bed Management Systems. All Rights Reserved.
                     </div>
                     <div className="flex gap-8">
                         <a className="text-slate-400 hover:text-primary text-[10px] font-bold uppercase tracking-widest transition-all" href="#">Privacy</a>

@@ -149,7 +149,7 @@ const LoginPage = () => {
                             <span className="text-outline-variant text-[10px]">•</span>
                             <a className="text-[10px] font-bold text-outline uppercase tracking-widest hover:text-primary transition-colors font-headline" href="#">Security</a>
                         </div>
-                        <p className="text-[9px] text-outline font-bold uppercase tracking-widest opacity-60">© 2024 Clinical Horizon Systems. All Rights Reserved.</p>
+                        <p className="text-[9px] text-outline font-bold uppercase tracking-widest opacity-60">© 2026 Clinical Horizon Systems. All Rights Reserved.</p>
                     </footer>
                 </div>
             </main>

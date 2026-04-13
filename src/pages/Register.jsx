@@ -23,7 +23,7 @@ const Register = () => {
                 <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary-fixed/30 rounded-full blur-[120px] pointer-events-none"></div>
                 <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-tertiary-fixed/20 rounded-full blur-[120px] pointer-events-none"></div>
 
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 30 }}
                     animate={{ opacity: 1, y: 0 }}
                     className="w-full max-w-5xl grid md:grid-cols-12 shadow-2xl shadow-primary/10 rounded-[3rem] overflow-hidden relative z-10 bg-white border border-white/60"
@@ -31,9 +31,9 @@ const Register = () => {
                     {/* Branding/Visual Sidebar (Editorial Side) */}
                     <div className="md:col-span-5 bg-primary p-12 text-on-primary flex flex-col justify-between relative overflow-hidden group">
                         <div className="absolute inset-0 opacity-20 transition-transform duration-1000 group-hover:scale-110">
-                            <img 
-                                alt="modern hospital" 
-                                className="w-full h-full object-cover" 
+                            <img
+                                alt="modern hospital"
+                                className="w-full h-full object-cover"
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuDf_8zEowxK9YqVXcSGykBX5dKgsGZtd4feRs13_FVNcOZo1GaIKpvEC8yYSZyGI9IDE_IHRGv1tpErMJNujHkzcjlanNbwoLQKH1RHtW5xxXCHSnuKXXWokeEb8FpuWKqv_toQyi-Wkqh-IKNa0qylEW1nMw3m-J40tNLwZFlHnbd3Y8EVTTptHSA1EC0Ujseu46fGzYevg1CcV_3ZSmyQJdgFNfLFjL6syFfiw6MNwGHrAwvhf47MneNlvxrh1Wi3MociWbgWmweC"
                             />
                         </div>
@@ -45,7 +45,7 @@ const Register = () => {
                             <h2 className="font-headline text-5xl font-black leading-[1.1] mb-6 tracking-tight">The future of bed management.</h2>
                             <p className="text-on-primary-container text-lg leading-relaxed font-medium opacity-90">Join an ecosystem designed for serenity, precision, and patient-first care.</p>
                         </div>
-                        
+
                         <div className="relative z-10 space-y-8 text-left">
                             <div className="flex items-start gap-5">
                                 <div className="bg-white/10 p-3 rounded-2xl backdrop-blur-md">
@@ -66,7 +66,7 @@ const Register = () => {
                                 </div>
                             </div>
                         </div>
-                        
+
                         {/* Decorative Gradient Overlay */}
                         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
                     </div>
@@ -84,12 +84,12 @@ const Register = () => {
                                 <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Account Role</label>
                                 <div className="grid grid-cols-2 p-1.5 bg-[#edeeef] rounded-full shadow-inner border border-outline-variant/5">
                                     <label className="relative cursor-pointer">
-                                        <input 
-                                            checked={role === 'user'} 
+                                        <input
+                                            checked={role === 'user'}
                                             onChange={() => setRole('user')}
-                                            className="peer sr-only" 
-                                            name="role" 
-                                            type="radio" 
+                                            className="peer sr-only"
+                                            name="role"
+                                            type="radio"
                                             value="user"
                                         />
                                         <div className="flex items-center justify-center gap-3 py-3 px-6 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[10px] uppercase tracking-widest peer-checked:text-primary">
@@ -98,12 +98,12 @@ const Register = () => {
                                         </div>
                                     </label>
                                     <label className="relative cursor-pointer">
-                                        <input 
-                                            checked={role === 'admin'} 
+                                        <input
+                                            checked={role === 'admin'}
                                             onChange={() => setRole('admin')}
-                                            className="peer sr-only" 
-                                            name="role" 
-                                            type="radio" 
+                                            className="peer sr-only"
+                                            name="role"
+                                            type="radio"
                                             value="admin"
                                         />
                                         <div className="flex items-center justify-center gap-3 py-3 px-6 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[10px] uppercase tracking-widest peer-checked:text-primary">
@@ -120,9 +120,9 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Full Name</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">badge</span>
-                                        <input 
-                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
-                                            placeholder="Dr. John Doe" 
+                                        <input
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50"
+                                            placeholder="Dr. John Doe"
                                             type="text"
                                             required
                                         />
@@ -132,9 +132,9 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Medical Center</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">corporate_fare</span>
-                                        <input 
-                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
-                                            placeholder="Central City Hospital" 
+                                        <input
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50"
+                                            placeholder="Central City Hospital"
                                             type="text"
                                             required
                                         />
@@ -144,9 +144,9 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Clinical Email</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">mail</span>
-                                        <input 
-                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
-                                            placeholder="john.doe@hospital.org" 
+                                        <input
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50"
+                                            placeholder="john.doe@hospital.org"
                                             type="email"
                                             required
                                         />
@@ -156,9 +156,9 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Secure Password</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">lock</span>
-                                        <input 
-                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
-                                            placeholder="••••••••" 
+                                        <input
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50"
+                                            placeholder="••••••••"
                                             type="password"
                                             required
                                         />
@@ -168,9 +168,9 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Confirm Access</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">enhanced_encryption</span>
-                                        <input 
-                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
-                                            placeholder="••••••••" 
+                                        <input
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50"
+                                            placeholder="••••••••"
                                             type="password"
                                             required
                                         />
@@ -180,8 +180,8 @@ const Register = () => {
 
                             {/* Terms Checkbox */}
                             <div className="flex items-start gap-4 px-2">
-                                <input 
-                                    className="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 transition-all cursor-pointer shadow-sm" 
+                                <input
+                                    className="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 transition-all cursor-pointer shadow-sm"
                                     type="checkbox"
                                     required
                                 />
@@ -191,9 +191,9 @@ const Register = () => {
                             </div>
 
                             {/* CTA Button */}
-                            <button 
+                            <button
                                 disabled={loading}
-                                className="w-full py-6 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-black text-sm uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 hover:shadow-primary/50 transition-all flex items-center justify-center gap-3 active:scale-95 disabled:opacity-70" 
+                                className="w-full py-6 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-black text-sm uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 hover:shadow-primary/50 transition-all flex items-center justify-center gap-3 active:scale-95 disabled:opacity-70"
                                 type="submit"
                             >
                                 {loading ? (
@@ -223,7 +223,8 @@ const Register = () => {
             <footer className="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200/50">
                 <div className="max-w-7xl mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-6">
                     <p className="text-[10px] font-black text-outline uppercase tracking-[0.2em]">
-                        © 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.
+                        © 2026
+                        Clinical Horizon Bed Management Systems. All Rights Reserved.
                     </p>
                     <div className="flex gap-10">
                         {['Privacy Policy', 'Terms of Service', 'Security'].map((item) => (

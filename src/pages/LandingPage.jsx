@@ -39,7 +39,7 @@ const LandingPage = () => {
         </nav>
       </header>
 
-      <main className="pt-24 min-h-screen">
+      <main className="min-h-screen">
         {/* Hero Section: Split Layout */}
         <section className="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
           <div className="space-y-8 text-left">
@@ -70,7 +70,7 @@ const LandingPage = () => {
                     <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text" />
                   </div>
                 </div>
-                <button className="btn-gradient text-on-primary px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2">
+                <button className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px]">
                   <span>Analyze</span>
                   <span className="material-symbols-outlined text-sm">trending_up</span>
                 </button>
@@ -147,11 +147,11 @@ const LandingPage = () => {
                   Join the leading healthcare institutions using Clinical Horizon to reduce wait times and improve patient outcomes through intelligent logistics.
                 </p>
                 <div className="flex flex-wrap gap-4 pt-4">
-                  <Link to="/register" className="bg-white text-primary px-8 py-4 rounded-full font-bold shadow-xl hover:bg-primary-fixed transition-colors flex items-center gap-2">
+                  <Link to="/register" className="btn-neon-flow bg-white text-primary px-8 py-4 rounded-full flex items-center gap-2 shadow-2xl">
                     Request Facility Demo
                     <span className="material-symbols-outlined">arrow_forward</span>
                   </Link>
-                  <button className="border-2 border-on-primary/30 text-on-primary px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-colors">
+                  <button className="btn-neon-flow border-2 border-white/30 bg-white/5 text-on-primary px-8 py-4 rounded-full">
                     View Case Studies
                   </button>
                 </div>

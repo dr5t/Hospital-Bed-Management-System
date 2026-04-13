@@ -139,7 +139,7 @@ const DashboardLayout = ({ children }) => {
         <div className="mt-auto px-4 pb-8 space-y-4">
             <button 
                 onClick={() => navigate('/patients')}
-                className="w-full py-4 horizon-gradient text-white rounded-xl font-bold font-headline shadow-lg shadow-[#004983]/20 flex items-center justify-center gap-2 transition-transform active:scale-95 text-sm"
+                className="w-full py-4 btn-neon-flow horizon-gradient text-white rounded-xl shadow-lg shadow-primary/20"
             >
                 <span className="material-symbols-outlined text-xl">person_add</span>
                 New Intake
