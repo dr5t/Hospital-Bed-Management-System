@@ -10,9 +10,9 @@ const LandingPage = () => {
           <div className="flex items-center gap-8">
             <span className="text-3xl font-black tracking-tighter text-gradient text-neon font-headline">Clinical Horizon</span>
             <div className="hidden md:flex gap-6 items-center">
-              <Link to="/login" className="text-primary font-black border-b-2 border-primary font-headline text-lg hover:text-tertiary transition-colors" href="#">Dashboard</Link>
-              <a className="text-on-surface-variant/60 hover:text-primary transition-all duration-300 font-headline font-bold text-sm uppercase tracking-widest" href="#">Hospital Network</a>
-              <a className="text-on-surface-variant/60 hover:text-primary transition-all duration-300 font-headline font-bold text-sm uppercase tracking-widest" href="#">Resources</a>
+              <Link to="/login" className="nav-link-flow text-primary border-b-2 border-primary font-headline text-lg hover:border-tertiary" href="#">Dashboard</Link>
+              <a className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest" href="#">Hospital Network</a>
+              <a className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest" href="#">Resources</a>
             </div>
           </div>
           <div className="flex items-center gap-4">

@@ -177,7 +177,7 @@ const DashboardLayout = ({ children }) => {
               <div className="hidden sm:flex items-center gap-2 px-4 border-l border-outline-variant/20 ml-2">
                   <span className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">{currentMeta.parent}</span>
                   <span className="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
-                  <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{currentMeta.label}</span>
+                  <span className="nav-link-flow text-[10px] font-bold text-primary uppercase tracking-widest cursor-pointer">{currentMeta.label}</span>
               </div>
             </div>
 
