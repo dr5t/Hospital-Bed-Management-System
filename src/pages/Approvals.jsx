@@ -28,7 +28,7 @@ const Approvals = () => {
                             </div>
                         </div>
                         <div className="flex gap-4">
-                            <button className="px-8 py-4 border-2 border-primary text-primary rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/5 transition-all active:scale-95 shadow-sm bg-white">
+                            <button className="px-8 py-4 btn-neon-flow border-2 border-primary text-primary rounded-2xl bg-white shadow-sm">
                                 Request Further Info
                             </button>
                         </div>
@@ -145,11 +145,11 @@ const Approvals = () => {
                             <div className="absolute -bottom-10 -right-10 w-48 h-48 bg-primary/5 rounded-full blur-3xl group-hover:scale-125 transition-transform duration-1000"></div>
                             <h3 className="text-2xl font-black mb-8 font-headline tracking-tight text-primary uppercase">Decision Authority</h3>
                             <div className="space-y-6 relative z-10">
-                                <button className="w-full py-6 bg-primary text-white rounded-[1.5rem] font-black text-[12px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all">
+                                <button className="w-full py-6 btn-neon-flow bg-primary text-white rounded-[1.5rem] shadow-xl shadow-primary/30">
                                     <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>check_circle</span>
                                     Approve Hospital
                                 </button>
-                                <button className="w-full py-6 border-2 border-outline-variant/20 text-on-surface-variant rounded-[1.5rem] font-black text-[12px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 hover:bg-error/5 hover:border-error transition-all hover:text-error active:scale-95">
+                                <button className="w-full py-6 btn-neon-flow border-2 border-outline-variant/20 text-on-surface-variant rounded-[1.5rem]">
                                     <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>cancel</span>
                                     Reject Application
                                 </button>
