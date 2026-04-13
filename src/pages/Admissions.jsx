@@ -134,18 +134,18 @@ const Admissions = () => {
                         <div className="flex justify-between items-center pt-6 px-4">
                             <button 
                                 onClick={() => setStep(Math.max(1, step - 1))}
-                                className="px-10 py-4 text-xs font-black uppercase tracking-[0.25em] text-primary hover:bg-primary/5 rounded-2xl transition-all active:scale-95 shadow-sm"
+                                className="px-10 py-4 btn-neon-flow text-primary bg-surface-container-low"
                             >
                                 Back
                             </button>
                             <div className="flex gap-4">
-                                <button className="px-10 py-4 text-xs font-black uppercase tracking-[0.25em] text-outline hover:bg-slate-100 rounded-2xl transition-all">Save Draft</button>
+                                <button className="px-10 py-4 btn-neon-flow text-outline bg-surface-container-low">Save Draft</button>
                                 <button 
                                     onClick={() => setStep(Math.min(3, step + 1))}
-                                    className="px-12 py-5 bg-primary text-white text-xs font-black uppercase tracking-[0.25em] rounded-2xl shadow-xl shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all flex items-center gap-3"
+                                    className="px-12 py-5 btn-neon-flow horizon-gradient text-white rounded-2xl"
                                 >
                                     {step === 3 ? 'Finalize Admission' : 'Next Step'}
-                                    <span className="material-symbols-outlined text-sm font-black">arrow_forward</span>
+                                    <span className="material-symbols-outlined text-sm">arrow_forward</span>
                                 </button>
                             </div>
                         </div>
