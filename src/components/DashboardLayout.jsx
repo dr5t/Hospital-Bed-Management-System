@@ -58,6 +58,8 @@ const DashboardLayout = ({ children }) => {
         id: 'command',
         label: 'Command',
         links: [
+          { label: 'Hospital Network', icon: 'hub', href: '/hospital-network', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Resources Hub', icon: 'library_books', href: '/resources', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
           { label: 'Dashboard', icon: 'dashboard', href: '/dashboard', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
           { label: 'History Report', icon: 'analytics', href: '/admissions-history', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
