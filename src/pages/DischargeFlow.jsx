@@ -145,7 +145,7 @@ const DischargeFlow = () => {
                                                 <span className="material-symbols-outlined text-tertiary">check_circle</span>
                                             </div>
                                         ))}
-                                        <button className="w-full py-4 border-2 border-dashed border-outline-variant/20 rounded-2xl text-xs font-black uppercase tracking-widest text-slate-400 hover:border-primary hover:text-primary hover:bg-primary/5 transition-all mt-4">
+                                        <button className="w-full py-4 btn-neon-flow border-2 border-dashed border-outline-variant/20 rounded-2xl text-[10px] text-slate-400">
                                             + Add Prescription Override
                                         </button>
                                     </div>
@@ -190,15 +190,15 @@ const DischargeFlow = () => {
                                 <button 
                                     onClick={prevStep}
                                     disabled={currentStep === 1}
-                                    className={`px-8 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] transition-all ${
-                                        currentStep === 1 ? 'opacity-0 cursor-default' : 'text-slate-500 hover:bg-slate-100 hover:text-primary active:scale-95'
+                                    className={`px-8 py-3.5 rounded-2xl btn-neon-flow text-[10px] ${
+                                        currentStep === 1 ? 'opacity-0 cursor-default pointer-events-none' : 'text-slate-500'
                                     }`}
                                 >
                                     Previous Segment
                                 </button>
                                 <button 
                                     onClick={nextStep}
-                                    className="px-10 py-3.5 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all"
+                                    className="px-10 py-3.5 btn-neon-flow horizon-gradient text-white rounded-2xl text-[10px] shadow-xl shadow-primary/20"
                                 >
                                     {currentStep === 4 ? "Finalize Clinical Discharge" : "Save & Continue Flow"}
                                 </button>
@@ -249,7 +249,7 @@ const DischargeFlow = () => {
                                     <p className="text-[10px] font-medium text-slate-500">Plan: Platinum 500-G</p>
                                 </div>
                             </div>
-                            <button className="w-full mt-6 py-3.5 bg-white text-primary rounded-xl text-[9px] font-black uppercase tracking-widest border border-primary/10 hover:bg-primary hover:text-white transition-all shadow-sm">
+                            <button className="w-full mt-6 py-3.5 btn-neon-flow bg-white text-primary rounded-xl text-[9px] border border-primary/10 shadow-sm">
                                 Verify Clinical Coding
                             </button>
                         </div>

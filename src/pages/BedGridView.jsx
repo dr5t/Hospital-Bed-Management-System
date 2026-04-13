@@ -58,9 +58,9 @@ const BedGridView = () => {
                         </div>
                         
                         <div className="flex bg-surface-container rounded-2xl p-1.5 shadow-inner">
-                            <button className="px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest transition-all bg-white text-primary shadow-lg">All</button>
-                            <button className="px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-on-surface-variant hover:bg-white/50 transition-all">Available</button>
-                            <button className="px-6 py-2 rounded-xl text-[9px] font-black uppercase tracking-widest text-on-surface-variant hover:bg-white/50 transition-all">Occupied</button>
+                            <button className="px-6 py-2 rounded-xl btn-neon-flow bg-white text-primary shadow-lg">All</button>
+                            <button className="px-6 py-2 rounded-xl btn-neon-flow text-on-surface-variant">Available</button>
+                            <button className="px-6 py-2 rounded-xl btn-neon-flow text-on-surface-variant">Occupied</button>
                         </div>
                     </div>
                     
@@ -73,7 +73,7 @@ const BedGridView = () => {
                                 <span className="material-symbols-outlined block">list</span>
                             </button>
                         </div>
-                        <button className="bg-primary text-white px-8 py-3.5 rounded-2xl font-black text-[10px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-3">
+                        <button className="h-12 px-8 btn-neon-flow bg-primary text-white rounded-2xl shadow-xl shadow-primary/20">
                             <span className="material-symbols-outlined text-lg">tune</span>
                             Advanced 
                         </button>
@@ -150,12 +150,11 @@ const BedGridView = () => {
                     ))}
                     
                     {/* Add Bed Placeholder */}
-                    <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 hover:border-primary/50 hover:bg-white hover:shadow-2xl transition-all group overflow-hidden relative">
-                        <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white group-hover:scale-110 transition-all shadow-sm">
+                    <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 btn-neon-flow bg-white">
+                        <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                             <span className="material-symbols-outlined text-3xl">add</span>
                         </div>
-                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em] group-hover:text-primary transition-all">Add Unit</p>
-                        <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                        <p className="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Add Unit</p>
                     </button>
                 </div>
             </div>
@@ -176,9 +175,8 @@ const BedGridView = () => {
                     </div>
                 </motion.div>
                 
-                <button className="w-20 h-20 bg-primary text-white rounded-full shadow-[0_20px_40px_rgba(0,73,131,0.4)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all group overflow-hidden">
-                    <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                    <span className="material-symbols-outlined text-4xl font-bold relative z-10">add_box</span>
+                <button className="w-20 h-20 btn-neon-flow bg-primary text-white rounded-full shadow-[0_20px_40px_rgba(0,73,131,0.4)]">
+                    <span className="material-symbols-outlined text-4xl font-bold">add_box</span>
                 </button>
             </div>
         </DashboardLayout>

@@ -76,8 +76,8 @@ const HospitalOverview = () => {
                                     <p className="text-on-surface-variant font-medium text-sm mt-1">7-day rolling average vs peak resource load.</p>
                                 </div>
                                 <div className="flex bg-surface-container-low p-1.5 rounded-2xl border border-outline-variant/5">
-                                    <button className="px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest bg-white text-primary shadow-lg">Week</button>
-                                    <button className="px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-on-surface-variant hover:bg-white/50 transition-all">Month</button>
+                                    <button className="px-6 py-2.5 rounded-xl btn-neon-flow bg-white text-primary shadow-lg">Week</button>
+                                    <button className="px-6 py-2.5 rounded-xl btn-neon-flow text-on-surface-variant">Month</button>
                                 </div>
                             </div>
                             
@@ -144,18 +144,18 @@ const HospitalOverview = () => {
                                     { label: 'Adjust Staffing', icon: 'groups' },
                                     { label: 'Protocol Override', icon: 'key' },
                                 ].map((action, i) => (
-                                    <button key={i} className="w-full py-5 px-8 rounded-2xl bg-white/10 hover:bg-white/20 transition-all flex items-center justify-between group/btn border border-white/5 active:scale-95">
-                                        <div className="flex items-center gap-4">
-                                            <span className="material-symbols-outlined opacity-60">{action.icon}</span>
-                                            <span className="text-xs font-black uppercase tracking-widest">{action.label}</span>
-                                        </div>
-                                        <span className="material-symbols-outlined text-lg opacity-40 group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
-                                    </button>
+                                     <button key={i} className="w-full py-5 px-8 rounded-2xl btn-neon-flow bg-white/10 text-white flex items-center justify-between border border-white/5">
+                                         <div className="flex items-center gap-4">
+                                             <span className="material-symbols-outlined opacity-60">{action.icon}</span>
+                                             <span className="text-xs font-black uppercase tracking-widest">{action.label}</span>
+                                         </div>
+                                         <span className="material-symbols-outlined text-lg opacity-40 group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                                     </button>
                                 ))}
-                                <button className="w-full mt-4 py-6 px-8 rounded-2xl bg-white text-error font-black text-xs uppercase tracking-[0.2em] flex items-center justify-center gap-3 shadow-xl hover:bg-error-container hover:text-white transition-all active:scale-95">
-                                    <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>emergency</span>
-                                    Initiate Protocol
-                                </button>
+                                 <button className="w-full mt-4 py-6 px-8 rounded-2xl btn-neon-flow bg-white text-error font-black text-xs shadow-xl">
+                                     <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>emergency</span>
+                                     Initiate Protocol
+                                 </button>
                             </div>
                         </section>
 
@@ -180,9 +180,9 @@ const HospitalOverview = () => {
                                     </div>
                                 ))}
                             </div>
-                            <button className="w-full mt-10 py-4 border-2 border-outline-variant/20 text-outline font-black text-[10px] uppercase tracking-[0.3em] rounded-2xl hover:bg-surface-container-low transition-all active:scale-95 shadow-sm">
-                                Export Systems Log
-                            </button>
+                             <button className="w-full mt-10 py-4 btn-neon-flow border-2 border-outline-variant/20 text-outline text-[10px] bg-surface-container-low shadow-sm">
+                                 Export Systems Log
+                             </button>
                         </section>
                     </div>
                 </div>
@@ -247,7 +247,7 @@ const HospitalOverview = () => {
                                             </div>
                                         </td>
                                         <td className="px-10 py-8 text-right">
-                                            <button className="text-primary font-black text-[10px] uppercase tracking-[0.2em] hover:bg-primary/5 px-6 py-2 rounded-xl transition-all">Reallocate</button>
+                                             <button className="btn-neon-flow text-primary px-6 py-2 rounded-xl text-[10px]">Reallocate</button>
                                         </td>
                                     </tr>
                                 ))}
