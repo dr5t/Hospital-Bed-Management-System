@@ -46,13 +46,13 @@ const NotFound = () => {
             <div className="flex flex-col sm:flex-row gap-6 mt-16 relative z-10">
                 <button 
                     onClick={() => navigate(-1)}
-                    className="px-10 py-4 bg-white dark:bg-slate-800 text-primary rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-sm border border-primary/10 hover:translate-y-[-2px] active:scale-95 transition-all"
+                    className="btn-neon-flow px-10 py-4 bg-white dark:bg-slate-800 text-primary rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-sm border border-primary/10"
                 >
                     Return to Previous Ward
                 </button>
                 <button 
                     onClick={() => navigate('/dashboard')}
-                    className="px-12 py-4 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all flex items-center gap-3"
+                    className="btn-neon-flow px-12 py-4 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 flex items-center gap-3"
                 >
                     <span className="material-symbols-outlined text-lg">dashboard</span>
                     Command Center
