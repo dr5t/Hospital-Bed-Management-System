@@ -69,7 +69,7 @@ const PasswordReset = () => {
 
                                     <button 
                                         type="submit"
-                                        className="w-full h-16 horizon-gradient text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 hover:scale-[1.02] active:scale-95 transition-all mt-4"
+                                        className="btn-neon-flow w-full h-16 horizon-gradient text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 mt-4"
                                     >
                                         Submit Recovery Request
                                     </button>
@@ -78,7 +78,7 @@ const PasswordReset = () => {
                                 <div className="text-center pt-10">
                                     <button 
                                         onClick={() => navigate('/login')}
-                                        className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] hover:text-primary transition-colors inline-flex items-center gap-3"
+                                        className="btn-neon-flow p-4 text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] inline-flex items-center gap-3"
                                     >
                                         <span className="material-symbols-outlined text-sm">arrow_back</span>
                                         Back to Login Portal
@@ -113,7 +113,7 @@ const PasswordReset = () => {
                                 <div className="pt-8 space-y-4">
                                     <button 
                                         onClick={() => navigate('/login')}
-                                        className="w-full h-16 bg-white dark:bg-slate-800 text-primary border-2 border-primary/10 rounded-2xl font-black text-xs uppercase tracking-[0.2em] hover:bg-primary/5 transition-all"
+                                        className="btn-neon-flow w-full h-16 bg-white dark:bg-slate-800 text-primary border-2 border-primary/10 rounded-2xl font-black text-xs uppercase tracking-[0.2em]"
                                     >
                                         Return to Home
                                     </button>
