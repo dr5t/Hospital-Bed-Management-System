@@ -1,12 +1,7 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { auth, db } from '../firebase';
-import { 
-  signInWithEmailAndPassword, 
-  createUserWithEmailAndPassword, 
-  onAuthStateChanged, 
-  signOut 
-} from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+
+// NOTE: Firebase is currently bypassed for UI-first development.
+// All users and sessions are managed via localStorage.
 
 const AuthContext = createContext();
 
@@ -15,74 +10,68 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        // Fetch role from Firestore
-        const userDoc = await getDoc(doc(db, "users", firebaseUser.uid));
-        if (userDoc.exists()) {
-          setUser({
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            ...userDoc.data()
-          });
-        } else {
-          // If no doc exists (fallback), treat as basic user
-          setUser({
-            uid: firebaseUser.uid,
-            email: firebaseUser.email,
-            role: 'user'
-          });
-        }
-      } else {
-        setUser(null);
-      }
-      setLoading(false);
-    });
-
-    return unsubscribe;
+    // Initializing session from localStorage
+    const storedUser = localStorage.getItem('horizon_user');
+    if (storedUser) {
+      setUser(JSON.parse(storedUser));
+    }
+    setLoading(false);
   }, []);
 
   const login = async (email, password) => {
-    try {
-      const { user: firebaseUser } = await signInWithEmailAndPassword(auth, email, password);
-      const userDoc = await getDoc(doc(db, "users", firebaseUser.uid));
-      
-      return { 
-        success: true, 
-        user: { uid: firebaseUser.uid, ...userDoc.data() } 
-      };
-    } catch (error) {
-      return { success: false, message: error.message };
+    // Simulate network delay
+    await new Promise(resolve => setTimeout(resolve, 800));
+    
+    const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
+    const matchedUser = storedUsers.find(u => u.email === email && u.password === password);
+
+    if (matchedUser) {
+      const { password: _, ...userData } = matchedUser;
+      setUser(userData);
+      localStorage.setItem('horizon_user', JSON.stringify(userData));
+      return { success: true, user: userData };
+    } else {
+      // Fallback for demo: if no users exist, allow login for demo@hospital.org
+      if (email === 'demo@hospital.org') {
+          const demoUser = { uid: 'demo123', email, name: 'Demo Doctor', role: 'hospital_admin', hospitalId: 'h1' };
+          setUser(demoUser);
+          localStorage.setItem('horizon_user', JSON.stringify(demoUser));
+          return { success: true, user: demoUser };
+      }
+      return { success: false, message: 'Invalid credentials. Try demo@hospital.org' };
     }
   };
 
   const register = async (email, password, userData) => {
-    try {
-      const { user: firebaseUser } = await createUserWithEmailAndPassword(auth, email, password);
-      
-      // Create user doc in Firestore
-      const newUser = {
-        name: userData.name,
-        email: email,
-        role: userData.role || 'user',
-        createdAt: new Date().toISOString()
-      };
-      
-      await setDoc(doc(db, "users", firebaseUser.uid), newUser);
-      
-      return { success: true };
-    } catch (error) {
-      return { success: false, message: error.message };
-    }
+    await new Promise(resolve => setTimeout(resolve, 1000));
+
+    const newUser = {
+      uid: Math.random().toString(36).substr(2, 9),
+      email,
+      password, // In a real app, we'd never store plain text passwords
+      name: userData.fullName || userData.name,
+      role: userData.role || 'user',
+      organization: userData.organization || 'Clinical Horizon',
+      hospitalId: 'h1', // Default for demonstration
+      createdAt: new Date().toISOString()
+    };
+
+    const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
+    storedUsers.push(newUser);
+    localStorage.setItem('horizon_users_db', JSON.stringify(storedUsers));
+
+    // Log the user in immediately
+    const { password: _, ...finalUser } = newUser;
+    setUser(finalUser);
+    localStorage.setItem('horizon_user', JSON.stringify(finalUser));
+
+    return { success: true };
   };
 
   const logout = async () => {
-    try {
-      await signOut(auth);
-      return { success: true };
-    } catch (error) {
-      return { success: false, message: error.message };
-    }
+    localStorage.removeItem('horizon_user');
+    setUser(null);
+    return { success: true };
   };
 
   return (
