@@ -10,6 +10,11 @@ const RegisterPage = lazy(() => import('./pages/RegisterPage'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const BedManagement = lazy(() => import('./pages/BedManagement'));
 const PatientManagement = lazy(() => import('./pages/PatientManagement'));
+const Admissions = lazy(() => import('./pages/Admissions'));
+const Approvals = lazy(() => import('./pages/Approvals'));
+const SystemAdmin = lazy(() => import('./pages/SystemAdmin'));
+const BedGridView = lazy(() => import('./pages/BedGridView'));
+const HospitalOverview = lazy(() => import('./pages/HospitalOverview'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
@@ -70,6 +75,46 @@ function App() {
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <PatientManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admissions" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <Admissions />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/approvals" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
+                    <Approvals />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admin" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
+                    <SystemAdmin />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/bed-grid" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <BedGridView />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/hospital-overview" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <HospitalOverview />
                   </ProtectedRoute>
                 } 
               />

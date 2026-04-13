@@ -1,197 +1,160 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import DashboardLayout from '../components/DashboardLayout';
-import { firebaseService } from '../services/firebaseService';
-import { useAuth } from '../context/AuthContext';
 import { motion } from 'framer-motion';
 
-const PatientCard = ({ patient }) => {
-    const initials = (patient.name || 'P').split(' ').map(n => n[0]).join('').toUpperCase();
-    
-    return (
-        <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 hover:shadow-xl transition-all group relative overflow-hidden">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 relative z-10">
-                <div className="flex items-center gap-5 flex-1">
-                    <div className="w-14 h-14 rounded-full bg-[#f3f4f5] flex items-center justify-center text-[#004983] font-bold text-xl border border-outline-variant/10 shadow-sm">
-                        {initials}
-                    </div>
-                    <div className="flex flex-col text-left">
-                        <div className="flex items-center gap-2">
-                            <span className="text-lg font-bold text-[#191c1d] font-headline">{patient.name}</span>
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-tighter ${
-                                patient.status === 'critical' ? 'bg-red-50 text-red-600' : 
-                                patient.status === 'admitted' ? 'bg-[#b6ebff] text-[#004e60]' : 
-                                'bg-[#d4e4f6] text-[#576675]'
-                            }`}>
-                                {patient.status}
-                            </span>
-                        </div>
-                        <span className="text-xs text-on-surface-variant font-mono">ID: #PX-{(patient.id || '99').slice(0,5).toUpperCase()}</span>
-                    </div>
-                </div>
-
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-8 flex-[2] text-left">
-                    <div>
-                        <p className="text-[10px] uppercase tracking-widest text-[#727783] font-bold mb-1">Ward / Bed</p>
-                        <p className="text-sm font-bold text-[#004983]">Ward 4B - Bed {Math.floor(Math.random() * 20) + 1}</p>
-                    </div>
-                    <div>
-                        <p className="text-[10px] uppercase tracking-widest text-[#727783] font-bold mb-1">Diagnosis</p>
-                        <p className="text-sm font-medium text-[#191c1d] truncate max-w-[150px] italic">Clinical Assessment Pending</p>
-                    </div>
-                    <div>
-                        <p className="text-[10px] uppercase tracking-widest text-[#727783] font-bold mb-1">Admission Time</p>
-                        <p className="text-sm font-medium text-on-surface-variant font-body">08:42 AM (4h ago)</p>
-                    </div>
-                </div>
-
-                <div className="flex items-center gap-3">
-                    <button className="p-2.5 hover:bg-[#edeeef] rounded-xl transition-colors text-outline">
-                        <span className="material-symbols-outlined text-xl">clinical_notes</span>
-                    </button>
-                    <button className="p-2.5 hover:bg-[#004983]/5 rounded-xl transition-colors text-[#004983]">
-                        <span className="material-symbols-outlined text-xl font-bold">chevron_right</span>
-                    </button>
-                </div>
-            </div>
-            {/* Background Accent */}
-            <div className="absolute top-0 right-0 w-24 h-full bg-[#004983]/[0.02] pointer-events-none"></div>
-        </div>
-    );
-};
-
-const StatBento = ({ title, value, icon, badge, badgeColor, iconColor, bgColor }) => (
-    <div className="bg-white p-8 rounded-[3rem] border border-outline-variant/10 shadow-sm transition-transform hover:scale-[1.02] hover:shadow-lg text-left">
-        <div className="flex items-start justify-between mb-6">
-            <div className={`p-4 ${bgColor} ${iconColor} rounded-[1.25rem] shadow-sm`}>
-                <span className="material-symbols-outlined text-3xl">{icon}</span>
-            </div>
-            <span className={`text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-widest ${badgeColor}`}>
-                {badge}
-            </span>
-        </div>
-        <p className="text-xs text-on-surface-variant font-bold uppercase tracking-widest ml-1">{title}</p>
-        <p className="text-5xl font-extrabold text-[#191c1d] mt-2 font-headline tracking-tighter">{value}</p>
-    </div>
-);
-
 const PatientManagement = () => {
-    const { user } = useAuth();
-    const [patients, setPatients] = useState([]);
-    const [searchTerm, setSearchTerm] = useState('');
-
-    useEffect(() => {
-        if (!user?.hospitalId) return;
-        const unsubscribe = firebaseService.getPatients(user.hospitalId, (data) => {
-            setPatients(data);
-        });
-        return () => unsubscribe();
-    }, [user]);
-
-    const filteredPatients = patients.filter(p => 
-        p.name.toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const patients = [
+        { name: 'Arthur Morgan', id: 'PX-99281', status: 'Critical', ward: 'Ward 4B - Bed 12', diagnosis: 'Acute Respiratory Distress', time: '08:42 AM (4h ago)', initials: 'AM', statusColor: 'bg-error-container text-error' },
+        { name: 'Sarah Jenkins', id: 'PX-99275', status: 'Stable', ward: 'Ward 4B - Bed 05', diagnosis: 'Post-Op Recovery (Cardiac)', time: 'Yesterday, 10:15 PM', initials: 'SJ', statusColor: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+        { name: 'David Ross', id: 'PX-99302', status: 'Observation', ward: 'ER Transit - Bed A2', diagnosis: 'Suspected Concussion', time: '02:10 PM (Just now)', initials: 'DR', statusColor: 'bg-secondary-container text-on-secondary-container' },
+        { name: 'Linda Lawson', id: 'PX-99212', status: 'Critical', ward: 'ICU - Bed 02', diagnosis: 'Septic Shock', time: '12:30 PM (2h ago)', initials: 'LL', statusColor: 'bg-error-container text-error' },
+    ];
 
     return (
         <DashboardLayout>
-            <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 relative">
+            <div className="max-w-7xl mx-auto">
                 {/* Header Section */}
                 <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 text-left">
                     <div>
-                        <div className="inline-flex items-center px-3 py-1 rounded-full bg-[#004983]/10 text-[#004983] gap-2 mb-4">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#004983] animate-pulse"></span>
-                            <span className="text-[10px] font-bold uppercase tracking-widest">Active Ward Monitoring</span>
-                        </div>
-                        <h2 className="text-5xl font-extrabold text-[#004983] tracking-tighter font-headline mb-3">Patient Registry</h2>
-                        <p className="text-on-surface-variant font-medium text-lg max-w-xl">
-                            Managing real-time admissions and ward throughput for <span className="text-[#004983] font-bold">Central Facility</span>.
-                        </p>
+                        <h2 className="text-4xl font-extrabold text-primary tracking-tight mb-3 font-headline">Patient Registry</h2>
+                        <p className="text-on-surface-variant font-medium">Managing current admissions and ward occupancy for <span className="font-bold text-on-surface">Ward 4B</span>.</p>
                     </div>
                     <div className="flex items-center gap-4">
-                        <div className="flex items-center bg-[#edeeef] p-1.5 rounded-2xl shadow-inner">
-                            <button className="px-6 py-2.5 text-xs font-bold bg-white rounded-xl shadow-sm text-[#004983] transition-all">Live Flux</button>
-                            <button className="px-6 py-2.5 text-xs font-bold text-on-surface-variant hover:text-[#004983] transition-colors">Archive</button>
+                        <div className="flex items-center bg-surface-container-low p-1.5 rounded-2xl border border-outline-variant/10 shadow-inner">
+                            <button className="px-6 py-2.5 text-xs font-black uppercase tracking-widest bg-white rounded-xl shadow-lg text-primary">Active</button>
+                            <button className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Archived</button>
                         </div>
-                        <button className="flex items-center gap-3 px-6 py-3.5 bg-white border border-outline-variant/30 rounded-2xl hover:bg-[#f8f9fa] transition-all font-bold text-sm shadow-sm">
-                            <span className="material-symbols-outlined text-xl">filter_list</span>
-                            <span className="tracking-tight text-on-surface">Refine Matrix</span>
+                        <button className="flex items-center gap-2 px-6 py-3.5 border border-outline-variant/20 rounded-2xl hover:bg-white hover:shadow-xl transition-all font-black text-xs uppercase tracking-[0.2em] transform active:scale-95 shadow-sm bg-white/50">
+                            <span className="material-symbols-outlined text-lg">filter_list</span>
+                            <span>Filters</span>
                         </button>
                     </div>
                 </header>
 
                 {/* Stats Bento Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-                    <StatBento 
-                        title="Total Admitted" 
-                        value="142" 
-                        icon="groups" 
-                        badge="+4 Today" 
-                        badgeColor="bg-[#b6ebff] text-[#004e60]" 
-                        bgColor="bg-[#d3e4ff]" 
-                        iconColor="text-[#004983]" 
-                    />
-                    <StatBento 
-                        title="Discharge Ready" 
-                        value="28" 
-                        icon="logout" 
-                        badge="12 Pending" 
-                        badgeColor="bg-[#d4e4f6] text-[#576675]" 
-                        bgColor="bg-[#d4e4f6]" 
-                        iconColor="text-[#51606f]" 
-                    />
-                    <StatBento 
-                        title="Critical Status" 
-                        value="07" 
-                        icon="vital_signs" 
-                        badge="High Alert" 
-                        badgeColor="bg-red-50 text-red-600" 
-                        bgColor="bg-[#ffdad6]" 
-                        iconColor="text-[#ba1a1a]" 
-                    />
+                    <div className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 transition-all hover:scale-[1.02] text-left group">
+                        <div className="flex items-start justify-between mb-6">
+                            <div className="p-4 bg-primary-fixed text-primary rounded-2xl shadow-sm group-hover:rotate-6 transition-transform">
+                                <span className="material-symbols-outlined text-3xl">groups</span>
+                            </div>
+                            <span className="text-[10px] font-black text-tertiary px-3 py-1.5 bg-tertiary-fixed rounded-full tracking-[0.1em] shadow-sm uppercase">+4 Today</span>
+                        </div>
+                        <p className="text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] opacity-60">Total Admitted</p>
+                        <p className="text-6xl font-black text-on-surface mt-1 font-headline tracking-tighter">142</p>
+                    </div>
+
+                    <div className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 transition-all hover:scale-[1.02] text-left group">
+                        <div className="flex items-start justify-between mb-6">
+                            <div className="p-4 bg-secondary-fixed text-secondary rounded-2xl shadow-sm group-hover:rotate-6 transition-transform">
+                                <span className="material-symbols-outlined text-3xl">logout</span>
+                            </div>
+                            <span className="text-[10px] font-black text-secondary px-3 py-1.5 bg-secondary-container rounded-full tracking-[0.1em] shadow-sm uppercase">12 Pending</span>
+                        </div>
+                        <p className="text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] opacity-60">Discharge Ready</p>
+                        <p className="text-6xl font-black text-on-surface mt-1 font-headline tracking-tighter">28</p>
+                    </div>
+
+                    <div className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/10 transition-all hover:scale-[1.02] text-left group relative overflow-hidden">
+                        <div className="absolute top-0 right-0 w-32 h-32 bg-error/5 rounded-full blur-3xl -mr-16 -mt-16"></div>
+                        <div className="flex items-start justify-between mb-6 relative z-10">
+                            <div className="p-4 bg-error-container text-error rounded-2xl shadow-sm group-hover:rotate-6 transition-transform">
+                                <span className="material-symbols-outlined text-3xl">vital_signs</span>
+                            </div>
+                            <span className="text-[10px] font-black text-error px-3 py-1.5 bg-error-container/50 rounded-full tracking-[0.1em] shadow-sm uppercase">Review Req.</span>
+                        </div>
+                        <p className="text-xs font-black text-on-surface-variant uppercase tracking-[0.2em] opacity-60 relative z-10">Critical Status</p>
+                        <p className="text-6xl font-black text-error mt-1 font-headline tracking-tighter relative z-10">07</p>
+                    </div>
                 </div>
 
-                {/* Admissions Feed */}
-                <section>
+                {/* Admissions Feed Area */}
+                <section className="text-left">
                     <div className="flex items-center justify-between mb-8 px-2">
-                        <h3 className="text-2xl font-extrabold text-[#191c1d] font-headline flex items-center gap-3">
-                            <span className="material-symbols-outlined text-[#004983] text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>assignment</span>
+                        <h3 className="text-2xl font-black text-primary font-headline tracking-tight flex items-center gap-3">
+                            <span className="material-symbols-outlined text-primary text-3xl">assignment</span>
                             Active Admissions Feed
                         </h3>
-                        <span className="text-xs text-on-surface-variant font-bold uppercase tracking-widest opacity-60">Synchronized: Just now</span>
+                        <span className="text-[11px] font-black uppercase tracking-[0.15em] text-on-surface-variant opacity-60 italic">Real-time Telemetry Active</span>
                     </div>
 
-                    <div className="space-y-6 max-h-[900px] overflow-y-auto pr-4 custom-scrollbar">
-                        {filteredPatients.length > 0 ? (
-                            filteredPatients.map(patient => (
-                                <PatientCard key={patient.id} patient={patient} />
-                            ))
-                        ) : (
-                            <div className="p-20 text-center bg-white rounded-[3rem] border border-dashed border-outline-variant/30">
-                                <span className="material-symbols-outlined text-6xl text-outline/30 mb-4">search_off</span>
-                                <p className="text-on-surface-variant font-bold">No active admissions match your query.</p>
-                            </div>
-                        )}
-                        
-                        {/* Static Demonstrative Cards for Fidelity */}
-                        <PatientCard patient={{ name: 'Arthur Morgan', status: 'critical', id: 'px99281' }} />
-                        <PatientCard patient={{ name: 'Sarah Jenkins', status: 'admitted', id: 'px99275' }} />
-                        <PatientCard patient={{ name: 'David Ross', status: 'Observation', id: 'px99302' }} />
+                    <div className="space-y-6">
+                        {patients.map((patient, i) => (
+                            <motion.div 
+                                key={i}
+                                initial={{ opacity: 0, x: -20 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: i * 0.1 }}
+                                className="bg-white/70 backdrop-blur-md p-8 rounded-[2.5rem] border border-white/60 hover:shadow-2xl transition-all group cursor-pointer relative overflow-hidden"
+                            >
+                                <div className="flex flex-col md:flex-row md:items-center justify-between gap-8 relative z-10">
+                                    <div className="flex items-center gap-6 flex-1">
+                                        <div className="w-16 h-16 rounded-[1.5rem] bg-surface-container-high flex items-center justify-center text-primary font-black text-2xl shadow-inner border border-outline-variant/10 group-hover:rotate-3 transition-transform">
+                                            {patient.initials}
+                                        </div>
+                                        <div className="flex flex-col text-left">
+                                            <div className="flex items-center gap-3 mb-1">
+                                                <span className="text-xl font-black text-on-surface font-headline tracking-tight">{patient.name}</span>
+                                                <span className={`text-[9px] font-black px-3 py-1 rounded-full uppercase tracking-[0.2em] border border-transparent shadow-sm ${patient.statusColor}`}>
+                                                    {patient.status}
+                                                </span>
+                                            </div>
+                                            <span className="text-[10px] font-black text-on-surface-variant font-mono uppercase tracking-[0.2em] opacity-50">Resident ID: {patient.id}</span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div className="grid grid-cols-2 md:grid-cols-3 gap-10 flex-[2] text-left">
+                                        <div className="group/item">
+                                            <p className="text-[10px] uppercase tracking-[0.25em] text-outline font-black mb-2 opacity-60">Ward / Bed</p>
+                                            <p className="text-sm font-black text-primary font-headline group-hover/item:translate-x-1 transition-transform">{patient.ward}</p>
+                                        </div>
+                                        <div className="group/item">
+                                            <p className="text-[10px] uppercase tracking-[0.25em] text-outline font-black mb-2 opacity-60">Primary Diagnosis</p>
+                                            <p className="text-sm font-bold text-on-surface truncate max-w-[180px] group-hover/item:translate-x-1 transition-transform">{patient.diagnosis}</p>
+                                        </div>
+                                        <div className="group/item">
+                                            <p className="text-[10px] uppercase tracking-[0.25em] text-outline font-black mb-2 opacity-60">Intake Time</p>
+                                            <p className="text-sm font-bold text-on-surface-variant group-hover/item:translate-x-1 transition-transform">{patient.time}</p>
+                                        </div>
+                                    </div>
+
+                                    <div className="flex items-center gap-4">
+                                        <button className="w-12 h-12 flex items-center justify-center hover:bg-primary/5 rounded-2xl transition-all text-outline hover:text-primary">
+                                            <span className="material-symbols-outlined text-2xl">clinical_notes</span>
+                                        </button>
+                                        <button className="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 transition-all hover:scale-110 active:scale-95">
+                                            <span className="material-symbols-outlined text-2xl font-bold">chevron_right</span>
+                                        </button>
+                                    </div>
+                                </div>
+                                <div className="absolute inset-0 bg-gradient-to-r from-primary/0 via-primary/[0.02] to-primary/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-1000 pointer-events-none"></div>
+                            </motion.div>
+                        ))}
                     </div>
                 </section>
+            </div>
 
-                {/* Floating Action Area */}
-                <div className="fixed bottom-12 right-12 flex flex-col items-end gap-6 z-[100]">
-                    <div className="bg-white/80 backdrop-blur-xl px-6 py-4 rounded-full border border-outline-variant/20 shadow-2xl flex items-center gap-3 mb-2 animate-pulse">
-                        <div className="w-2.5 h-2.5 bg-[#004983] rounded-full"></div>
-                        <p className="text-xs font-extrabold text-[#004983] tracking-widest uppercase">3 BEDS AVAILABLE IN 4B</p>
+            {/* Contextual Floating Actions */}
+            <div className="fixed bottom-10 right-10 flex flex-col items-end gap-6 z-[120]">
+                {/* Visual Telemetry Bubble */}
+                <motion.div 
+                    initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                    animate={{ opacity: 1, scale: 1, y: 0 }}
+                    className="bg-white/80 backdrop-blur-2xl px-8 py-5 rounded-[2rem] border border-white relative shadow-2xl flex items-center gap-4 group cursor-help transition-all hover:translate-y-[-4px]"
+                >
+                    <div className="relative flex h-3 w-3">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-75"></span>
+                        <span className="relative inline-flex rounded-full h-3 w-3 bg-primary"></span>
                     </div>
-                    <button className="horizon-gradient text-white px-10 py-6 rounded-full shadow-2xl shadow-[#004983]/30 flex items-center gap-4 transition-all hover:scale-105 active:scale-95 group border-2 border-white/20">
-                        <span className="material-symbols-outlined text-3xl transition-transform group-hover:rotate-90">add_circle</span>
-                        <span className="text-xl font-extrabold tracking-tight font-headline">Admit New Patient</span>
-                    </button>
-                </div>
-                
-                {/* Tonal Decorative Gradient */}
-                <div className="fixed top-0 right-0 w-1/3 h-screen bg-gradient-to-l from-[#004983]/[0.03] to-transparent pointer-events-none z-0"></div>
+                    <p className="text-[10px] font-black text-primary tracking-[0.25em] uppercase">Status: 3 Vacant Units in 4B</p>
+                    <div className="absolute -inset-1 bg-gradient-to-tr from-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </motion.div>
+
+                <button className="bg-primary p-1 bg-gradient-to-br from-primary to-primary-container text-white px-10 py-6 rounded-full shadow-[0_20px_50px_rgba(0,73,131,0.3)] flex items-center gap-4 transition-all hover:scale-[1.05] active:scale-95 group relative overflow-hidden">
+                    <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    <span className="material-symbols-outlined text-4xl transition-transform group-hover:rotate-90 relative z-10" style={{ fontVariationSettings: "'FILL' 1" }}>add</span>
+                    <span className="text-xl font-black font-headline tracking-tighter relative z-10">Admit New Patient</span>
+                </button>
             </div>
         </DashboardLayout>
     );

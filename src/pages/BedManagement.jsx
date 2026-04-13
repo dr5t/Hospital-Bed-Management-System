@@ -1,84 +1,31 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
-import { firebaseService } from '../services/firebaseService';
-import { useAuth } from '../context/AuthContext';
 import { motion, AnimatePresence } from 'framer-motion';
 
-const StatPod = ({ icon, label, value, colorClass, iconBg }) => (
-    <div className="bg-surface-container-lowest p-6 rounded-full border border-outline-variant/10 shadow-sm flex items-center gap-5 transition-transform hover:scale-[1.02]">
-        <div className={`${iconBg} p-4 rounded-xl`}>
-            <span className={`material-symbols-outlined ${colorClass} text-3xl`}>{icon}</span>
-        </div>
-        <div>
-            <p className="text-xs font-bold text-on-surface-variant uppercase tracking-wider">{label}</p>
-            <h3 className="text-2xl font-black font-headline text-on-surface">{value}</h3>
-        </div>
-    </div>
-);
-
-const BedRow = ({ bed }) => {
-    const getStatusChip = (status) => {
-        switch (status) {
-            case 'available': return 'bg-tertiary-fixed text-on-tertiary-fixed-variant';
-            case 'occupied': return 'bg-error-container text-error';
-            case 'cleaning': return 'bg-secondary-container text-on-secondary-container';
-            default: return 'bg-slate-200 text-slate-600';
-        }
-    };
-
-    return (
-        <tr className="bg-surface-container-lowest group hover:shadow-md transition-all">
-            <td className="px-6 py-5 rounded-l-2xl">
-                <div className="font-headline font-bold text-lg text-primary">{bed.name || `BED-${bed.id.slice(0,4)}`}</div>
-            </td>
-            <td className="px-6 py-5">
-                <div className="text-sm font-medium">{bed.ward || 'General Medicine'}</div>
-                <div className="text-[11px] text-on-surface-variant">{bed.location || 'North Wing, Level 3'}</div>
-            </td>
-            <td className="px-6 py-5">
-                <span className={`${getStatusChip(bed.status)} px-3 py-1 rounded-full text-xs font-bold uppercase tracking-tight`}>
-                    {bed.status}
-                </span>
-            </td>
-            <td className="px-6 py-5 rounded-r-2xl text-right">
-                <button className="text-primary hover:bg-primary/5 px-4 py-2 rounded-lg text-xs font-bold transition-all">Edit Status</button>
-            </td>
-        </tr>
-    );
-};
-
 const BedManagement = () => {
-    const { user } = useAuth();
-    const [beds, setBeds] = useState([]);
     const [isModalOpen, setIsModalOpen] = useState(false);
-    const [searchTerm, setSearchTerm] = useState('');
 
-    useEffect(() => {
-        if (!user?.hospitalId) return;
-        const unsubscribe = firebaseService.getBeds(user.hospitalId, (data) => {
-            setBeds(data);
-        });
-        return () => unsubscribe();
-    }, [user]);
-
-    const filteredBeds = beds.filter(b => 
-        (b.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (b.location || '').toLowerCase().includes(searchTerm.toLowerCase())
-    );
+    const beds = [
+        { id: 'GM-302', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+        { id: 'ICU-108', ward: 'Critical Care (ICU)', sub: 'East Wing, Level 1', status: 'Occupied', color: 'bg-error-container text-error' },
+        { id: 'PD-415', ward: 'Pediatrics', sub: 'South Wing, Level 4', status: 'Cleaning', color: 'bg-secondary-container text-on-secondary-container' },
+        { id: 'OR-201', ward: 'Operating Theatre', sub: 'West Wing, Level 2', status: 'Out of Service', color: 'bg-slate-200 text-slate-600' },
+        { id: 'GM-304', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+    ];
 
     return (
         <DashboardLayout>
-            <div className="animate-in fade-in slide-in-from-bottom-6 duration-700 relative text-left">
+            <div className="max-w-7xl mx-auto">
                 {/* Page Header */}
-                <header className="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+                <header className="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4 text-left">
                     <div>
-                        <h2 className="text-3xl font-extrabold font-headline tracking-tight text-primary">Ward Inventory</h2>
-                        <p className="text-on-surface-variant text-sm mt-1">Real-time occupancy and maintenance monitoring.</p>
+                        <h1 className="text-3xl font-extrabold font-headline tracking-tight text-primary">Ward Inventory</h1>
+                        <p className="text-on-surface-variant font-medium text-sm mt-1">Real-time occupancy and maintenance monitoring.</p>
                     </div>
                     <div className="flex gap-3">
                         <button 
                             onClick={() => setIsModalOpen(true)}
-                            className="bg-primary hover:bg-primary-container text-white px-6 py-3 rounded-xl font-semibold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 hover:scale-[1.02]"
+                            className="bg-primary hover:bg-primary-container text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 active:scale-95"
                         >
                             <span className="material-symbols-outlined text-[20px]">add</span>
                             Register New Bed
@@ -87,179 +34,204 @@ const BedManagement = () => {
                 </header>
 
                 {/* Stats Grid */}
-                <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
-                    <StatPod 
-                        icon="bed" 
-                        label="Total Inventory" 
-                        value={beds.length || 582} 
-                        colorClass="text-primary" 
-                        iconBg="bg-primary/10" 
-                    />
-                    <StatPod 
-                        icon="check_circle" 
-                        label="Available Now" 
-                        value={beds.filter(b => b.status === 'available').length || 148} 
-                        colorClass="text-tertiary" 
-                        iconBg="bg-tertiary/10" 
-                    />
-                    <StatPod 
-                        icon="build" 
-                        label="In Maintenance" 
-                        value={beds.filter(b => b.status === 'cleaning').length || 14} 
-                        colorClass="text-error" 
-                        iconBg="bg-error/10" 
-                    />
+                <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                    <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
+                        <div className="bg-primary/10 p-4 rounded-2xl shadow-sm">
+                            <span className="material-symbols-outlined text-primary text-3xl">bed</span>
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Total Inventory</p>
+                            <h3 className="text-3xl font-black font-headline text-on-surface tracking-tighter">582</h3>
+                        </div>
+                    </div>
+                    <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
+                        <div className="bg-tertiary/10 p-4 rounded-2xl shadow-sm">
+                            <span className="material-symbols-outlined text-tertiary text-3xl">check_circle</span>
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Available Now</p>
+                            <h3 className="text-3xl font-black font-headline text-tertiary tracking-tighter">148</h3>
+                        </div>
+                    </div>
+                    <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
+                        <div className="bg-error/10 p-4 rounded-2xl shadow-sm">
+                            <span className="material-symbols-outlined text-error text-3xl">build</span>
+                        </div>
+                        <div>
+                            <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Maintenance</p>
+                            <h3 className="text-3xl font-black font-headline text-error tracking-tighter">14</h3>
+                        </div>
+                    </div>
                 </section>
 
-                {/* Content Area: The Bento Grid Approach */}
                 <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
                     {/* Main Table Section */}
-                    <div className="xl:col-span-3 bg-surface-container-low rounded-[2rem] p-8">
-                        <div className="flex items-center justify-between mb-8">
-                            <h3 className="text-xl font-bold font-headline text-on-surface">Live Inventory</h3>
-                            <div className="flex gap-2">
-                                <button className="px-4 py-1.5 bg-surface-container-lowest text-xs font-semibold rounded-lg hover:bg-surface-container-high transition-colors">Filters</button>
-                                <button className="px-4 py-1.5 bg-surface-container-lowest text-xs font-semibold rounded-lg hover:bg-surface-container-high transition-colors">Export CSV</button>
+                    <div className="xl:col-span-3 bg-white/70 backdrop-blur-md rounded-[3rem] p-10 shadow-xl shadow-blue-900/5 border border-white/60 text-left">
+                        <div className="flex items-center justify-between mb-10">
+                            <h2 className="text-2xl font-black font-headline text-primary tracking-tight">Live Inventory Matrix</h2>
+                            <div className="flex gap-3">
+                                <button className="px-5 py-2 bg-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-surface-container-high transition-all border border-outline-variant/10 shadow-sm">Filters</button>
+                                <button className="px-5 py-2 bg-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-surface-container-high transition-all border border-outline-variant/10 shadow-sm">Export CSV</button>
                             </div>
                         </div>
                         <div className="overflow-x-auto">
-                            <table className="w-full text-left border-separate border-spacing-y-3">
+                            <table className="w-full text-left border-separate border-spacing-y-4">
                                 <thead>
-                                    <tr className="text-on-surface-variant text-[11px] font-bold uppercase tracking-[0.1em]">
-                                        <th className="px-6 pb-2">Bed ID</th>
-                                        <th className="px-6 pb-2">Ward Location</th>
-                                        <th className="px-6 pb-2">Current Status</th>
-                                        <th className="px-6 pb-2 text-right">Actions</th>
+                                    <tr className="text-outline text-[10px] font-black uppercase tracking-[0.2em]">
+                                        <th className="px-8 pb-2">Unit ID</th>
+                                        <th className="px-8 pb-2">Ward Location</th>
+                                        <th className="px-8 pb-2">Operational Status</th>
+                                        <th className="px-8 pb-2 text-right">Telemetry</th>
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    {filteredBeds.map(bed => (
-                                        <BedRow key={bed.id} bed={bed} />
+                                    {beds.map((bed, i) => (
+                                        <tr key={i} className="bg-white/80 group hover:shadow-2xl hover:scale-[1.01] transition-all cursor-pointer">
+                                            <td className="px-8 py-6 rounded-l-[2rem] border-y border-l border-outline-variant/10">
+                                                <div className="font-headline font-black text-xl text-primary tracking-tighter">{bed.id}</div>
+                                            </td>
+                                            <td className="px-8 py-6 border-y border-outline-variant/10">
+                                                <div className="text-sm font-bold text-on-surface">{bed.ward}</div>
+                                                <div className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider opacity-60">{bed.sub}</div>
+                                            </td>
+                                            <td className="px-8 py-6 border-y border-outline-variant/10">
+                                                <span className={`${bed.color} px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-transparent shadow-sm`}>
+                                                    {bed.status}
+                                                </span>
+                                            </td>
+                                            <td className="px-8 py-6 rounded-r-[2rem] border-y border-r border-outline-variant/10 text-right">
+                                                <button className="text-primary hover:bg-primary/5 px-4 py-2 rounded-xl text-xs font-black uppercase tracking-widest transition-all">Details</button>
+                                            </td>
+                                        </tr>
                                     ))}
-                                    {/* Static for Fidelity if list is short */}
-                                    <BedRow bed={{ id: 's1', name: 'ICU-108', ward: 'Critical Care (ICU)', location: 'East Wing, Level 1', status: 'occupied' }} />
-                                    <BedRow bed={{ id: 's2', name: 'PD-415', ward: 'Pediatrics', location: 'South Wing, Level 4', status: 'cleaning' }} />
                                 </tbody>
                             </table>
                         </div>
                     </div>
 
-                    {/* Side Panel: Stats & Highlights */}
-                    <div className="xl:col-span-1 space-y-6">
+                    {/* Side Panel */}
+                    <div className="xl:col-span-1 space-y-8">
                         {/* Capacity Progress */}
-                        <div className="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
-                            <h4 className="text-sm font-bold font-headline text-on-surface mb-6 uppercase tracking-wider">Ward Capacity</h4>
-                            <div className="space-y-6">
+                        <div className="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left">
+                            <h4 className="text-xs font-black font-headline text-primary mb-8 uppercase tracking-[0.25em] opacity-80">Ward Saturation</h4>
+                            <div className="space-y-8">
                                 {[
-                                    { label: 'General Medicine', val: '84%', color: 'bg-primary' },
-                                    { label: 'Critical Care', val: '92%', color: 'bg-error' },
-                                    { label: 'Maternity', val: '45%', color: 'bg-tertiary' }
-                                ].map(ward => (
-                                    <div key={ward.label}>
-                                        <div className="flex justify-between text-xs mb-2">
-                                            <span className="font-medium">{ward.label}</span>
-                                            <span className="font-bold">{ward.val}</span>
+                                    { name: 'General Medicine', val: 84, color: 'bg-primary' },
+                                    { name: 'Critical Care', val: 92, color: 'bg-error' },
+                                    { name: 'Maternity', val: 45, color: 'bg-tertiary' },
+                                ].map((ward, i) => (
+                                    <div key={i}>
+                                        <div className="flex justify-between text-[11px] font-bold mb-2 uppercase tracking-wide opacity-70">
+                                            <span>{ward.name}</span>
+                                            <span className="text-on-surface">{ward.val}%</span>
                                         </div>
-                                        <div className="w-full h-2 bg-surface-container-highest rounded-full overflow-hidden">
-                                            <div className={`h-full ${ward.color}`} style={{ width: ward.val }}></div>
+                                        <div className="w-full h-2.5 bg-surface-container-highest rounded-full overflow-hidden shadow-inner border border-outline-variant/5">
+                                            <div className={`h-full ${ward.color} rounded-full transition-all duration-1000 shadow-sm`} style={{ width: `${ward.val}%` }}></div>
                                         </div>
                                     </div>
                                 ))}
                             </div>
                         </div>
 
-                        {/* Maintenance Alert Glass Card */}
-                        <div className="relative overflow-hidden rounded-[2rem] p-8 bg-error-container/30 border border-error/10">
+                        {/* Maintenance Alert Card */}
+                        <div className="relative overflow-hidden rounded-[2.5rem] p-10 bg-error/5 border border-error/10 text-left group">
                             <div className="relative z-10">
-                                <span className="material-symbols-outlined text-error mb-2">engineering</span>
-                                <h4 className="text-lg font-bold font-headline text-on-error-container mb-2">Maintenance Required</h4>
-                                <p className="text-xs text-on-error-container/80 leading-relaxed mb-4">4 beds in North Wing have overdue safety inspections.</p>
-                                <button className="w-full py-2 bg-error text-white text-xs font-bold rounded-xl shadow-lg shadow-error/20 hover:bg-red-700 transition-colors">Schedule Inspections</button>
+                                <span className="material-symbols-outlined text-error mb-4 text-3xl scale-110 block" style={{ fontVariationSettings: "'FILL' 1" }}>engineering</span>
+                                <h4 className="text-xl font-black font-headline text-error mb-2 tracking-tight">Maintenance Alert</h4>
+                                <p className="text-xs text-on-error-container font-medium leading-relaxed mb-6">
+                                    4 beds in North Wing have overdue safety inspections.
+                                </p>
+                                <button className="w-full py-4 bg-error text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-[1.25rem] shadow-lg shadow-error/20 hover:opacity-90 transition-all active:scale-95">
+                                    Schedule Audit
+                                </button>
                             </div>
-                            <div className="absolute -right-4 -bottom-4 w-24 h-24 bg-error/10 rounded-full blur-2xl"></div>
+                            <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-error/5 rounded-full blur-[60px] group-hover:scale-125 transition-transform duration-700"></div>
                         </div>
 
-                        {/* Quick View */}
-                        <div className="bg-surface-container-lowest p-8 rounded-[2rem] shadow-sm border border-outline-variant/10">
-                            <h4 className="text-sm font-bold font-headline text-on-surface mb-6 uppercase tracking-wider">Shift Manager</h4>
-                            <div className="flex items-center gap-4">
-                                <img 
-                                    className="w-12 h-12 rounded-full object-cover grayscale opacity-80" 
-                                    alt="Julian Vance" 
-                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqMe98ncAivHRrVz85dytzbavV5lcpiJyzLKRxH_whl0K8kUeagNgdVtEoNF75DynTAalCb783MV151SfMxgu1H30IFyglxqupVlxVPKjPxaQ9VIB0JUlDRQ-Gbu8pewZDKWlkQrLcaoDpSFruKDRDYl4voL6ntC8K6mMH4mH3bHuVDOpG8aSINvVtvWE6YQHWBUS00SMfrrejb9ZcdGMyOiA72o6rdVWkVCGpdEaGIf95YS7f6KzKQ2ZXyt2M3_Xv1UFTqURQoLB"
-                                />
-                                <div className="text-left">
-                                    <p className="text-sm font-bold">Dr. Julian Vance</p>
-                                    <p className="text-[10px] text-on-surface-variant font-bold uppercase tracking-wider">Chief Admin</p>
+                        {/* Shift Admin */}
+                        <div className="bg-primary p-10 rounded-[2.5rem] shadow-2xl shadow-primary/20 text-white text-left relative overflow-hidden group">
+                           <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform"></div>
+                           <h4 className="text-[10px] font-black font-headline text-on-primary-container mb-6 uppercase tracking-[0.25em] opacity-80">Shift Authority</h4>
+                           <div className="flex items-center gap-4 relative z-10">
+                                <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl group-hover:border-white/40 transition-all">
+                                    <img 
+                                        className="w-full h-full object-cover" 
+                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqMe98ncAivHRrVz85dytzbavV5lcpiJyzLKRxH_whl0K8kUeagNgdVtEoNF75DynTAalCb783MV151SfMxgu1H30IFyglxqupVlxVPKjPxaQ9VIB0JUlDRQ-Gbu8pewZDKWlkQrLcaoDpSFruKDRDYl4voL6ntC8K6mMH4mH3bHuVDOpG8aSINvVtvWE6YQHWBUS00SMfrrejb9ZcdGMyOiA72o6rdVWkVCGpdEaGIf95YS7f6KzKQ2ZXyt2M3_Xv1UFTqURQoLB"
+                                        alt="Dr Julian"
+                                    />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-black font-headline leading-tight">Dr. Julian Vance</p>
+                                    <p className="text-[10px] font-bold text-on-primary-container/80 uppercase tracking-widest mt-1">Chief Admin</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
 
-                {/* Modal Overlay (Add Bed) */}
-                <AnimatePresence>
-                    {isModalOpen && (
+            {/* Modal */}
+            <AnimatePresence>
+                {isModalOpen && (
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
                         <motion.div 
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
-                            className="fixed inset-0 z-[100] flex items-center justify-center bg-on-surface/40 backdrop-blur-sm px-4"
+                            onClick={() => setIsModalOpen(false)}
+                            className="absolute inset-0 bg-on-surface/40 backdrop-blur-xl"
+                        />
+                        <motion.div 
+                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            animate={{ opacity: 1, scale: 1, y: 0 }}
+                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
+                            className="bg-white rounded-[3rem] w-full max-w-lg overflow-hidden shadow-2xl relative z-10 border border-white/60 text-left"
                         >
-                            <motion.div 
-                                initial={{ scale: 0.9, y: 20 }}
-                                animate={{ scale: 1, y: 0 }}
-                                exit={{ scale: 0.9, y: 20 }}
-                                className="bg-white rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl"
-                            >
-                                <div className="p-8 border-b border-outline-variant/10">
-                                    <h2 className="text-2xl font-black font-headline text-primary text-left">Register New Bed</h2>
-                                    <p className="text-sm text-on-surface-variant text-left">Add a new unit to the hospital inventory system.</p>
+                            <div className="p-10 border-b border-outline-variant/10 text-left">
+                                <h2 className="text-3xl font-black font-headline text-primary tracking-tighter">Register New Bed</h2>
+                                <p className="text-sm text-on-surface-variant font-medium mt-1">Add a new unit to the clinical infrastructure.</p>
+                            </div>
+                            <div className="p-10 space-y-8">
+                                <div>
+                                    <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Ward Classification</label>
+                                    <select className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none">
+                                        <option>General Medicine</option>
+                                        <option>Critical Care (ICU)</option>
+                                        <option>Pediatrics</option>
+                                        <option>Maternity</option>
+                                        <option>Surgical</option>
+                                    </select>
                                 </div>
-                                <div className="p-8 space-y-6 text-left">
+                                <div>
+                                    <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Unified ID</label>
+                                    <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="e.g. GM-305" type="text"/>
+                                </div>
+                                <div className="grid grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-xs font-bold text-on-surface-variant uppercase mb-2">Ward Type</label>
-                                        <select className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary outline-none">
-                                            <option>General Medicine</option>
-                                            <option>Critical Care (ICU)</option>
-                                            <option>Pediatrics</option>
-                                            <option>Maternity</option>
-                                            <option>Surgical</option>
-                                        </select>
+                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Wing</label>
+                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="North" type="text"/>
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-on-surface-variant uppercase mb-2">Bed Number / ID</label>
-                                        <input className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="e.g. GM-305" type="text"/>
-                                    </div>
-                                    <div className="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <label className="block text-xs font-bold text-on-surface-variant uppercase mb-2">Wing</label>
-                                            <input className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="North" type="text"/>
-                                        </div>
-                                        <div>
-                                            <label className="block text-xs font-bold text-on-surface-variant uppercase mb-2">Floor</label>
-                                            <input className="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 text-sm focus:ring-2 focus:ring-primary" placeholder="Level 3" type="text"/>
-                                        </div>
+                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Floor</label>
+                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="Level 3" type="text"/>
                                     </div>
                                 </div>
-                                <div className="p-8 bg-surface-container-low flex justify-end gap-3">
-                                    <button 
-                                        onClick={() => setIsModalOpen(false)}
-                                        className="px-6 py-2.5 text-sm font-bold text-on-surface-variant hover:bg-white rounded-xl transition-all"
-                                    >Cancel</button>
-                                    <button 
-                                        onClick={() => setIsModalOpen(false)}
-                                        className="px-8 py-2.5 bg-primary text-white text-sm font-bold rounded-xl shadow-lg shadow-primary/20"
-                                    >Confirm Registration</button>
-                                </div>
-                            </motion.div>
+                            </div>
+                            <div className="p-10 bg-[#f8f9fa] flex justify-end gap-4 border-t border-outline-variant/10">
+                                <button 
+                                    onClick={() => setIsModalOpen(false)}
+                                    className="px-8 py-3 text-xs font-black uppercase tracking-widest text-on-surface-variant hover:bg-white rounded-2xl transition-all shadow-sm"
+                                >
+                                    Cancel
+                                </button>
+                                <button className="px-10 py-4 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95">
+                                    Confirm Unit
+                                </button>
+                            </div>
                         </motion.div>
-                    )}
-                </AnimatePresence>
-                
-                {/* Floating Tonal Gradient */}
-                <div className="fixed top-0 left-0 w-full h-[500px] bg-gradient-to-b from-[#004983]/[0.02] to-transparent pointer-events-none z-0"></div>
-            </div>
+                    </div>
+                )}
+            </AnimatePresence>
         </DashboardLayout>
     );
 };

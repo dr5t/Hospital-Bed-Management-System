@@ -30,10 +30,14 @@ const DashboardLayout = ({ children }) => {
   };
 
   const menuMapping = {
-    '/dashboard': { label: 'Facility Overview', parent: 'Command Console' },
+    '/dashboard': { label: 'Capacity Overview', parent: 'Central Command' },
     '/bed-manage': { label: 'Ward Inventory', parent: 'Asset Hub' },
     '/patients': { label: 'Patient Registry', parent: 'Care Matrix' },
-    '/admissions': { label: 'Intake Desk', parent: 'Care Matrix' },
+    '/admissions': { label: 'Patient Intake', parent: 'Workflow' },
+    '/approvals': { label: 'Workflow Approval', parent: 'System Admin' },
+    '/admin': { label: 'Network Control', parent: 'Global Command' },
+    '/bed-grid': { label: 'Inventory Grid', parent: 'Asset Hub' },
+    '/hospital-overview': { label: 'Facility Stats', parent: 'Network' },
   };
 
   const currentMeta = menuMapping[location.pathname] || { label: 'Dashboard', parent: 'System' };
@@ -44,11 +48,13 @@ const DashboardLayout = ({ children }) => {
     ];
     
     const roleBased = [
-      { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin'] },
-      { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin'] },
-      { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin'] },
-      { label: 'Approvals', icon: 'verified', href: '/approvals', roles: ['admin', 'superadmin'] },
-      { label: 'Staff Directory', icon: 'groups', href: '/users', roles: ['admin', 'superadmin'] },
+      { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin', 'admin', 'superadmin'] },
+      { label: 'Bed Grid', icon: 'grid_view', href: '/bed-grid', roles: ['hospital_admin', 'admin', 'superadmin'] },
+      { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin', 'admin', 'superadmin'] },
+      { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin', 'admin', 'superadmin'] },
+      { label: 'Workflow Approval', icon: 'verified', href: '/approvals', roles: ['admin', 'superadmin'] },
+      { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
+      { label: 'Hospital Overview', icon: 'business', href: '/hospital-overview', roles: ['admin', 'superadmin'] },
     ];
 
     return [...common, ...roleBased].filter(link => link.roles.includes(user?.role));
