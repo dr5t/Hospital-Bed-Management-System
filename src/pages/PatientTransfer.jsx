@@ -34,7 +34,7 @@ const TransferCard = ({ room, type, name, status, destination, reqTime, priority
             <button className="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
                 <span className="material-symbols-outlined">more_vert</span>
             </button>
-            <button className={`px-5 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-sm transition-all active:scale-95 ${priority === 'CRITICAL' ? 'horizon-gradient text-white' : 'bg-surface-container-high text-on-surface hover:bg-surface-container-highest'}`}>
+            <button className={`btn-neon-flow px-5 py-2 rounded-xl text-[10px] uppercase tracking-widest ${priority === 'CRITICAL' ? 'horizon-gradient text-white shadow-lg shadow-error/20' : 'bg-surface-container-high text-on-surface'}`}>
                 {priority === 'CRITICAL' ? 'PROCESS' : 'DETAILS'}
             </button>
         </div>
@@ -113,7 +113,7 @@ const PatientTransfer = () => {
                                 <textarea className="w-full bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium focus:ring-4 focus:ring-primary/10 transition-all focus:bg-white min-h-[120px]" placeholder="Clinical rationale for transfer..."></textarea>
                             </div>
 
-                            <button className="w-full py-5 horizon-gradient text-white rounded-[1.5rem] font-black text-[10px] uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 flex items-center justify-center gap-3 active:scale-95 transition-all">
+                            <button className="w-full py-5 btn-neon-flow horizon-gradient text-white rounded-[1.5rem] text-[10px] shadow-2xl shadow-primary/30">
                                 <span className="material-symbols-outlined text-lg">send</span>
                                 Submit Protocol
                             </button>
