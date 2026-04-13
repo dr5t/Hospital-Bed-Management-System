@@ -5,14 +5,14 @@ const LandingPage = () => {
   return (
     <div className="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
       {/* TopNavBar */}
-      <header className="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-xl shadow-blue-900/5">
+      <header className="fixed top-0 w-full z-50 nav-gradient-animate backdrop-blur-xl neon-border animate-neon-pulse">
         <nav className="flex justify-between items-center px-8 py-4 w-full">
           <div className="flex items-center gap-8">
-            <span className="text-2xl font-extrabold tracking-tight text-blue-900 font-headline">Clinical Horizon</span>
+            <span className="text-3xl font-black tracking-tighter text-gradient text-neon font-headline">Clinical Horizon</span>
             <div className="hidden md:flex gap-6 items-center">
-              <Link to="/login" className="text-blue-700 font-bold border-b-2 border-blue-700 font-headline text-lg" href="#">Dashboard</Link>
-              <a className="text-slate-500 hover:text-blue-600 transition-all duration-300 font-headline text-lg" href="#">Hospital Network</a>
-              <a className="text-slate-500 hover:text-blue-600 transition-all duration-300 font-headline text-lg" href="#">Resources</a>
+              <Link to="/login" className="text-primary font-black border-b-2 border-primary font-headline text-lg hover:text-tertiary transition-colors" href="#">Dashboard</Link>
+              <a className="text-on-surface-variant/60 hover:text-primary transition-all duration-300 font-headline font-bold text-sm uppercase tracking-widest" href="#">Hospital Network</a>
+              <a className="text-on-surface-variant/60 hover:text-primary transition-all duration-300 font-headline font-bold text-sm uppercase tracking-widest" href="#">Resources</a>
             </div>
           </div>
           <div className="flex items-center gap-4">

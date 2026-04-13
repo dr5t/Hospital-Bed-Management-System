@@ -132,6 +132,18 @@
   /* Utility Typography */
   .font-headline { font-family: 'Manrope', sans-serif; }
   .font-body { font-family: 'Inter', sans-serif; }
+
+  /* Neon & Gradient Utilities */
+  .text-neon {
+    @apply font-black tracking-tighter;
+    text-shadow: 0 0 10px rgba(0, 73, 131, 0.3), 0 0 20px rgba(0, 73, 131, 0.1);
+  }
+
+  .neon-border {
+    @apply border-b-2;
+    border-image: linear-gradient(to right, var(--primary), var(--tertiary)) 1;
+    box-shadow: 0 4px 15px -3px rgba(0, 73, 131, 0.2);
+  }
 }
 
 @layer utilities {
@@ -159,6 +171,27 @@
   @keyframes shimmer {
     0% { background-position: 200% 0; }
     100% { background-position: -200% 0; }
+  }
+
+  @keyframes neonPulse {
+    0%, 100% { box-shadow: 0 0 5px rgba(0, 73, 131, 0.2); }
+    50% { box-shadow: 0 0 20px rgba(0, 73, 131, 0.4); }
+  }
+
+  .animate-neon-pulse {
+    animation: neonPulse 2s infinite ease-in-out;
+  }
+
+  .nav-gradient-animate {
+    background: linear-gradient(-45deg, rgba(255,255,255,0.8), rgba(217,226,255,0.8), rgba(255,255,255,0.8));
+    background-size: 400% 400%;
+    animation: gradientMove 15s ease infinite;
+  }
+
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
   }
 
   /* Custom UI Extras */
