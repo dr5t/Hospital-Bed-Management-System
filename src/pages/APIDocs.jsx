@@ -10,8 +10,8 @@ const EndpointCard = ({ method, path, desc, params }) => (
                 </span>
                 <code className="text-xl font-black font-headline tracking-tighter text-on-surface">/api/v1{path}</code>
             </div>
-            <button className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-outline-variant hover:text-primary transition-all">
-                <span className="material-symbols-outlined">content_copy</span>
+            <button className="w-12 h-12 rounded-xl btn-neon-flow bg-surface-container flex items-center justify-center text-outline-variant">
+                <span className="material-symbols-outlined text-xl">content_copy</span>
             </button>
         </div>
         
@@ -82,7 +82,7 @@ const APIDocs = () => {
                     <div className="relative z-10">
                         <h3 className="text-2xl font-black font-headline tracking-tight mb-4">Need SDK Access?</h3>
                         <p className="text-sm opacity-70 leading-relaxed font-medium mb-8">Download our pre-compiled libraries for React, Swift, and Android to accelerate your hospital integration.</p>
-                        <button className="w-full py-5 bg-white text-primary rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all">Request SDK Key</button>
+                        <button className="w-full py-5 bg-white text-primary rounded-2xl btn-neon-flow text-[10px] shadow-xl">Request SDK Key</button>
                     </div>
                 </div>
             </aside>
@@ -91,7 +91,7 @@ const APIDocs = () => {
             <main className="col-span-12 lg:col-span-8 space-y-8">
                 <div className="flex bg-surface-container p-2 rounded-[2rem] w-fit border border-outline-variant/10 mb-8">
                     {['Core API', 'Telemetry', 'Assets', 'Billing'].map((tab, i) => (
-                        <button key={i} className={`px-8 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest transition-all ${i === 0 ? 'bg-white text-primary shadow-sm' : 'text-on-surface-variant opacity-60 hover:opacity-100 hover:bg-white/50'}`}>
+                        <button key={i} className={`px-8 py-3 rounded-2xl text-[10px] btn-neon-flow ${i === 0 ? 'bg-white text-primary shadow-sm' : 'text-on-surface-variant opacity-60'}`}>
                             {tab}
                         </button>
                     ))}
