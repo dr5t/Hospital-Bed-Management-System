@@ -1,100 +1,178 @@
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
 
-:root {
-  /* Core Clinical Horizon Palette */
-  --primary: #004983;
-  --on-primary: #ffffff;
-  --primary-container: #28619e;
-  --on-primary-container: #c5dbff;
-  
-  --secondary: #51606f;
-  --secondary-container: #d4e4f6;
-  --on-secondary-container: #576675;
-  
-  --tertiary: #004e61;
-  --tertiary-container: #006880;
-  --tertiary-fixed: #b6ebff;
-  --on-tertiary-fixed-variant: #004e60;
-  
-  --background: #f8f9fa;
-  --surface: #f8f9fa;
-  --on-surface: #191c1d;
-  --on-surface-variant: #424752;
-  
-  --surface-container-lowest: #ffffff;
-  --surface-container-low: #f3f4f5;
-  --surface-container: #edeeef;
-  --surface-container-high: #e7e8e9;
-  --surface-container-highest: #e1e3e4;
-  
-  --outline: #727783;
-  --outline-variant: #c2c6d4;
-  --error: #ba1a1a;
-  --error-container: #ffdad6;
-  
-  /* Layout Tokens */
-  --glass-bg: rgba(255, 255, 255, 0.82);
-  --border-radius-lg: 0.25rem;
-  --border-radius-xl: 0.5rem;
-  --border-radius-full: 0.75rem;
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* 1. Core Clinical Horizon Palette (Material 3 Inspired) */
+    --primary: #004983;
+    --on-primary: #ffffff;
+    --primary-container: #d9e2ff;
+    --on-primary-container: #001945;
+    
+    --secondary: #51606f;
+    --on-secondary: #ffffff;
+    --secondary-container: #d4e4f6;
+    --on-secondary-container: #0e1c2a;
+    
+    --tertiary: #006874;
+    --on-tertiary: #ffffff;
+    --tertiary-container: #97f0ff;
+    --on-tertiary-fixed-variant: #004e59;
+    --tertiary-fixed: #97f0ff;
+    
+    --error: #ba1a1a;
+    --on-error: #ffffff;
+    --error-container: #ffdad6;
+    --on-error-container: #410002;
+    
+    --background: #f8f9fa;
+    --on-background: #191c1e;
+    --surface: #f8f9fa;
+    --on-surface: #191c1e;
+    
+    --surface-variant: #e1e2ec;
+    --on-surface-variant: #44474f;
+    --outline: #74777f;
+    --outline-variant: #c4c6d0;
+    
+    --surface-container-lowest: #ffffff;
+    --surface-container-low: #f3f4f5;
+    --surface-container: #edeeef;
+    --surface-container-high: #e7e8e9;
+    --surface-container-highest: #e1e3e4;
+
+    /* 2. Institutional Spacing Scale (4px Increments) */
+    --spacer-1: 0.25rem;
+    --spacer-2: 0.5rem;
+    --spacer-3: 0.75rem;
+    --spacer-4: 1rem;
+    --spacer-5: 1.25rem;
+    --spacer-6: 1.5rem;
+    --spacer-8: 2rem;
+    --spacer-10: 2.5rem;
+    --spacer-12: 3rem;
+
+    /* 3. Typography Scale */
+    --font-size-xs: 0.625rem;   /* 10px */
+    --font-size-sm: 0.75rem;    /* 12px */
+    --font-size-base: 0.875rem; /* 14px */
+    --font-size-md: 1rem;       /* 16px */
+    --font-size-lg: 1.125rem;   /* 18px */
+    --font-size-xl: 1.25rem;    /* 20px */
+    --font-size-2xl: 1.5rem;    /* 24px */
+    --font-size-3xl: 2.25rem;   /* 36px */
+    
+    /* 4. Elevation & Shadows (Institutional Tinting) */
+    --shadow-sm: 0 2px 4px rgba(0, 73, 131, 0.04);
+    --shadow-md: 0 8px 24px rgba(0, 73, 131, 0.08);
+    --shadow-lg: 0 16px 48px rgba(0, 73, 131, 0.12);
+    --shadow-error: 0 8px 24px rgba(186, 26, 26, 0.15);
+
+    /* 5. Borders & Corners */
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+    --radius-2xl: 2rem;
+    --radius-full: 9999px;
+  }
+
+  .dark {
+    --primary: #adc6ff;
+    --on-primary: #002e69;
+    --background: #111418;
+    --surface: #111418;
+    --on-surface: #e2e2e6;
+    --surface-container: #1d2024;
+    --surface-container-low: #15181c;
+    --outline-variant: #44474f;
+  }
+
+  body {
+    @apply font-body bg-background text-on-surface antialiased;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+@layer components {
+  /* Institutional Container Styles */
+  .horizon-card {
+    @apply bg-surface-container-lowest border border-outline-variant/10 shadow-md transition-all duration-300;
+    border-radius: var(--radius-xl);
+  }
+
+  .horizon-card-interactive {
+    @apply horizon-card hover:shadow-lg hover:-translate-y-1 active:scale-[0.98] cursor-pointer;
+  }
+
+  /* Glassmorphism Refined */
+  .glass-surface {
+    @apply bg-white/70 dark:bg-slate-900/40 backdrop-blur-xl border border-white/20 dark:border-slate-800/20 shadow-lg;
+  }
+
+  /* Branded Gradients */
+  .horizon-gradient {
+    background: linear-gradient(135deg, var(--primary) 0%, #1a5c96 100%);
+  }
+
+  .text-gradient {
+    @apply horizon-gradient bg-clip-text text-transparent;
+  }
+
+  /* Custom Institutional Inputs */
+  .horizon-input {
+    @apply bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium transition-all duration-300 outline-none;
+    @apply focus:ring-4 focus:ring-primary/10 focus:bg-white;
+  }
+
+  /* Utility Typography */
+  .font-headline { font-family: 'Manrope', sans-serif; }
+  .font-body { font-family: 'Inter', sans-serif; }
 }
 
-body {
-  font-family: 'Inter', sans-serif;
-  background-color: var(--background);
-  color: var(--on-surface);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+@layer utilities {
+  /* High-Fidelity Micro-Animations */
+  .animate-pop-in {
+    animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  .animate-shimmer {
+    background: linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      rgba(255, 255, 255, 0) 100%
+    );
+    background-size: 200% 100%;
+    animation: shimmer 2s infinite;
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+
+  /* Custom UI Extras */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .institutional-grid {
+    display: grid;
+    gap: var(--spacer-6);
+  }
 }
 
-/* Typography Matrix */
-.font-headline {
-  font-family: 'Manrope', sans-serif;
-}
-
-.font-body {
-  font-family: 'Inter', sans-serif;
-}
-
-h1, h2, h3, h4, .display-lg {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-}
-
-/* 1:1 High-Fidelity Utility Classes */
-.glass-panel {
-  background: var(--glass-bg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.horizon-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
-}
-
-.btn-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.text-glow {
-    text-shadow: 0 0 30px rgba(0, 73, 131, 0.15);
-}
-
+/* Material Symbols Integration */
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   display: inline-block;
@@ -102,40 +180,6 @@ h1, h2, h3, h4, .display-lg {
   vertical-align: middle;
 }
 
-/* Branded Custom Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: var(--surface-container-low);
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--outline-variant);
-  border-radius: 10px;
-}
-
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: var(--outline);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-/* Branding Selection */
 ::selection {
-  background-color: rgba(0, 73, 131, 0.15);
-  color: var(--primary);
-}
-
-/* 1:1 Branded Transition */
-.page-fade-in {
-    animation: fadeIn 0.6s ease-out;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  @apply bg-primary/10 text-primary;
 }
