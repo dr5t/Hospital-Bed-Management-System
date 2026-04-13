@@ -66,10 +66,10 @@ const BedGridView = () => {
                     
                     <div className="flex items-center gap-4">
                         <div className="flex items-center bg-surface-container-highest/30 rounded-2xl p-1.5">
-                            <button className="p-2.5 bg-white rounded-xl text-primary shadow-lg transition-all">
+                            <button className="p-2.5 btn-neon-flow bg-white rounded-xl text-primary shadow-lg">
                                 <span className="material-symbols-outlined block">grid_view</span>
                             </button>
-                            <button className="p-2.5 text-outline hover:text-primary transition-all">
+                            <button className="p-2.5 btn-neon-flow text-outline rounded-xl">
                                 <span className="material-symbols-outlined block">list</span>
                             </button>
                         </div>
@@ -150,7 +150,7 @@ const BedGridView = () => {
                     ))}
                     
                     {/* Add Bed Placeholder */}
-                    <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 btn-neon-flow bg-white">
+                    <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 btn-neon-flow bg-white group hover:border-primary/50 transition-colors">
                         <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                             <span className="material-symbols-outlined text-3xl">add</span>
                         </div>

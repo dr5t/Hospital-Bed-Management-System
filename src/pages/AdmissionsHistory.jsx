@@ -105,9 +105,9 @@ const AdmissionsHistory = () => {
                     <h1 className="text-5xl font-black font-headline tracking-tighter text-on-surface mt-2">Admissions Analytics</h1>
                 </div>
                 <div className="flex gap-4">
-                    <button className="px-6 py-3 btn-neon-flow bg-white dark:bg-slate-900 border border-outline-variant/10 rounded-2xl text-[10px] text-primary shadow-sm">
+                    <button className="px-6 py-3 btn-neon-flow bg-white dark:bg-slate-900 border border-outline-variant/10 rounded-2xl flex items-center gap-2">
                         <span className="material-symbols-outlined text-lg">download</span>
-                        Export Report
+                        <span className="text-[10px] font-black uppercase tracking-widest text-primary">Export Report</span>
                     </button>
                     <div className="flex bg-surface-container-high p-1 rounded-2xl">
                         <button className="px-6 py-2.5 rounded-xl btn-neon-flow bg-white shadow-sm text-[10px] text-primary">Live</button>
@@ -229,7 +229,7 @@ const AdmissionsHistory = () => {
                                         <span className={`text-[10px] font-black uppercase tracking-widest ${row.color}`}>{row.status}</span>
                                     </td>
                                     <td className="py-6 px-4 text-right">
-                                        <button className="p-2 hover:bg-surface-container rounded-lg transition-all text-on-surface-variant">
+                                        <button className="p-2 btn-neon-flow rounded-lg text-on-surface-variant">
                                             <span className="material-symbols-outlined">more_horiz</span>
                                         </button>
                                     </td>
