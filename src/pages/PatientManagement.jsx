@@ -20,11 +20,11 @@ const PatientManagement = () => {
                         <p className="text-on-surface-variant font-medium">Managing current admissions and ward occupancy for <span className="font-bold text-on-surface">Ward 4B</span>.</p>
                     </div>
                     <div className="flex items-center gap-4">
-                        <div className="flex items-center bg-surface-container-low p-1.5 rounded-2xl border border-outline-variant/10 shadow-inner">
-                            <button className="px-6 py-2.5 text-xs font-black uppercase tracking-widest bg-white rounded-xl shadow-lg text-primary">Active</button>
-                            <button className="px-6 py-2.5 text-xs font-black uppercase tracking-widest text-on-surface-variant hover:text-primary transition-colors">Archived</button>
+                        <div className="flex bg-surface-container-low p-1.5 rounded-2xl border border-outline-variant/10 shadow-inner">
+                            <button className="px-6 py-2.5 btn-neon-flow bg-white rounded-xl shadow-lg text-primary">Active</button>
+                            <button className="px-6 py-2.5 btn-neon-flow text-on-surface-variant">Archived</button>
                         </div>
-                        <button className="flex items-center gap-2 px-6 py-3.5 border border-outline-variant/20 rounded-2xl hover:bg-white hover:shadow-xl transition-all font-black text-xs uppercase tracking-[0.2em] transform active:scale-95 shadow-sm bg-white/50">
+                        <button className="flex items-center gap-2 px-6 py-3.5 btn-neon-flow bg-white/50 border border-outline-variant/20 rounded-2xl text-xs">
                             <span className="material-symbols-outlined text-lg">filter_list</span>
                             <span>Filters</span>
                         </button>
@@ -119,10 +119,10 @@ const PatientManagement = () => {
                                     </div>
 
                                     <div className="flex items-center gap-4">
-                                        <button className="w-12 h-12 flex items-center justify-center hover:bg-primary/5 rounded-2xl transition-all text-outline hover:text-primary">
+                                        <button className="w-12 h-12 btn-neon-flow bg-surface-container-low text-primary rounded-2xl">
                                             <span className="material-symbols-outlined text-2xl">clinical_notes</span>
                                         </button>
-                                        <button className="w-12 h-12 flex items-center justify-center bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 transition-all hover:scale-110 active:scale-95">
+                                        <button className="w-12 h-12 btn-neon-flow bg-primary text-white rounded-2xl shadow-lg shadow-primary/20">
                                             <span className="material-symbols-outlined text-2xl font-bold">chevron_right</span>
                                         </button>
                                     </div>
@@ -150,10 +150,9 @@ const PatientManagement = () => {
                     <div className="absolute -inset-1 bg-gradient-to-tr from-primary/10 to-transparent blur-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
                 </motion.div>
 
-                <button className="bg-primary p-1 bg-gradient-to-br from-primary to-primary-container text-white px-10 py-6 rounded-full shadow-[0_20px_50px_rgba(0,73,131,0.3)] flex items-center gap-4 transition-all hover:scale-[1.05] active:scale-95 group relative overflow-hidden">
-                    <div className="absolute inset-0 bg-white/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-                    <span className="material-symbols-outlined text-4xl transition-transform group-hover:rotate-90 relative z-10" style={{ fontVariationSettings: "'FILL' 1" }}>add</span>
-                    <span className="text-xl font-black font-headline tracking-tighter relative z-10">Admit New Patient</span>
+                <button className="btn-neon-flow horizon-gradient text-white px-10 py-6 rounded-full shadow-[0_20px_50px_rgba(0,73,131,0.3)]">
+                    <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>add</span>
+                    <span className="text-xl font-black font-headline tracking-tighter">Admit New Patient</span>
                 </button>
             </div>
         </DashboardLayout>
