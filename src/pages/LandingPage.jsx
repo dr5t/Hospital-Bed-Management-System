@@ -39,8 +39,8 @@ const LandingPage = () => {
             <span className="text-3xl font-black tracking-tighter text-gradient text-neon font-headline">Clinical Horizon</span>
             <div className="hidden md:flex gap-6 items-center">
               <Link to="/login" className="nav-link-flow text-primary border-b-2 border-primary font-headline text-lg hover:border-tertiary" href="#">Dashboard</Link>
-              <a className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest" href="#">Hospital Network</a>
-              <a className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest" href="#">Resources</a>
+              <Link to="/hospital-network" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest">Hospital Network</Link>
+              <Link to="/resources" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest">Resources</Link>
             </div>
           </div>
           <div className="flex items-center gap-4">

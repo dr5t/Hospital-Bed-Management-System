@@ -34,6 +34,8 @@ const StaffChat = lazy(() => import('./pages/StaffChat'));
 const AssetTracker = lazy(() => import('./pages/AssetTracker'));
 const KBArticle = lazy(() => import('./pages/KBArticle'));
 const APIDocs = lazy(() => import('./pages/APIDocs'));
+const HospitalNetwork = lazy(() => import('./pages/HospitalNetwork'));
+const ResourceHub = lazy(() => import('./pages/ResourceHub'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
@@ -136,6 +138,14 @@ function App() {
                     <HospitalOverview />
                   </ProtectedRoute>
                 } 
+              />
+              <Route 
+                path="/hospital-network" 
+                element={<HospitalNetwork />} 
+              />
+              <Route 
+                path="/resources" 
+                element={<ResourceHub />} 
               />
               <Route 
                 path="/nearby" 
