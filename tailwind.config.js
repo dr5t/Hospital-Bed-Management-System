@@ -13,19 +13,25 @@ export default {
           DEFAULT: '#004983',
           container: '#d9e2ff',
         },
+        'on-primary': '#ffffff',
         secondary: {
           DEFAULT: '#51606f',
           container: '#d4e4f6',
         },
+        'on-secondary': '#ffffff',
         tertiary: {
           DEFAULT: '#006874',
           container: '#97f0ff',
           fixed: '#97f0ff',
         },
+        'on-tertiary': '#ffffff',
         error: {
           DEFAULT: '#ba1a1a',
           container: '#ffdad6',
         },
+        'on-error': '#ffffff',
+        background: '#f8f9fa',
+        'on-background': '#191c1e',
         surface: {
           DEFAULT: '#f8f9fa',
           variant: '#e1e2ec',
@@ -37,6 +43,8 @@ export default {
             highest: '#e1e3e4',
           }
         },
+        'on-surface': '#191c1e',
+        'on-surface-variant': '#44474f',
         outline: {
           DEFAULT: '#74777f',
           variant: '#c4c6d0',

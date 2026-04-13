@@ -18,9 +18,9 @@ const LandingPage = () => {
           <div className="flex items-center gap-4">
             <div className="hidden lg:flex bg-slate-100/50 rounded-full px-4 py-2 items-center gap-2">
               <span className="material-symbols-outlined text-slate-500 text-sm">search</span>
-              <input 
-                className="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" 
-                placeholder="Search facilities..." 
+              <input
+                className="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface"
+                placeholder="Search facilities..."
                 type="text"
               />
             </div>
@@ -52,7 +52,7 @@ const LandingPage = () => {
             <p className="text-xl text-on-surface-variant max-w-xl leading-relaxed font-medium">
               Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
             </p>
-            
+
             {/* Integrated Search Card */}
             <div className="glass-panel p-6 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl bg-white/80">
               <div className="flex flex-col md:flex-row gap-4">
@@ -60,14 +60,14 @@ const LandingPage = () => {
                   <span className="material-symbols-outlined text-primary">local_hospital</span>
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Facility</span>
-                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text"/>
+                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text" />
                   </div>
                 </div>
                 <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
                   <span className="material-symbols-outlined text-primary">bed</span>
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Department</span>
-                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text"/>
+                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text" />
                   </div>
                 </div>
                 <button className="btn-gradient text-on-primary px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2">
@@ -82,9 +82,9 @@ const LandingPage = () => {
           <div className="relative group">
             <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full"></div>
             <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl">
-              <img 
-                className="w-full h-full object-cover" 
-                alt="high-tech hospital hallway" 
+              <img
+                className="w-full h-full object-cover"
+                alt="high-tech hospital hallway"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
               />
               {/* Glass Data Overlay */}
@@ -159,9 +159,9 @@ const LandingPage = () => {
               <div className="w-full md:w-auto">
                 <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/20">
                   <div className="flex items-center gap-4 mb-6">
-                    <img 
-                      className="w-16 h-16 rounded-full object-cover border-2 border-white/40" 
-                      alt="Dr. Elena Rodriguez" 
+                    <img
+                      className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
+                      alt="Dr. Elena Rodriguez"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKGx_flvxkOyWkmzpvrVKeeGw70WUeKV-xn-z46SJXSgFokD2A0ttny7-A7ouQV-ezo_PW1VWfY9WvcvKR8GqGVGADH7EisgGGYBoBDK8qYKx76979a8RLrYRcvvuYFriMw8zb2IxsrKGEyvA4LtQZmMKKZFzgZYND_y41oO9yV6HsOEb3w5DAPdSYxiOco3BTOh5KB8zIQ6TxO8AF5NaYME4Ba1kegyR6oMxADWVKjxFL3X45NO_wXNOmp8lbBnkgl-YFnUucwjaZ"
                     />
                     <div className="text-left">
@@ -184,7 +184,7 @@ const LandingPage = () => {
         <div className="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-8">
           <div className="flex flex-col md:flex-row items-center gap-8">
             <span className="text-blue-900 font-extrabold font-headline text-xl">Clinical Horizon</span>
-            <p className="text-xs text-slate-500 font-medium">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
+            <p className="text-xs text-slate-500 font-medium">© 2026 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
           </div>
           <div className="flex gap-8">
             <a className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" href="#">Privacy Policy</a>
