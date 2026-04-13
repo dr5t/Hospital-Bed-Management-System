@@ -1,18 +1,39 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider, useAuth } from './context/AuthContext';
-import LandingPage from './pages/LandingPage';
-import LoginPage from './pages/LoginPage';
-import RegisterPage from './pages/RegisterPage';
-import Dashboard from './pages/Dashboard';
-import BedManagement from './pages/BedManagement';
-import PatientManagement from './pages/PatientManagement';
 import './index.css';
+
+// Higher Fidelity Lazy Loading
+const LandingPage = lazy(() => import('./pages/LandingPage'));
+const LoginPage = lazy(() => import('./pages/LoginPage'));
+const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const Dashboard = lazy(() => import('./pages/Dashboard'));
+const BedManagement = lazy(() => import('./pages/BedManagement'));
+const PatientManagement = lazy(() => import('./pages/PatientManagement'));
+
+const InstitutionalLoader = () => (
+    <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
+        <div className="relative">
+            <div className="w-20 h-20 bg-primary/10 rounded-3xl animate-pulse flex items-center justify-center">
+                <span className="material-symbols-outlined text-primary text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
+            </div>
+            <div className="absolute inset-0 w-20 h-20 border-4 border-primary/20 rounded-3xl border-t-primary animate-spin"></div>
+        </div>
+        <div className="mt-8 text-center animate-pulse">
+            <h2 className="text-primary font-headline font-black text-xl tracking-tighter">Clinical Horizon</h2>
+            <div className="flex items-center gap-1.5 justify-center mt-2">
+                <span className="w-1 h-1 rounded-full bg-primary/40 animate-bounce delay-75"></span>
+                <span className="w-1 h-1 rounded-full bg-primary/40 animate-bounce delay-150"></span>
+                <span className="w-1 h-1 rounded-full bg-primary/40 animate-bounce delay-300"></span>
+            </div>
+        </div>
+    </div>
+);
 
 const ProtectedRoute = ({ children, allowedRoles }) => {
   const { user, loading } = useAuth();
 
-  if (loading) return <div className="min-h-screen flex items-center justify-center">Loading...</div>;
+  if (loading) return <InstitutionalLoader />;
   if (!user) return <Navigate to="/login" />;
   if (allowedRoles && !allowedRoles.includes(user.role)) return <Navigate to="/" />;
 
@@ -23,36 +44,38 @@ function App() {
   return (
     <AuthProvider>
       <Router>
-        <Routes>
-          <Route path="/" element={<LandingPage />} />
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-          <Route 
-            path="/dashboard" 
-            element={
-              <ProtectedRoute allowedRoles={['user', 'hospital_admin', 'admin', 'superadmin']}>
-                <Dashboard />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/bed-manage" 
-            element={
-              <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
-                <BedManagement />
-              </ProtectedRoute>
-            } 
-          />
-          <Route 
-            path="/patients" 
-            element={
-              <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
-                <PatientManagement />
-              </ProtectedRoute>
-            } 
-          />
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
+        <Suspense fallback={<InstitutionalLoader />}>
+            <Routes>
+              <Route path="/" element={<LandingPage />} />
+              <Route path="/login" element={<LoginPage />} />
+              <Route path="/register" element={<RegisterPage />} />
+              <Route 
+                path="/dashboard" 
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'hospital_admin', 'admin', 'superadmin']}>
+                    <Dashboard />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/bed-manage" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <BedManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/patients" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <PatientManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route path="*" element={<Navigate to="/" />} />
+            </Routes>
+        </Suspense>
       </Router>
     </AuthProvider>
   );

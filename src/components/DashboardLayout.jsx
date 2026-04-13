@@ -9,8 +9,8 @@ const SidebarLink = ({ icon, label, href, active, onClick }) => (
     onClick={onClick}
     className={`flex items-center gap-3 px-4 py-3 transition-all ${
       active 
-      ? 'bg-white dark:bg-slate-800 text-[#004983] dark:text-blue-300 rounded-l-xl shadow-sm' 
-      : 'text-slate-600 dark:text-slate-400 hover:text-[#004983] dark:hover:text-blue-200'
+      ? 'bg-white dark:bg-slate-800 text-[#004983] dark:text-blue-300 rounded-l-xl shadow-sm translate-x-1' 
+      : 'text-slate-600 dark:text-slate-400 hover:text-[#004983] dark:hover:text-blue-200 hover:translate-x-1'
     }`}
   >
     <span className="material-symbols-outlined" style={{ fontVariationSettings: active ? "'FILL' 1" : "" }}>{icon}</span>
@@ -29,15 +29,24 @@ const DashboardLayout = ({ children }) => {
     navigate('/');
   };
 
+  const menuMapping = {
+    '/dashboard': { label: 'Facility Overview', parent: 'Command Console' },
+    '/bed-manage': { label: 'Ward Inventory', parent: 'Asset Hub' },
+    '/patients': { label: 'Patient Registry', parent: 'Care Matrix' },
+    '/admissions': { label: 'Intake Desk', parent: 'Care Matrix' },
+  };
+
+  const currentMeta = menuMapping[location.pathname] || { label: 'Dashboard', parent: 'System' };
+
   const getNavLinks = () => {
     const common = [
       { label: 'Dashboard', icon: 'dashboard', href: '/dashboard', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
     ];
     
     const roleBased = [
-      { label: 'Ward Management', icon: 'bed', href: '/bed-manage', roles: ['hospital_admin'] },
+      { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin'] },
       { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin'] },
-      { label: 'Admissions', icon: 'input', href: '/admissions', roles: ['hospital_admin'] },
+      { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin'] },
       { label: 'Approvals', icon: 'verified', href: '/approvals', roles: ['admin', 'superadmin'] },
       { label: 'Staff Directory', icon: 'groups', href: '/users', roles: ['admin', 'superadmin'] },
     ];
@@ -54,7 +63,7 @@ const DashboardLayout = ({ children }) => {
                 <div className="w-8 h-8 bg-[#004983] rounded-lg flex items-center justify-center">
                     <span className="material-symbols-outlined text-white text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
                 </div>
-                <span className="font-bold text-lg text-[#004983] dark:text-blue-300 truncate tracking-tight">{user?.organization || 'Clinical Horizon'}</span>
+                <span className="font-bold text-lg text-[#004983] dark:text-blue-300 truncate tracking-tight">Clinical Horizon</span>
             </div>
             <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest px-1">
                 {user?.role === 'hospital_admin' ? 'Facility Command' : 'System Hub'}
@@ -80,13 +89,13 @@ const DashboardLayout = ({ children }) => {
                 New Intake
             </button>
             <div className="pt-4 border-t border-outline-variant/20">
-                <button className="flex items-center gap-3 px-4 py-2 w-full text-slate-600 dark:text-slate-400 hover:text-[#004983] transition-all text-sm font-medium">
+                <button className="flex items-center gap-3 px-4 py-2 w-full text-slate-600 dark:text-slate-400 hover:text-[#004983] transition-all text-sm font-medium hover:translate-x-1">
                     <span className="material-symbols-outlined">help</span>
                     Support
                 </button>
                 <button 
                     onClick={handleLogout}
-                    className="flex items-center gap-3 px-4 py-2 w-full text-slate-600 hover:text-red-600 transition-all text-sm font-medium"
+                    className="flex items-center gap-3 px-4 py-2 w-full text-slate-600 hover:text-red-600 transition-all text-sm font-medium hover:translate-x-1"
                 >
                     <span className="material-symbols-outlined">logout</span>
                     Logout
@@ -100,7 +109,7 @@ const DashboardLayout = ({ children }) => {
         {/* TopNavBar */}
         <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/10 shadow-sm shadow-blue-900/5">
           <div className="flex justify-between items-center px-8 py-4 w-full">
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4">
               <button 
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 className="p-2 hover:bg-slate-100 rounded-full transition-colors text-primary"
@@ -108,37 +117,37 @@ const DashboardLayout = ({ children }) => {
                 <span className="material-symbols-outlined">{isSidebarOpen ? 'menu_open' : 'menu'}</span>
               </button>
               
-              <div className="hidden lg:flex items-center bg-[#edeeef] rounded-full px-5 py-2.5 w-96 group focus-within:ring-2 focus-within:ring-[#004983]/10 transition-all">
-                <span className="material-symbols-outlined text-outline group-focus-within:text-[#004983]">search</span>
-                <input 
-                    className="bg-transparent border-none focus:ring-0 text-sm w-full font-body ml-3 placeholder:text-outline/70" 
-                    placeholder="Search patients, wards, or staff..." 
-                    type="text"
-                />
+              {/* Premium Breadcrumbs */}
+              <div className="hidden sm:flex items-center gap-2 px-4 border-l border-outline-variant/20 ml-2">
+                  <span className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">{currentMeta.parent}</span>
+                  <span className="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
+                  <span className="text-[10px] font-bold text-primary uppercase tracking-widest">{currentMeta.label}</span>
               </div>
             </div>
 
             <div className="flex items-center gap-6">
-              <nav className="hidden md:flex items-center gap-6 text-[11px] font-bold uppercase tracking-widest text-outline">
-                <Link to="/dashboard" className={`${location.pathname === '/dashboard' ? 'text-[#004983] border-b-2 border-[#004983] pb-1' : 'hover:text-[#004983]'}`}>Overview</Link>
-                <Link to="/patients" className={`${location.pathname === '/patients' ? 'text-[#004983] border-b-2 border-[#004983] pb-1' : 'hover:text-[#004983]'}`}>Patients</Link>
-                <Link to="/bed-manage" className={`${location.pathname === '/bed-manage' ? 'text-[#004983] border-b-2 border-[#004983] pb-1' : 'hover:text-[#004983]'}`}>Staff Hub</Link>
-              </nav>
+              <div className="hidden lg:flex items-center bg-[#edeeef] rounded-full px-5 py-2 w-64 group focus-within:ring-2 focus-within:ring-[#004983]/10 transition-all">
+                <span className="material-symbols-outlined text-outline group-focus-within:text-[#004983] text-lg">search</span>
+                <input 
+                    className="bg-transparent border-none focus:ring-0 text-xs w-full font-body ml-3 placeholder:text-outline/70" 
+                    placeholder="Search resources..." 
+                    type="text"
+                />
+              </div>
 
               <div className="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
                 <button className="material-symbols-outlined text-outline hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
                 <div className="flex items-center gap-4 ml-4">
                     <div className="text-right hidden sm:block">
-                         <p className="font-headline font-bold text-[#191c1d] text-sm leading-tight">{user?.name || 'Medical Staff'}</p>
-                         <p className="text-[10px] text-on-surface-variant font-bold uppercase tracking-widest mt-1 opacity-70">Senior Resident</p>
+                         <p className="font-headline font-bold text-[#191c1d] text-xs leading-tight">{user?.name || 'Medical Staff'}</p>
+                         <p className="text-[9px] text-on-surface-variant font-bold uppercase tracking-widest mt-0.5 opacity-70">Facility Admin</p>
                     </div>
                     <div className="relative group cursor-pointer">
                         <img 
                             alt="Profile" 
-                            className="w-11 h-11 rounded-full object-cover border-2 border-primary-fixed shadow-sm" 
+                            className="w-9 h-9 rounded-full object-cover border border-outline-variant/20 shadow-sm" 
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_CCMQnndY2fyzB2-0m5pZ-EZXI2_Va3VT7k6PDI__zs27hbLGi0UtMwmFNh8XVDYbO_Kp4LJ3GdwcHCWbzLqvogyspcxF8L0SaFohR-BYSoaRNwsUqFrozN2scXhYadymPsIv0Mvc89HjKY0jZUhPMRYu7rfgDDudTz-HBJHeevqk1sFRfrNg3bxQggJ5fyobF15eWDB5WuXQPerXYUdsjdiWFBXlKcvjVG_VRrKg1zbuqIGXJ08uCLcFxgTBUJJ9yBSk8ncNDSj"
                         />
-                        <div className="absolute inset-0 rounded-full bg-[#004983]/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
                     </div>
                 </div>
               </div>
@@ -148,7 +157,17 @@ const DashboardLayout = ({ children }) => {
 
         {/* Content Area */}
         <main className="flex-1 p-8 min-h-0 bg-surface">
-          {children}
+          <AnimatePresence mode="wait">
+              <motion.div
+                key={location.pathname}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.3 }}
+              >
+                {children}
+              </motion.div>
+          </AnimatePresence>
         </main>
       </div>
     </div>
