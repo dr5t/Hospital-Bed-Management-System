@@ -143,7 +143,7 @@ const Login = () => {
 
                             <button 
                                 disabled={loading}
-                                className="w-full py-5 bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl font-black text-xs uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 hover:shadow-primary/40 active:scale-[0.98] transition-all flex items-center justify-center gap-3 disabled:opacity-70" 
+                                className="w-full py-5 btn-neon-flow bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl" 
                                 type="submit"
                             >
                                 {loading ? (
