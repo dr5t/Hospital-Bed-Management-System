@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Notifications - Clinical Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#f8f9fa",
+                        "inverse-primary": "#a3c9ff",
+                        "inverse-surface": "#2e3132",
+                        "surface": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-container": "#d4e4f6",
+                        "on-secondary": "#ffffff",
+                        "on-secondary-fixed-variant": "#394857",
+                        "tertiary-container": "#006880",
+                        "on-primary": "#ffffff",
+                        "on-secondary-container": "#576675",
+                        "secondary-fixed": "#d4e4f6",
+                        "tertiary": "#004e61",
+                        "primary": "#004983",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "on-primary-container": "#c5dbff",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#004e60",
+                        "tertiary-fixed": "#b6ebff",
+                        "primary-container": "#28619e",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#424752",
+                        "surface-tint": "#27609d",
+                        "on-tertiary-container": "#9be4ff",
+                        "on-surface": "#191c1d",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "primary-fixed": "#d3e4ff",
+                        "on-background": "#191c1d",
+                        "surface-dim": "#d9dadb",
+                        "surface-bright": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "secondary-fixed-dim": "#b9c8da",
+                        "on-primary-fixed-variant": "#004882",
+                        "outline-variant": "#c2c6d4",
+                        "on-primary-fixed": "#001c38",
+                        "surface-container": "#edeeef",
+                        "outline": "#727783",
+                        "on-error-container": "#93000a",
+                        "on-error": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#001f28",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "tertiary-fixed-dim": "#57d5fc",
+                        "secondary": "#51606f"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+        }
+        .glass-panel {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen">
+<!-- Side Navigation Bar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 space-y-2 border-r-0 z-50">
+<div class="px-2 mb-8">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+</div>
+<div>
+<h1 class="font-manrope font-extrabold text-blue-900 dark:text-white leading-tight">Clinical Flow</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold">Ward Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-grow space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="build_circle">build_circle</span>
+                Maintenance Queue
+            </a>
+<a class="flex items-center px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-semibold font-inter text-sm transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="notifications_active" style="font-variation-settings: 'FILL' 1;">notifications_active</span>
+                Notifications
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="history_edu">history_edu</span>
+                Audit Logs
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="help_center">help_center</span>
+                Help Center
+            </a>
+</nav>
+<div class="pt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="settings">settings</span>
+                Settings
+            </a>
+<a class="flex items-center px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out font-inter text-sm font-medium" href="#">
+<span class="material-symbols-outlined mr-3" data-icon="logout">logout</span>
+                Sign Out
+            </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 flex-grow flex flex-col min-h-screen">
+<!-- Top App Bar -->
+<header class="flex justify-between items-center px-8 w-full sticky top-0 z-40 backdrop-blur-md bg-slate-50/80 dark:bg-slate-900/80 h-16">
+<div class="flex items-center">
+<h2 class="font-manrope font-bold text-xl text-blue-900 dark:text-blue-100 tracking-tight">Notifications</h2>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 hover:text-blue-700 cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="absolute -top-1 -right-1 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 hover:text-blue-700 cursor-pointer transition-colors" data-icon="help_outline">help_outline</span>
+<div class="w-8 h-8 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User Profile" data-alt="professional portrait of a medical doctor in white coat with a kind expression and neutral studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWo2OzrgyiRbGGxNQjsl0q9ZeAbwRMz9ewuaA249QMpbL86XMJWkG95VOgdXpZ1htlXLwrOoym-Af361mNF2AVdgQpk9U5N4Vo-0AS9RekJxoJRmttXXzCV2O-n_m9MProLcd3Ip2rj-NLvCbKhrLf6c_0lxCJHkG2aOca5k0LX1eEjN8VHIw20UzjuIYNgzuFzcTSyq7jeX-u9J2bGIjfwDsl9zBX-sJdes24STtDcLreH3SvzTCceB4XCNeB2PxOsO75kE92tKiX"/>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 space-y-8 flex-grow">
+<!-- Horizon Bar: Emergency Alert -->
+<div class="w-full bg-error-container p-4 flex items-center justify-between rounded-xl border-l-4 border-error shadow-sm">
+<div class="flex items-center space-x-4">
+<div class="bg-white/50 p-2 rounded-lg">
+<span class="material-symbols-outlined text-error" data-icon="warning" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div>
+<p class="font-headline font-bold text-on-error-container">Emergency Protocol Activated: North Wing Lockdown</p>
+<p class="text-sm text-on-error-container opacity-80 font-body">Security breach detected in sector 4. All medical staff report to secondary stations.</p>
+</div>
+</div>
+<div class="flex items-center space-x-4">
+<span class="text-xs font-bold uppercase tracking-widest text-error">Active Now</span>
+<button class="px-4 py-2 bg-error text-white rounded-lg text-sm font-bold shadow-sm active:scale-95 transition-all">Acknowledge</button>
+</div>
+</div>
+<!-- Dashboard Stats Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="z-10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Unread Alerts</p>
+<p class="text-3xl font-headline font-extrabold text-primary">12</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-7xl text-primary/5 group-hover:scale-110 transition-transform" data-icon="mark_email_unread">mark_email_unread</span>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="z-10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Critical Priority</p>
+<p class="text-3xl font-headline font-extrabold text-error">03</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-7xl text-error/5 group-hover:scale-110 transition-transform" data-icon="priority_high">priority_high</span>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="z-10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Daily Requests</p>
+<p class="text-3xl font-headline font-extrabold text-tertiary">48</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-7xl text-tertiary/5 group-hover:scale-110 transition-transform" data-icon="inbox">inbox</span>
+</div>
+<div class="col-span-1 bg-surface-container-lowest p-6 rounded-xl shadow-sm flex flex-col justify-between h-32 relative overflow-hidden group">
+<div class="z-10">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-1">Efficiency Rating</p>
+<p class="text-3xl font-headline font-extrabold text-on-tertiary-fixed-variant">94%</p>
+</div>
+<span class="material-symbols-outlined absolute -bottom-2 -right-2 text-7xl text-on-tertiary-fixed-variant/5 group-hover:scale-110 transition-transform" data-icon="trending_up">trending_up</span>
+</div>
+</div>
+<!-- Filter & Search Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 py-2">
+<div class="flex space-x-2 p-1 bg-surface-container-low rounded-full w-fit">
+<button class="px-5 py-1.5 rounded-full text-sm font-semibold signature-gradient text-white shadow-md">All Logs</button>
+<button class="px-5 py-1.5 rounded-full text-sm font-medium text-slate-500 hover:bg-white transition-colors">Critical</button>
+<button class="px-5 py-1.5 rounded-full text-sm font-medium text-slate-500 hover:bg-white transition-colors">Requests</button>
+<button class="px-5 py-1.5 rounded-full text-sm font-medium text-slate-500 hover:bg-white transition-colors">System</button>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-high border-none rounded-full text-sm focus:ring-2 focus:ring-primary w-64 placeholder:text-slate-500" placeholder="Search alert history..." type="text"/>
+</div>
+<button class="flex items-center space-x-2 text-slate-600 hover:text-primary transition-colors text-sm font-medium">
+<span class="material-symbols-outlined text-lg" data-icon="filter_list">filter_list</span>
+<span>Advanced Filters</span>
+</button>
+</div>
+</div>
+<!-- Notification Log (The "Clinical Horizon" Feed) -->
+<div class="space-y-4">
+<!-- Notification Entry 1: Critical -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-l-4 border-error flex items-start group hover:bg-white transition-all cursor-pointer">
+<div class="h-12 w-12 rounded-xl bg-error-container flex items-center justify-center mr-6 shrink-0">
+<span class="material-symbols-outlined text-error" data-icon="emergency_home" style="font-variation-settings: 'FILL' 1;">emergency_home</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-lg text-on-surface">Bed Capacity Critical</h3>
+<span class="text-xs font-medium text-on-surface-variant font-label">12:42 PM • Today</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed max-w-3xl mb-4">Ward C (Cardiac Care) has reached 98% capacity. Only emergency admissions are permitted for the next 4 hours. Diversion protocol initiated for non-urgent cases.</p>
+<div class="flex items-center space-x-3">
+<span class="px-3 py-1 bg-error-container/50 text-error text-[10px] font-extrabold uppercase tracking-widest rounded-full">Priority: Critical</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-extrabold uppercase tracking-widest rounded-full">Category: Capacity</span>
+<span class="flex items-center text-[10px] font-bold text-error ml-2">
+<span class="w-1.5 h-1.5 bg-error rounded-full mr-2 animate-pulse"></span>
+                                UNREAD
+                            </span>
+</div>
+</div>
+<div class="ml-4 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mark_chat_read">mark_chat_read</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete_outline">delete_outline</span>
+</button>
+</div>
+</div>
+<!-- Notification Entry 2: Request -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-l-4 border-tertiary flex items-start group hover:bg-white transition-all cursor-pointer">
+<div class="h-12 w-12 rounded-xl bg-tertiary-fixed flex items-center justify-center mr-6 shrink-0">
+<span class="material-symbols-outlined text-tertiary" data-icon="local_hospital" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-lg text-on-surface">New Hospital Request: Transfer In</h3>
+<span class="text-xs font-medium text-on-surface-variant font-label">11:15 AM • Today</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed max-w-3xl mb-4">Metropolitan General requesting transfer of Patient ID #8812 for specialized renal care. Bed assignment pending approval from Ward Manager.</p>
+<div class="flex items-center space-x-3">
+<span class="px-3 py-1 bg-tertiary-fixed/50 text-tertiary text-[10px] font-extrabold uppercase tracking-widest rounded-full">Priority: Medium</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-extrabold uppercase tracking-widest rounded-full">Category: Logistics</span>
+<span class="text-[10px] font-bold text-slate-400 ml-2">READ</span>
+</div>
+</div>
+<div class="ml-4 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete_outline">delete_outline</span>
+</button>
+</div>
+</div>
+<!-- Notification Entry 3: System -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-l-4 border-primary flex items-start group hover:bg-white transition-all cursor-pointer opacity-75">
+<div class="h-12 w-12 rounded-xl bg-primary-fixed flex items-center justify-center mr-6 shrink-0">
+<span class="material-symbols-outlined text-primary" data-icon="database" style="font-variation-settings: 'FILL' 1;">database</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-lg text-on-surface">Weekly Audit Log Compiled</h3>
+<span class="text-xs font-medium text-on-surface-variant font-label">09:00 AM • Yesterday</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed max-w-3xl mb-4">The automated system integrity audit for Oct 14–Oct 21 has been completed. No unauthorized access attempts detected. Report available in Audit Logs.</p>
+<div class="flex items-center space-x-3">
+<span class="px-3 py-1 bg-primary-fixed/50 text-primary text-[10px] font-extrabold uppercase tracking-widest rounded-full">Priority: Low</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-extrabold uppercase tracking-widest rounded-full">Category: System</span>
+<span class="text-[10px] font-bold text-slate-400 ml-2">READ</span>
+</div>
+</div>
+<div class="ml-4 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="download">download</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete_outline">delete_outline</span>
+</button>
+</div>
+</div>
+<!-- Notification Entry 4: Maintenance -->
+<div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border-l-4 border-on-secondary-container flex items-start group hover:bg-white transition-all cursor-pointer">
+<div class="h-12 w-12 rounded-xl bg-secondary-container flex items-center justify-center mr-6 shrink-0">
+<span class="material-symbols-outlined text-on-secondary-container" data-icon="settings_suggest" style="font-variation-settings: 'FILL' 1;">settings_suggest</span>
+</div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-1">
+<h3 class="font-headline font-bold text-lg text-on-surface">Scheduled Maintenance: Patient Vitals Server</h3>
+<span class="text-xs font-medium text-on-surface-variant font-label">08:30 AM • Yesterday</span>
+</div>
+<p class="text-on-surface-variant leading-relaxed max-w-3xl mb-4">Routine maintenance on the central telemetry server is scheduled for Sunday at 02:00 AM. Intermittent connectivity expected for approx. 15 minutes.</p>
+<div class="flex items-center space-x-3">
+<span class="px-3 py-1 bg-secondary-container text-on-secondary-container text-[10px] font-extrabold uppercase tracking-widest rounded-full">Priority: Low</span>
+<span class="px-3 py-1 bg-surface-container-high text-on-surface-variant text-[10px] font-extrabold uppercase tracking-widest rounded-full">Category: IT</span>
+<span class="flex items-center text-[10px] font-bold text-primary ml-2">
+<span class="w-1.5 h-1.5 bg-primary rounded-full mr-2"></span>
+                                UNREAD
+                            </span>
+</div>
+</div>
+<div class="ml-4 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="calendar_today">calendar_today</span>
+</button>
+<button class="p-2 hover:bg-surface-container-low rounded-lg text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="delete_outline">delete_outline</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Load More Section -->
+<div class="flex justify-center py-8">
+<button class="group flex items-center space-x-2 text-primary font-bold hover:scale-105 transition-transform">
+<span class="text-sm">View Older Notifications</span>
+<span class="material-symbols-outlined group-hover:translate-y-1 transition-transform" data-icon="expand_more">expand_more</span>
+</button>
+</div>
+</div>
+</main>
+<!-- FAB: Urgent Report -->
+<button class="fixed bottom-8 right-8 signature-gradient text-white w-14 h-14 rounded-full shadow-2xl flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-50 group">
+<span class="material-symbols-outlined text-2xl" data-icon="add_alert" style="font-variation-settings: 'FILL' 1;">add_alert</span>
+<span class="absolute right-full mr-4 bg-on-surface text-white text-xs py-2 px-4 rounded-lg font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-xl">Broadcast Alert</span>
+</button>
+</body></html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Staff Roster &amp; Shift Management | Clinical Horizon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@300;400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "background": "#f8f9fa",
+                      "tertiary-fixed": "#b6ebff",
+                      "surface-container-lowest": "#ffffff",
+                      "surface-bright": "#f8f9fa",
+                      "primary": "#004983",
+                      "on-surface": "#191c1d",
+                      "surface-variant": "#e1e3e4",
+                      "on-surface-variant": "#424752",
+                      "on-secondary-fixed": "#0d1d2a",
+                      "on-tertiary-container": "#9be4ff",
+                      "inverse-surface": "#2e3132",
+                      "on-tertiary-fixed-variant": "#004e60",
+                      "surface-container-high": "#e7e8e9",
+                      "tertiary-fixed-dim": "#57d5fc",
+                      "on-primary-container": "#c5dbff",
+                      "error-container": "#ffdad6",
+                      "on-secondary-container": "#576675",
+                      "on-primary-fixed": "#001c38",
+                      "on-secondary": "#ffffff",
+                      "on-primary-fixed-variant": "#004882",
+                      "secondary-fixed-dim": "#b9c8da",
+                      "secondary-container": "#d4e4f6",
+                      "surface-container": "#edeeef",
+                      "primary-fixed-dim": "#a3c9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "on-secondary-fixed-variant": "#394857",
+                      "primary-fixed": "#d3e4ff",
+                      "surface-container-highest": "#e1e3e4",
+                      "tertiary-container": "#006880",
+                      "surface-tint": "#27609d",
+                      "outline-variant": "#c2c6d4",
+                      "outline": "#727783",
+                      "on-error-container": "#93000a",
+                      "inverse-on-surface": "#f0f1f2",
+                      "tertiary": "#004e61",
+                      "primary-container": "#28619e",
+                      "secondary": "#51606f",
+                      "on-background": "#191c1d",
+                      "error": "#ba1a1a",
+                      "surface-container-low": "#f3f4f5",
+                      "on-error": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-tertiary-fixed": "#001f28",
+                      "secondary-fixed": "#d4e4f6",
+                      "inverse-primary": "#a3c9ff",
+                      "surface": "#f8f9fa"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-line { border: none !important; }
+        .tonal-shift { transition: background-color 0.3s ease; }
+    </style>
+</head>
+<body class="bg-background font-body text-on-surface antialiased">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-900 flex flex-col py-6 px-4 z-50">
+<div class="mb-10 px-2">
+<h1 class="font-manrope font-bold text-xl text-blue-900 dark:text-blue-100">Clinical Horizon</h1>
+<p class="text-xs font-manrope font-medium text-slate-500 uppercase tracking-widest mt-1">Ward Management</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-manrope text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="bed">bed</span>
+<span class="font-manrope text-sm font-medium">Bed Status</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-blue-700 dark:text-blue-400 font-bold border-r-4 border-blue-700 bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="font-manrope text-sm font-medium">Staffing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="font-manrope text-sm font-medium">Emergency</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-manrope text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-manrope text-sm font-medium">Support</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-colors duration-200 hover:bg-white/50" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-manrope text-sm font-medium">Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen relative bg-surface">
+<!-- TopNavBar (Shared Component) -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md flex justify-between items-center px-8 z-40 shadow-sm shadow-blue-900/5 no-line">
+<div class="flex items-center gap-4">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search roster..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full p-2 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full p-2 transition-all duration-300">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings_suggest">settings_suggest</span>
+</button>
+</div>
+<div class="flex items-center gap-3 border-l border-surface-variant pl-6">
+<div class="text-right">
+<p class="text-xs font-bold font-headline text-primary">Dr. Elena Vance</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-tighter">Chief Medical Officer</p>
+</div>
+<img alt="Chief Medical Officer" class="w-10 h-10 rounded-full object-cover" data-alt="professional portrait of a female doctor in her 40s wearing a white clinical coat with a soft bokeh hospital background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-c4wnD74ZtcI4_mlphNG9W_v_r8dffkjjMpG94aGImKX6oLWEHobnI0oKR7vQcT_UbvcDcdncKZ3sfcQ_UUvEQncKQT_v43_Aaq4_ZOs4u5aQxhpv0D76JN4tX_03NSH6lVnC0IcK00ZvarJ3BXf23583SQU4jp-mq8JP_aaGT0Rf8oJHYj4R-zxw2rCpt0TIJ1SPPwtqgnzV-ZV6YA0OtonlRjruGwyagZUXbPocX5znzBNiZN7cJAWKe90rst5I3VD38inmxu3p"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="pt-24 px-8 pb-12 space-y-8">
+<!-- Header & Action Row -->
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline font-extrabold text-3xl text-primary tracking-tight">Staff Roster</h2>
+<p class="text-on-surface-variant mt-1 font-medium">Managing ICU Ward - North Wing - Oct 24, 2023</p>
+</div>
+<button class="bg-gradient-to-br from-primary to-primary-container text-white px-6 py-3 rounded-xl font-headline font-bold flex items-center gap-2 shadow-lg shadow-primary/20 scale-100 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-xl" data-icon="add" style="font-variation-settings: 'FILL' 0;">person_add</span>
+                    Assign Shift
+                </button>
+</div>
+<!-- Ratios & Metrics Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-low rounded-xl p-6 transition-all">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Staff : Bed Ratio</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-4xl font-extrabold text-primary">1 : 4.2</span>
+<span class="material-symbols-outlined text-tertiary" data-icon="trending_up">trending_up</span>
+</div>
+<p class="text-xs mt-2 text-tertiary-container bg-tertiary-fixed/30 inline-block px-2 py-0.5 rounded">Optimal: 1:4.0</p>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Occupancy Rate</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-4xl font-extrabold text-primary">88%</span>
+</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full mt-4 overflow-hidden">
+<div class="h-full bg-primary w-[88%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"></div>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-xl p-6">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Active Doctors</p>
+<div class="flex items-baseline gap-2">
+<span class="font-headline text-4xl font-extrabold text-on-surface">12</span>
+<span class="text-on-surface-variant text-sm font-medium">/ 14 scheduled</span>
+</div>
+<div class="flex -space-x-2 mt-4">
+<img alt="staff" class="w-8 h-8 rounded-full border-2 border-surface-container-low" data-alt="headshot of doctor male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACnTnT9zdWP0m3-JZ-fLYcP9H98jEr4uCSWOGjrqQNf-zOT6DPhGYG3IX3Rt_3WWCc6tBvVKzH0ZOKxstmKeAR002dzuPGNklChQX9_L9PXexJZGDCslDo161nMMNLHgkI6XFJPFp1kEHBqgBcI2zCu9ll1yUuCB1Htl7cyGiP6eJzL-IQ5R2vL7Kn9NCdcrill58DPGZyI0tJbB3zgGI9W2nG_6pw_3bQvlFlsmPQfOL9ycXyFVxCRcUoU8bhhkBXu29egJw0-WiY"/>
+<img alt="staff" class="w-8 h-8 rounded-full border-2 border-surface-container-low" data-alt="headshot of doctor female" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADf0gnBufr1R51tuMFOYU2bA2FgOuuB8_AQQepbEvofe4uYxKsxP1g_T2AIMbxKRut6eWFtwczRwiK2fTDecxA1dN7brZtrXcWY3ONO0SmQ9D9nQH5oCVkT2fvUAocTJegWoIXED9Z86nlXlZDBJl8SSXkljCkDR_ZzAmqZTav2FaTu9l6rFdpwm7e0g9BryQEqRG36mbrxkH1zgojKUoD-4_EIIE468CS4QFAOWdCyDqu_ZtYQO9Bg0pyN7yOgxQfHxEVX30XyIZh"/>
+<img alt="staff" class="w-8 h-8 rounded-full border-2 border-surface-container-low" data-alt="headshot of doctor male" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnGJOjnaTVgsapi5krKuLSroBlftDFKclaCL1J-rENYIypF_BejCaDJrwE6apuaeOSyecfPpyagf0_NHOJNjQHX7H0Mt6oQaWh3nBqkhL_8uW4wVLbKWzwdwSngPYwqjurP_eK3J_A2D9q6QhObTOTvZvAsHyZJVrjFNa5g5M1yiszJKpOi2oHZ-HdpQh70L9aSEPB2_qJCii9cuEWTiHYkQMVP_cecssw3p2QV-wnRNgm1vxQVcM2QjXwTc8t0r36nNRfrvIbEWT9"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-low bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+9</div>
+</div>
+</div>
+<div class="bg-error-container rounded-xl p-6">
+<p class="text-xs font-bold text-on-error-container uppercase tracking-widest mb-4">Critical Shortage</p>
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+<span class="font-headline text-lg font-bold text-on-error-container leading-tight">Night Shift (22:00) 2 Nurses Required</span>
+</div>
+</div>
+</div>
+<!-- Timeline Roster View -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm">
+<div class="p-6 bg-surface-container flex justify-between items-center">
+<div class="flex items-center gap-8">
+<h3 class="font-headline font-bold text-lg">Shift Timeline</h3>
+<div class="flex bg-white rounded-full p-1 border border-surface-variant">
+<button class="px-4 py-1 text-xs font-bold rounded-full bg-primary text-white">Daily</button>
+<button class="px-4 py-1 text-xs font-bold rounded-full text-on-surface-variant hover:bg-surface">Weekly</button>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-tertiary"></div>
+<span class="text-xs font-medium text-on-surface-variant">Attending</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-medium text-on-surface-variant">Nursing</span>
+</div>
+</div>
+</div>
+<!-- Timeline Grid -->
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="w-64 p-4 text-left text-xs font-bold text-on-surface-variant uppercase tracking-widest border-r border-surface-variant">Staff Member</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">08:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">10:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">12:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">14:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">16:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">18:00</th>
+<th class="p-2 text-center text-[10px] font-bold text-on-surface-variant min-w-[80px]">20:00</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-variant/30">
+<!-- Staff Row 1 -->
+<tr>
+<td class="p-4 border-r border-surface-variant">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="professional medical staff portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByWSxMquNqEI7j8PygjUYdidF9hJKqc6zbx-uMRp7yCyhjBfq0zCfv3kD5E8iT8yDXRhX8FvV2JmUtl0_yEKW2WlRRmd9JXDwFuGkvSaDcGqXqwNI7g5z95HKkbNICZN_Awcn-N1EuetZQsaFUnGHar20fdXMCl8Yuynic6yyXXLYgvyMjMC4jkQlFnGULrhsiV3kqiLQuWmeHjENeumLtrpkpry86bsjhqOvrUE6JxyK2UsPuMsbzeQfi7ADmS_TMXJv916a75kTK"/>
+<div>
+<p class="text-sm font-bold text-primary">Dr. Julian Amar</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Head Resident</p>
+</div>
+</div>
+</td>
+<td class="p-2 relative" colspan="4">
+<div class="h-8 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl flex items-center px-3 gap-2 border border-tertiary-fixed-dim shadow-sm">
+<span class="text-[10px] font-bold uppercase">Main Shift</span>
+<span class="text-[10px] opacity-60">Surgery 4</span>
+</div>
+</td>
+<td class="p-2" colspan="3">
+<div class="h-8 bg-surface-container-high rounded-xl border border-dashed border-outline-variant/50"></div>
+</td>
+</tr>
+<!-- Staff Row 2 -->
+<tr>
+<td class="p-4 border-r border-surface-variant">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="professional nurse portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp7GBvWMXCd_fjHL_vKQhFG5q3wP679TGbMMGMtNmOF0x0s_99RA3BnVX8qEfaEfVhxeM2H3PTQshfl2diS9VXHwoOPB1n6t1BkcqIJ1NT3RdmeKxJsAuUFg5O5cbKiMuRfS-ZrhpIHnlnURLW7sYOB8Oap6yf7vVZAyYp2mzx-xV4yaKzNBf-If26_eDAbGsGo2PUrq9T1zjhKIL2TvMCEEliXyK2lRCoDERTyMUrcgn_Ol04wlM3qc0FIG9VWmimsmw29V-0dk87"/>
+<div>
+<p class="text-sm font-bold text-primary">Sarah Jenkins</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Sr. Nurse / ICU</p>
+</div>
+</div>
+</td>
+<td class="p-2"></td>
+<td class="p-2 relative" colspan="5">
+<div class="h-8 bg-secondary-container text-on-secondary-container rounded-xl flex items-center px-3 gap-2 border border-secondary-fixed-dim shadow-sm">
+<span class="text-[10px] font-bold uppercase">Critical Care</span>
+<div class="ml-auto flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error animate-pulse"></span>
+<span class="text-[10px] font-bold">On-Call</span>
+</div>
+</div>
+</td>
+<td class="p-2"></td>
+</tr>
+<!-- Staff Row 3 -->
+<tr>
+<td class="p-4 border-r border-surface-variant">
+<div class="flex items-center gap-3">
+<img class="w-8 h-8 rounded-full" data-alt="professional doctor headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2gIpygMbw50RmTNqy1qyHJXxDCVS8UYBskisC8MDlMQ3zHbYFn1gdr4Lflq89jgO27wV5gkvdgGBespTuiH9ufjFkmc1MXBBctxAZ7PF2NeFaxQNDnHdv9j3TuDGXnCZvM_jUVD1R2eeg_8mgruTcMPc4vSKyP8aCE9iQfTBZ7cvmR-1yRIPy8ESw9jAROkAfvR8JNIOCSO192EAZCH_Hm-FWUKI37HBSl933bBd9X4PHurodve1hm_67oTvwuc4x0KVOsN7B5NfM"/>
+<div>
+<p class="text-sm font-bold text-primary">Dr. Marcus Thorne</p>
+<p class="text-[10px] text-on-surface-variant font-medium">Consultant</p>
+</div>
+</div>
+</td>
+<td class="p-2" colspan="2">
+<div class="h-8 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl flex items-center px-3 gap-2 border border-tertiary-fixed-dim">
+<span class="text-[10px] font-bold uppercase">Review</span>
+</div>
+</td>
+<td class="p-2"></td>
+<td class="p-2" colspan="4">
+<div class="h-8 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-xl flex items-center px-3 gap-2 border border-tertiary-fixed-dim shadow-sm">
+<span class="text-[10px] font-bold uppercase">Emergency Lead</span>
+</div>
+</td>
+</tr>
+<!-- Staff Row 4 -->
+<tr>
+<td class="p-4 border-r border-surface-variant">
+<div class="flex items-center gap-3 opacity-50">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">person_off</span>
+</div>
+<div>
+<p class="text-sm font-bold">Linda Wu</p>
+<p class="text-[10px] font-medium">Junior Nurse</p>
+</div>
+</div>
+</td>
+<td class="p-4 bg-surface-container-low/30 italic text-xs text-on-surface-variant/60 text-center tracking-wide" colspan="7">
+                                    SICK LEAVE - UNAVAILABLE
+                                </td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Bottom Content: Detailed Ratios & Availability -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Ward Status -->
+<div class="lg:col-span-2 space-y-4">
+<h4 class="font-headline font-bold text-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">analytics</span>
+                        Capacity Analysis
+                    </h4>
+<div class="bg-surface-container-low rounded-2xl p-8 flex gap-8 items-center">
+<div class="relative w-32 h-32 flex items-center justify-center">
+<svg class="w-full h-full -rotate-90">
+<circle class="text-surface-container-highest" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-width="12"></circle>
+<circle class="text-primary" cx="64" cy="64" fill="transparent" r="58" stroke="currentColor" stroke-dasharray="364.4" stroke-dashoffset="43.7" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-headline font-extrabold text-2xl">88%</span>
+<span class="text-[8px] uppercase font-bold text-on-surface-variant">Load</span>
+</div>
+</div>
+<div class="flex-1 grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Available Beds</p>
+<p class="text-2xl font-extrabold font-headline">06</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase font-bold text-on-surface-variant tracking-wider">Patient Acuity</p>
+<div class="flex items-center gap-1">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container text-[10px] font-bold">HIGH</span>
+</div>
+</div>
+<div class="col-span-2 pt-4 border-t border-surface-variant/50">
+<p class="text-xs text-on-surface-variant leading-relaxed">
+                                    Current staffing levels are <span class="font-bold text-primary">Sub-Optimal</span> for the high patient acuity level. Consider pulling float staff for the 18:00 shift change.
+                                </p>
+</div>
+</div>
+</div>
+</div>
+<!-- Availability List -->
+<div class="space-y-4">
+<h4 class="font-headline font-bold text-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary">person_search</span>
+                        Available Float Staff
+                    </h4>
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<div class="p-4 border-b border-surface-variant/30 flex items-center justify-between">
+<span class="text-[10px] font-extrabold uppercase tracking-widest text-on-surface-variant">Qualified &amp; Ready</span>
+<span class="px-2 py-0.5 rounded bg-tertiary text-white text-[10px] font-bold">4 FOUND</span>
+</div>
+<div class="divide-y divide-surface-variant/20">
+<div class="p-4 flex items-center justify-between hover:bg-white/40 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-100 to-blue-200 flex items-center justify-center text-xs font-bold text-blue-900">RP</div>
+<div>
+<p class="text-sm font-bold">Riley Park</p>
+<p class="text-[10px] text-tertiary font-bold">Nurse (ICU Cert)</p>
+</div>
+</div>
+<button class="p-1 rounded-full text-primary hover:bg-primary-fixed">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-white/40 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-100 to-blue-200 flex items-center justify-center text-xs font-bold text-blue-900">DM</div>
+<div>
+<p class="text-sm font-bold">David Miller</p>
+<p class="text-[10px] text-tertiary font-bold">Resident</p>
+</div>
+</div>
+<button class="p-1 rounded-full text-primary hover:bg-primary-fixed">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+<div class="p-4 flex items-center justify-between hover:bg-white/40 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-100 to-blue-200 flex items-center justify-center text-xs font-bold text-blue-900">AS</div>
+<div>
+<p class="text-sm font-bold">Anita Singh</p>
+<p class="text-[10px] text-tertiary font-bold">Nurse</p>
+</div>
+</div>
+<button class="p-1 rounded-full text-primary hover:bg-primary-fixed">
+<span class="material-symbols-outlined">add_circle</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Modal Backdrop (Hidden) -->
+<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] hidden items-center justify-center p-4">
+<!-- Assign Shift Modal -->
+<div class="bg-surface rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+<div class="p-8 space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="font-headline font-extrabold text-2xl text-primary">Assign New Shift</h3>
+<p class="text-on-surface-variant text-sm mt-1">Select staff and designate ward location</p>
+</div>
+<button class="text-on-surface-variant hover:bg-surface-container rounded-full p-1 transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest ml-1">Staff Member</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 text-sm font-medium">
+<option>Select staff member...</option>
+<option>Riley Park (Nurse)</option>
+<option>David Miller (Resident)</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest ml-1">Start Time</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 text-sm font-medium" type="time"/>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest ml-1">End Time</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 text-sm font-medium" type="time"/>
+</div>
+</div>
+<div class="space-y-1">
+<label class="text-[10px] font-bold uppercase text-on-surface-variant tracking-widest ml-1">Ward Assignment</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 text-sm font-medium">
+<option>ICU - North Wing</option>
+<option>Emergency Room</option>
+<option>Surgery 4</option>
+</select>
+</div>
+</div>
+<div class="flex gap-4 pt-4">
+<button class="flex-1 py-3 font-headline font-bold text-on-surface-variant hover:bg-surface-container rounded-xl transition-colors">Cancel</button>
+<button class="flex-[2] py-3 font-headline font-bold bg-gradient-to-br from-primary to-primary-container text-white rounded-xl shadow-lg shadow-primary/20">Confirm Assignment</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

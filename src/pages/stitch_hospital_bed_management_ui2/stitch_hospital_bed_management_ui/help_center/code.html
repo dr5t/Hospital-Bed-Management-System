@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Help Center - Clinical Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "background": "#f8f9fa",
+            "inverse-primary": "#a3c9ff",
+            "inverse-surface": "#2e3132",
+            "surface": "#f8f9fa",
+            "surface-container-low": "#f3f4f5",
+            "inverse-on-surface": "#f0f1f2",
+            "secondary-container": "#d4e4f6",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed-variant": "#394857",
+            "tertiary-container": "#006880",
+            "on-primary": "#ffffff",
+            "on-secondary-container": "#576675",
+            "secondary-fixed": "#d4e4f6",
+            "tertiary": "#004e61",
+            "primary": "#004983",
+            "surface-container-highest": "#e1e3e4",
+            "surface-container-high": "#e7e8e9",
+            "on-primary-container": "#c5dbff",
+            "surface-variant": "#e1e3e4",
+            "on-tertiary-fixed-variant": "#004e60",
+            "tertiary-fixed": "#b6ebff",
+            "primary-container": "#28619e",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#424752",
+            "surface-tint": "#27609d",
+            "on-tertiary-container": "#9be4ff",
+            "on-surface": "#191c1d",
+            "primary-fixed-dim": "#a3c9ff",
+            "primary-fixed": "#d3e4ff",
+            "on-background": "#191c1d",
+            "surface-dim": "#d9dadb",
+            "surface-bright": "#f8f9fa",
+            "error": "#ba1a1a",
+            "secondary-fixed-dim": "#b9c8da",
+            "on-primary-fixed-variant": "#004882",
+            "outline-variant": "#c2c6d4",
+            "on-primary-fixed": "#001c38",
+            "surface-container": "#edeeef",
+            "outline": "#727783",
+            "on-error-container": "#93000a",
+            "on-error": "#ffffff",
+            "error-container": "#ffdad6",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-fixed": "#001f28",
+            "on-secondary-fixed": "#0d1d2a",
+            "tertiary-fixed-dim": "#57d5fc",
+            "secondary": "#51606f"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "fontFamily": {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Inter"]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+    h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    .gradient-primary { background: linear-gradient(135deg, #004983 0%, #28619e 100%); }
+    .glass-effect { backdrop-filter: blur(20px); background-color: rgba(248, 249, 250, 0.8); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="text-on-surface">
+<!-- Side Navigation Shell -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 space-y-2 border-r-0 z-40">
+<div class="mb-10 px-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center overflow-hidden">
+<img alt="Hospital Logo" class="w-full h-full object-cover" data-alt="minimalist professional medical logo icon in white on a deep navy background for a clinical software branding" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-_deMYIWaAQcTmzbgZUFiS7SC9Eyr6QlE1PS1hHEgeFsvRhBeD8Ze3UH_fZKd0J5qpogdTq1QxtZisQOfZJkwyest0I8Y66UCpy2KJnl_cjk9Qlavki-MkrZF1g_uTFnEg5Ze01V9idY6MJwf-uWeK_wrOesvM6uFXFNFnxbvywPuVPYDN85hdF7UHFo-tmmtWuc-bFj2VXFSH2zzGkR4rSp0-gv05zLE5qoKp5MuQ6seaIgQ4hOIMo1lZnGO8s2qmY7KloxG7j-t"/>
+</div>
+<div>
+<h1 class="font-manrope font-extrabold text-blue-900 dark:text-white leading-tight">Clinical Flow</h1>
+<p class="text-[10px] uppercase tracking-wider text-slate-500 font-bold">Ward Management</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="build_circle">build_circle</span>
+<span class="font-inter text-sm font-medium">Maintenance Queue</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="notifications_active">notifications_active</span>
+<span class="font-inter text-sm font-medium">Notifications</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="history_edu">history_edu</span>
+<span class="font-inter text-sm font-medium">Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-semibold transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="help_center">help_center</span>
+<span class="font-inter text-sm font-medium">Help Center</span>
+</a>
+</nav>
+<div class="pt-6 border-t border-slate-200/50 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="settings">settings</span>
+<span class="font-inter text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined text-xl" data-icon="logout">logout</span>
+<span class="font-inter text-sm font-medium">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen bg-surface">
+<!-- Top Bar -->
+<header class="flex justify-between items-center px-8 w-full h-16 sticky top-0 z-30 glass-effect">
+<div class="flex items-center gap-2">
+<span class="text-xl font-headline font-extrabold text-blue-900 tracking-tight">Help Center</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-high border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all outline-none" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-slate-200/50 transition-colors active:scale-95 duration-150">
+<span class="material-symbols-outlined text-slate-500" data-icon="notifications">notifications</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-slate-200 ring-2 ring-white ring-offset-2 ring-offset-slate-100">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="professional portrait of a healthcare worker in scrubs smiling softly for a profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbXgunhuv9vVHdQ8S_2svJjC78ibgztzdP4gXfMec6p9FHfCWBnJfn4mWn9e2d3K9pdiLN-IJkFJmB3mRtC2H4yXYrva1lqiBs7C4FlsAxMrjdB34UE0WISp1jj0Orsx9jxVKemjy9c6MzPjYPQfISJVvjXETs792egcdt_0_zS4pVLIypwuWyNUvTUNGNuBX60LJTg2ScXIRXUiaLql3k_i-GG9pG8Jf4qrCuW9EA5LeNVX68q7Xy6ZxIHGcdK-3dbIYHumENBRkd"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="px-12 py-10 max-w-7xl mx-auto">
+<!-- Hero Section -->
+<section class="relative rounded-3xl overflow-hidden mb-16 h-[320px] flex items-center p-12 bg-primary">
+<div class="absolute inset-0 z-0 opacity-40">
+<img alt="Clinical Flow Background" class="w-full h-full object-cover" data-alt="abstract artistic visualization of clean medical equipment and blue medical light flares in a modern hospital setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZElvUls42l2xlQbSGUHHofoZtdY_UkX0lI0JddaFvTTIJ9NBAuIMeUThT7ku4Mq7HLyJbFSJDzgtcGqDpSvxyMHAwA-ePI0_q6UGw8TUmMB1eqUZWZF6fa1-aB3EA4SnyZUcjAHvG1otwZBUJU7rd9omg_ll6AnPUn6Vx4Yswn8vhCUomPEKvLBL7s2zPijOa2lFnl_YbTfffmvzTB8b40slJLU6Po-TRdH-qkxrwzA3pNKh2dfs_YR-dgRth4diMP60QAgiTm3fC"/>
+<div class="absolute inset-0 gradient-primary mix-blend-multiply"></div>
+</div>
+<div class="relative z-10 max-w-xl">
+<h2 class="text-5xl font-headline font-extrabold text-white mb-4 leading-tight">How can we assist you today?</h2>
+<p class="text-blue-100 font-body text-lg mb-8 leading-relaxed opacity-90">Access specialized protocols, ward management tools, and institutional knowledge at your fingertips.</p>
+<div class="flex gap-4">
+<button class="gradient-primary text-white px-8 py-3.5 rounded-xl font-bold font-headline shadow-lg hover:shadow-primary/40 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="support_agent">support_agent</span>
+              Contact Support
+            </button>
+<button class="bg-white/10 backdrop-blur-md text-white px-8 py-3.5 rounded-xl font-bold font-headline hover:bg-white/20 transition-all border border-white/20">
+              Browse All Topics
+            </button>
+</div>
+</div>
+</section>
+<!-- Category Bento Grid -->
+<section class="mb-20">
+<div class="flex items-end justify-between mb-8">
+<div>
+<span class="text-primary font-bold tracking-[0.2em] text-[11px] uppercase block mb-2">Knowledge Base</span>
+<h3 class="text-3xl font-headline font-bold text-on-surface">Resource Hub</h3>
+</div>
+<div class="h-0.5 flex-1 mx-8 bg-surface-container-high rounded-full"></div>
+</div>
+<div class="grid grid-cols-12 gap-6">
+<!-- Getting Started -->
+<div class="col-span-12 md:col-span-4 group cursor-pointer">
+<div class="bg-surface-container-low rounded-3xl p-8 h-full transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+<div class="w-14 h-14 bg-blue-100 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-blue-700 text-3xl" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<h4 class="text-xl font-headline font-bold mb-3 text-blue-900">Getting Started</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">New to Clinical Flow? Learn the fundamentals of hospital-wide ward orchestration.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider group-hover:gap-4 transition-all">
+                Explore Guide <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Managing Wards -->
+<div class="col-span-12 md:col-span-8 group cursor-pointer">
+<div class="relative bg-surface-container-low rounded-3xl overflow-hidden h-full min-h-[240px] flex items-center transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+<div class="p-10 w-1/2 relative z-10">
+<div class="w-14 h-14 bg-emerald-100 rounded-2xl flex items-center justify-center mb-6 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-emerald-700 text-3xl" data-icon="ward">ward</span>
+</div>
+<h4 class="text-xl font-headline font-bold mb-3 text-blue-900">Managing Wards</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Master bed assignments, staff rotations, and real-time patient status tracking systems.</p>
+<div class="flex items-center gap-2 text-primary font-bold text-xs uppercase tracking-wider group-hover:gap-4 transition-all">
+                  Open Documentation <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+<div class="absolute right-0 top-0 h-full w-1/2 opacity-20 group-hover:opacity-30 transition-opacity">
+<img alt="Hospital Ward" class="w-full h-full object-cover" data-alt="clean bright perspective of a modern hospital ward with organized workstations and clear signage" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1za6OZh6j350rFOCKxT981Dk5whFj7FDHVXXbpS9RTyw5yIeWkJToMqRTiI5S2uj5N741azZsjiMrETrmZ7gEbjNsX9vwuZEq8AyAar6ic7L5AsWnxyXnB_T6vnthXs-yh44WHxJ-BZ0rYXblZJEOQQ6umMNANMP6jzsXRfvwyJSGojjDoN8jAU--uXjqkuUeH2n1CirAFEFkCMQfNG-D6hVeMHmUia9f0Gy4Svkcg729sH7OVWjrIl_xZKieentl5C_V9rNIDzoC"/>
+</div>
+</div>
+</div>
+<!-- Emergency Protocols -->
+<div class="col-span-12 md:col-span-7 group cursor-pointer">
+<div class="bg-error-container/30 border border-transparent hover:border-error/20 rounded-3xl p-8 transition-all hover:bg-white hover:shadow-xl hover:shadow-slate-200/50">
+<div class="flex gap-8 items-start">
+<div class="w-14 h-14 bg-error-container rounded-2xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-110">
+<span class="material-symbols-outlined text-error text-3xl" data-icon="emergency">emergency</span>
+</div>
+<div>
+<h4 class="text-xl font-headline font-bold mb-3 text-blue-900">Emergency Protocols</h4>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-6">Immediate procedures for Code Blue, Rapid Response, and facility-wide critical alerts. Mandatory quarterly review required for all senior staff.</p>
+<div class="flex items-center gap-2 text-error font-bold text-xs uppercase tracking-wider group-hover:gap-4 transition-all">
+                    Access Protocols <span class="material-symbols-outlined text-sm" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Quick Actions/FAQ Mini-Bento -->
+<div class="col-span-12 md:col-span-5 grid grid-rows-2 gap-6">
+<div class="bg-tertiary-container text-white rounded-3xl p-6 flex items-center justify-between group cursor-pointer hover:shadow-lg hover:shadow-tertiary/20 transition-all">
+<div>
+<h5 class="font-headline font-bold mb-1">Institutional FAQ</h5>
+<p class="text-blue-100 text-[10px] uppercase font-bold opacity-80">142 Articles</p>
+</div>
+<span class="material-symbols-outlined text-4xl opacity-30" data-icon="quiz">quiz</span>
+</div>
+<div class="bg-surface-container-high rounded-3xl p-6 flex items-center justify-between group cursor-pointer hover:bg-white hover:shadow-lg transition-all">
+<div>
+<h5 class="font-headline font-bold text-blue-900 mb-1">Video Tutorials</h5>
+<p class="text-slate-500 text-[10px] uppercase font-bold">New Content Available</p>
+</div>
+<span class="material-symbols-outlined text-4xl text-slate-300" data-icon="play_circle">play_circle</span>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion Section -->
+<section class="max-w-4xl">
+<div class="flex items-center gap-4 mb-10">
+<h3 class="text-2xl font-headline font-bold text-on-surface">Frequently Asked Questions</h3>
+<span class="px-3 py-1 bg-surface-container-highest text-on-surface-variant text-[10px] font-bold rounded-full">MOST SEARCHED</span>
+</div>
+<div class="space-y-4">
+<!-- FAQ Item 1 -->
+<div class="bg-surface-container-lowest rounded-2xl p-1 transition-all hover:bg-white">
+<details class="group">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline font-bold text-lg text-blue-900">How do I request an emergency maintenance bypass?</span>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-2 text-on-surface-variant leading-relaxed border-t border-slate-100 mt-2">
+                Emergency maintenance bypasses can be initiated via the "Actions" menu on any ward overview screen. Select the specific bed unit, choose "Toggle Maintenance Status," and provide your administrator credentials to override the standard queue.
+              </div>
+</details>
+</div>
+<!-- FAQ Item 2 -->
+<div class="bg-surface-container-lowest rounded-2xl p-1 transition-all hover:bg-white">
+<details class="group">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline font-bold text-lg text-blue-900">Updating staff rotation schedules for night shifts?</span>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-2 text-on-surface-variant leading-relaxed border-t border-slate-100 mt-2">
+                Navigate to the "Staff Management" module in your primary dashboard. Rotation shifts can be batched 14 days in advance and require approval from the Head Nurse or Duty Administrator.
+              </div>
+</details>
+</div>
+<!-- FAQ Item 3 -->
+<div class="bg-surface-container-lowest rounded-2xl p-1 transition-all hover:bg-white">
+<details class="group">
+<summary class="flex items-center justify-between p-6 cursor-pointer list-none">
+<span class="font-headline font-bold text-lg text-blue-900">Data integrity and HIPAA compliance measures?</span>
+<span class="material-symbols-outlined text-slate-400 group-open:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</summary>
+<div class="px-6 pb-6 pt-2 text-on-surface-variant leading-relaxed border-t border-slate-100 mt-2">
+                All data in Clinical Flow is encrypted at rest and in transit using AES-256 standards. Our system undergoes monthly security audits to ensure 100% compliance with current HIPAA and regional healthcare privacy mandates.
+              </div>
+</details>
+</div>
+</div>
+</section>
+</div>
+<!-- Contact Support Floating Banner -->
+<div class="fixed bottom-10 right-10 z-50">
+<div class="bg-white/80 backdrop-blur-xl border border-slate-200/50 shadow-2xl rounded-2xl p-6 flex items-center gap-6 max-w-md">
+<div class="relative">
+<img alt="Support Specialist" class="w-12 h-12 rounded-full object-cover" data-alt="close up of a professional friendly female hospital help desk agent with a headset in a brightly lit office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA17nla5GKCcv776yE-bjjfInb9kL-MKDtxGP43bwR4Hp4fWNQ-IW5nZ_f217-EkhNIDRbgkSaMrFOrZitVt0mCpXHVC-BQkzYMdizhv7bNvLKhqDPxrvECksCR_FlikbVc2ap07Od7xmXtObC1hmI9xjBbOTPq9XU70mPTSJGG-EDb2LB-rlBtB3a1D1--OjYu23f8EI_C29J07dvODbJ7y1VlbmqKloQTqtXJ5T3Ert4OYVpJn8yrnUYQfYociohZr2RmJP5jHZmg"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 border-2 border-white rounded-full"></span>
+</div>
+<div class="flex-1">
+<p class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">Live Help Available</p>
+<p class="text-sm font-body text-blue-900 font-semibold leading-tight">Need immediate technical assistance?</p>
+</div>
+<button class="bg-primary text-white p-3 rounded-xl hover:scale-110 active:scale-95 transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</button>
+</div>
+</div>
+</main>
+</body></html>

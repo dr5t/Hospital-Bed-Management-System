@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Logs - Clinical Flow</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#f8f9fa",
+                    "inverse-primary": "#a3c9ff",
+                    "inverse-surface": "#2e3132",
+                    "surface": "#f8f9fa",
+                    "surface-container-low": "#f3f4f5",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary-container": "#d4e4f6",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed-variant": "#394857",
+                    "tertiary-container": "#006880",
+                    "on-primary": "#ffffff",
+                    "on-secondary-container": "#576675",
+                    "secondary-fixed": "#d4e4f6",
+                    "tertiary": "#004e61",
+                    "primary": "#004983",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "on-primary-container": "#c5dbff",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#004e60",
+                    "tertiary-fixed": "#b6ebff",
+                    "primary-container": "#28619e",
+                    "on-tertiary": "#ffffff",
+                    "on-surface-variant": "#424752",
+                    "surface-tint": "#27609d",
+                    "on-tertiary-container": "#9be4ff",
+                    "on-surface": "#191c1d",
+                    "primary-fixed-dim": "#a3c9ff",
+                    "primary-fixed": "#d3e4ff",
+                    "on-background": "#191c1d",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "error": "#ba1a1a",
+                    "secondary-fixed-dim": "#b9c8da",
+                    "on-primary-fixed-variant": "#004882",
+                    "outline-variant": "#c2c6d4",
+                    "on-primary-fixed": "#001c38",
+                    "surface-container": "#edeeef",
+                    "outline": "#727783",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-fixed": "#001f28",
+                    "on-secondary-fixed": "#0d1d2a",
+                    "tertiary-fixed-dim": "#57d5fc",
+                    "secondary": "#51606f"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-manrope { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen overflow-x-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-100 dark:bg-slate-950 flex flex-col py-6 px-4 space-y-2 border-r-0 z-40">
+<div class="mb-8 px-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-white overflow-hidden">
+<img alt="Hospital Logo" data-alt="Minimalist clinical hospital logo icon with a blue cross on a soft white background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZhjTEtK9DlfNu-osgBZ17a5qrmENONlNp-k3zTlkncAhm9m4O7ZF-BsGHcn9JRlicUiM4dvnahMLg6LhRDrmFuTUaFmNxcPVgYqj3wSaY_LrKPZfLBr6TaqZ0sR-7hwp3rIcbyMRg9Lawi4uufH_iHCPPrlf-h1YVGwk1i2KYS_jf9haBaKuwGahDp92Y-h7v2gYkERlOil858D5At-qMj8e4TOjoQ-FYa5b-B2GiqbSOgkGXcpjcVYafsSr1LFEcrLftdiaribAU"/>
+</div>
+<div>
+<h1 class="font-manrope font-extrabold text-blue-900 dark:text-white leading-none">Clinical Flow</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-bold mt-1">Ward Management</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 font-inter text-sm font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="build_circle">build_circle</span>
+<span>Maintenance Queue</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 font-inter text-sm font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="notifications_active">notifications_active</span>
+<span>Notifications</span>
+</a>
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-3 py-2.5 bg-white dark:bg-slate-800 text-blue-700 dark:text-blue-400 rounded-lg shadow-sm font-inter text-sm font-semibold transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+<span>Audit Logs</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 text-slate-600 dark:text-slate-400 font-inter text-sm font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-900 hover:text-blue-800 dark:hover:text-blue-200 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="help_center">help_center</span>
+<span>Help Center</span>
+</a>
+</nav>
+<div class="pt-4 mt-4 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-inter text-sm font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-900 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span>Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 font-inter text-sm font-medium rounded-lg hover:bg-slate-200 dark:hover:bg-slate-900 transition-all duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen bg-surface">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 w-full h-16 sticky top-0 z-50 backdrop-blur-md bg-slate-50/80 dark:bg-slate-900/80">
+<div class="flex items-center gap-4">
+<h2 class="font-manrope font-bold tracking-tight text-blue-900 dark:text-blue-100 text-xl">Audit Logs</h2>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="absolute inset-y-0 left-3 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-lg" data-icon="search">search</span>
+</span>
+<input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-1.5 text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search activities..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-slate-300 overflow-hidden ml-2 border border-white">
+<img alt="User Profile" data-alt="Professional headshot of a female doctor in her 40s wearing a white lab coat with a warm approachable smile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYix9gNWfRGjqWvhQwnvVHDlMhAV_bkmO639FoTRprYXqI-_xvmD_IkV6HKyfqeSc0RtVPvPH18vgvJOkg3jcBPjJhJHL_UQ0tFklxTeJ0UgIVxCYskDw93ZEovi2ct-uxVk1fsmJ_XnPKQHIIOhk-7SFBk93JdWnL8Llz_E1-WtPAJxcnZup3jsoftnClxeRI6pfJr00d4i4MqBQqxC3NW_SE-pk1UUR_3CuS-NXdQnOMFLMNm4oVWEee9WsQvPg_SsR4FY4I23PE"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Area -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Summary Horizon Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent flex flex-col justify-between h-32">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest">Total Events</span>
+<span class="text-3xl font-manrope font-bold text-primary">12,842</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent flex flex-col justify-between h-32">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest">Active Admins</span>
+<span class="text-3xl font-manrope font-bold text-primary">08</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent flex flex-col justify-between h-32">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest">Critical Alerts</span>
+<span class="text-3xl font-manrope font-bold text-error">03</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl border border-transparent flex flex-col justify-between h-32">
+<span class="text-on-surface-variant text-xs font-semibold uppercase tracking-widest">Storage Status</span>
+<div class="flex items-end gap-2">
+<span class="text-3xl font-manrope font-bold text-tertiary">92%</span>
+<span class="text-[10px] text-on-surface-variant mb-2">32.4 GB</span>
+</div>
+</div>
+</div>
+<!-- Main Audit Table Section -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden">
+<div class="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-manrope font-bold text-lg text-primary">System Activity Journal</h3>
+<p class="text-on-surface-variant text-sm">Real-time oversight of cross-platform clinical actions</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-highest px-4 py-2 rounded-xl text-sm font-medium flex items-center gap-2 hover:bg-slate-300 transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                            Filter
+                        </button>
+<button class="bg-primary text-white px-5 py-2 rounded-xl text-sm font-medium flex items-center gap-2 hover:opacity-90 shadow-lg shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                            Export CSV
+                        </button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50 text-on-surface-variant text-xs uppercase tracking-widest font-bold">
+<th class="px-6 py-4">Timestamp</th>
+<th class="px-6 py-4">User</th>
+<th class="px-6 py-4">Action Type</th>
+<th class="px-6 py-4">Entity Affected</th>
+<th class="px-6 py-4">IP Address</th>
+<th class="px-6 py-4 text-right">Details</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200/40">
+<!-- Row 1 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="text-sm font-manrope font-bold text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-on-surface-variant">09:42:15 AM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-primary text-xs font-bold">DS</div>
+<div>
+<div class="text-sm font-semibold">Dr. Smith</div>
+<div class="text-[11px] text-on-surface-variant">ID:CF-9021</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-tertiary-fixed text-on-tertiary-fixed-variant">Bed Assignment</span>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium text-primary">Patient A → Bed 101</div>
+<div class="text-[11px] text-on-surface-variant">Surgical Ward - Wing B</div>
+</td>
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">192.168.1.104</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="text-sm font-manrope font-bold text-on-surface">Oct 24, 2023</div>
+<div class="text-[11px] text-on-surface-variant">09:15:02 AM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 text-xs font-bold">AD</div>
+<div>
+<div class="text-sm font-semibold">Admin (Root)</div>
+<div class="text-[11px] text-on-surface-variant">ID:CF-0001</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-primary-fixed text-on-primary-fixed-variant">Facility Approval</span>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium text-primary">St. Jude Medical Center</div>
+<div class="text-[11px] text-on-surface-variant">Status: ACTIVE</div>
+</td>
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">10.0.42.19</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="text-sm font-manrope font-bold text-on-surface">Oct 23, 2023</div>
+<div class="text-[11px] text-on-surface-variant">11:58:44 PM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-700 text-xs font-bold">NM</div>
+<div>
+<div class="text-sm font-semibold">Nurse Miller</div>
+<div class="text-[11px] text-on-surface-variant">ID:CF-3304</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-error-container text-error">Critical Access</span>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium text-primary">Controlled Substance Cabinet</div>
+<div class="text-[11px] text-on-surface-variant">Access Log: SUCCESSFUL</div>
+</td>
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">172.16.254.1</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-lowest hover:bg-white transition-colors group">
+<td class="px-6 py-5 whitespace-nowrap">
+<div class="text-sm font-manrope font-bold text-on-surface">Oct 23, 2023</div>
+<div class="text-[11px] text-on-surface-variant">04:22:10 PM</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-primary text-xs font-bold">TW</div>
+<div>
+<div class="text-sm font-semibold">Dr. Taylor Wong</div>
+<div class="text-[11px] text-on-surface-variant">ID:CF-1288</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="px-3 py-1 rounded-full text-[10px] font-bold uppercase bg-secondary-container text-on-secondary-container">Record Update</span>
+</td>
+<td class="px-6 py-5">
+<div class="text-sm font-medium text-primary">Patient J. Doe</div>
+<div class="text-[11px] text-on-surface-variant">Diagnosis Field Modified</div>
+</td>
+<td class="px-6 py-5 font-mono text-xs text-on-surface-variant">192.168.1.55</td>
+<td class="px-6 py-5 text-right">
+<button class="text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="open_in_new">open_in_new</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 flex items-center justify-between border-t border-slate-200/40">
+<span class="text-xs text-on-surface-variant">Showing 1 to 25 of 1,284 entries</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition-colors text-slate-500">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition-colors text-xs text-slate-600">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition-colors text-xs text-slate-600">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-slate-200 transition-colors text-slate-500">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Bento Info Cards -->
+<div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-3xl text-white relative overflow-hidden shadow-2xl shadow-primary/20">
+<div class="relative z-10">
+<h4 class="font-manrope font-bold text-2xl mb-2">Automated Compliance Monitoring</h4>
+<p class="text-on-primary-container text-sm leading-relaxed max-w-md">Our system automatically scans audit logs for irregular access patterns to ensure HIPPA compliance. Any suspicious activity is flagged in real-time for security review.</p>
+<button class="mt-6 bg-white text-primary px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-slate-100 transition-colors">Review Security Policy</button>
+</div>
+<div class="absolute -right-20 -bottom-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute right-8 top-8 opacity-20">
+<span class="material-symbols-outlined text-8xl" data-icon="security" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+</div>
+<div class="bg-surface-container-high/40 p-8 rounded-3xl border border-dashed border-outline-variant flex flex-col justify-center items-center text-center">
+<div class="w-16 h-16 rounded-full bg-tertiary-fixed flex items-center justify-center text-tertiary mb-4">
+<span class="material-symbols-outlined text-3xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h4 class="font-manrope font-bold text-lg text-primary mb-1">Audit Insights</h4>
+<p class="text-on-surface-variant text-sm mb-6">Let AI summarize last week's critical system changes.</p>
+<button class="w-full py-3 bg-tertiary text-white rounded-xl font-bold text-sm hover:opacity-90 transition-opacity">Generate AI Report</button>
+</div>
+</div>
+</div>
+<!-- Sticky Bottom Alert -->
+<div class="mt-auto px-8 pb-8">
+<div class="bg-error-container border-l-4 border-error p-4 rounded-r-xl flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error" data-icon="warning">warning</span>
+<p class="text-sm font-medium text-on-error-container">Log rotation is scheduled in 2 hours. Ensure all pending exports are completed.</p>
+</div>
+<button class="text-error font-bold text-xs uppercase tracking-widest hover:underline">Dismiss</button>
+</div>
+</div>
+</main>
+</body></html>
