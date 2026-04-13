@@ -1,0 +1,202 @@
+import React from 'react';
+import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+
+const HospitalNetwork = () => {
+    return (
+        <div className="bg-surface text-on-surface min-h-screen font-body">
+            {/* TopNavBar */}
+            <nav className="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm flex justify-between items-center px-8 h-16">
+                <div className="flex items-center gap-8">
+                    <Link to="/" className="text-xl font-bold text-primary dark:text-blue-100 tracking-tighter font-headline">Clinical Horizon</Link>
+                    <div className="hidden md:flex items-center gap-6 font-manrope font-semibold tracking-tight">
+                        <Link to="/" className="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Dashboard</Link>
+                        <Link to="/hospital-network" className="text-primary dark:text-blue-300 border-b-2 border-primary dark:border-blue-300 pb-1">Hospital Network</Link>
+                        <Link to="/resources" className="text-slate-500 dark:text-slate-400 hover:text-primary transition-colors">Resources</Link>
+                    </div>
+                </div>
+                <div className="flex items-center gap-4">
+                    <button className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors active:scale-90">
+                        <span className="material-symbols-outlined">notifications</span>
+                    </button>
+                    <button className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors active:scale-90">
+                        <span className="material-symbols-outlined">settings</span>
+                    </button>
+                    <div className="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-primary/20">
+                        <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0XB_KeGmvxehVJIw5ikupbNfYooO0BL73n32N94pBZRPUxTYSsXv0ZFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA"/>
+                    </div>
+                </div>
+            </nav>
+
+            <div className="pt-20 px-8 pb-12 max-w-[1440px] mx-auto text-left">
+                {/* Header Section */}
+                <header className="mb-12">
+                    <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                        <div>
+                            <h1 className="text-4xl md:text-5xl font-extrabold font-headline tracking-tight text-primary mb-2">Hospital Network</h1>
+                            <p className="text-on-surface-variant max-w-xl">Real-time capacity tracking and facility analytics across the Clinical Horizon ecosystem.</p>
+                        </div>
+                        <div className="flex gap-3">
+                            <div className="bg-surface-container-low px-6 py-3 rounded-xl flex flex-col">
+                                <span className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Network Capacity</span>
+                                <span className="text-2xl font-black font-headline text-on-surface">84.2%</span>
+                            </div>
+                            <div className="bg-surface-container-low px-6 py-3 rounded-xl flex flex-col">
+                                <span className="text-[10px] font-black uppercase tracking-widest text-on-surface-variant">Active Facilities</span>
+                                <span className="text-2xl font-black font-headline text-on-surface">12</span>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                {/* Bento Grid Layout */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                    {/* Map Card */}
+                    <div className="lg:col-span-8 bg-surface-container-lowest rounded-[2.5rem] overflow-hidden relative shadow-xl shadow-blue-900/5 h-[450px] border border-white/60">
+                        <div className="absolute top-8 left-8 z-10">
+                            <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-lg border border-white/40">
+                                <h3 className="font-headline font-black text-lg mb-1">Regional Distribution</h3>
+                                <div className="flex items-center gap-4 text-[10px] font-black text-on-surface-variant uppercase tracking-widest">
+                                    <div className="flex items-center gap-1.5">
+                                        <span className="w-2 h-2 rounded-full bg-primary animate-pulse"></span> High Density
+                                    </div>
+                                    <div className="flex items-center gap-1.5">
+                                        <span className="w-2 h-2 rounded-full bg-tertiary"></span> Emerging Ward
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div className="w-full h-full bg-slate-100 flex items-center justify-center relative">
+                            <img 
+                                className="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" 
+                                alt="Network Map" 
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxrh0Q2Br7F7tCd1INnPzpX8bmvb--j-uboD9tauq_T3YbgnmK-wjQ9usbNt7Qtk8zr4IGbkg1USmPidO_xTN_h_JTMwQvPOpEhm1qc0mv0KEPyFr_wPyqrkLA1gTr5Oq-sEUOd7uaErJwJPwfDEFlFlKMwPDWLnICWTfQs4LnrpXgDbYhg5l9H2l8NT0CzsVhisXqltESPNDXJrsBtT-LjIdX2ul0b-eyB9oJplY4fedh2huLb7Yge8Yem_EkpD_f79s6cJMuuLPM"
+                            />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <motion.div 
+                                    animate={{ scale: [1, 1.5, 1] }} 
+                                    transition={{ repeat: Infinity, duration: 3 }}
+                                    className="relative"
+                                >
+                                    <div className="h-6 w-6 bg-primary rounded-full border-[4px] border-white shadow-2xl relative z-10"></div>
+                                    <div className="absolute inset-0 bg-primary/30 rounded-full animate-ping"></div>
+                                </motion.div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Transfer pulse card */}
+                    <div className="lg:col-span-4 flex flex-col gap-8">
+                        <div className="bg-primary p-10 rounded-[2.5rem] text-white flex-grow relative overflow-hidden group">
+                            <div className="absolute -right-16 -bottom-16 opacity-10 group-hover:scale-110 transition-transform duration-700">
+                                <span className="material-symbols-outlined text-[240px]">sync_alt</span>
+                            </div>
+                            <div className="relative z-10 h-full flex flex-col">
+                                <span className="text-[10px] uppercase tracking-[0.3em] font-black text-white/60 mb-4">Inter-Facility Flows</span>
+                                <h2 className="text-4xl font-headline font-black mb-8 leading-tight">Transfer <br/>Pulse</h2>
+                                <div className="mt-auto space-y-6">
+                                    <div className="flex justify-between items-center px-1">
+                                        <span className="text-xs font-bold opacity-80 uppercase tracking-widest">Active Transfers</span>
+                                        <span className="text-3xl font-black font-headline">24</span>
+                                    </div>
+                                    <div className="w-full bg-white/20 h-2.5 rounded-full overflow-hidden shadow-inner font-black">
+                                        <motion.div 
+                                            initial={{ width: '0%' }}
+                                            animate={{ width: '65%' }}
+                                            transition={{ duration: 1.5 }}
+                                            className="bg-white h-full relative"
+                                        >
+                                            <div className="absolute inset-0 bg-white/20 blur shadow-sm"></div>
+                                        </motion.div>
+                                    </div>
+                                    <p className="text-[10px] font-bold opacity-70 uppercase tracking-widest leading-relaxed">12% increase in trauma redirections since last shift (08:00).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    {/* Facility Directory */}
+                    <div className="lg:col-span-12">
+                        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4">
+                            <h2 className="text-2xl font-black font-headline text-on-surface uppercase tracking-tight">Facility Directory</h2>
+                            <div className="flex items-center gap-4 flex-wrap">
+                                <div className="relative group">
+                                    <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+                                    <input className="bg-surface-container-high border-none rounded-full pl-12 pr-6 py-4 text-xs font-black uppercase tracking-widest focus:ring-2 focus:ring-primary/20 w-80 shadow-sm transition-all" placeholder="Search facilities..." type="text"/>
+                                </div>
+                                <button className="btn-neon-flow bg-surface-container-low px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-3 border border-outline-variant/10 shadow-sm">
+                                    <span className="material-symbols-outlined text-sm">filter_list</span> 
+                                    Filter Network
+                                </button>
+                            </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+                            {[
+                                { name: 'St. Jude Medical Center', type: 'Primary Level 1 Trauma', load: 94, beds: '128 / 136', dist: '12.4 miles • North District', tags: ['Cardiology', 'Neurology'], color: 'error' },
+                                { name: "Children's Horizon Care", type: 'Specialty Pediatric', load: 62, beds: '54 / 88', dist: '4.2 miles • City Center', tags: ['Pediatrics', 'NICU'], color: 'tertiary', border: true },
+                                { name: 'Eastwood General Hospital', type: 'General Community', load: 81, beds: '97 / 120', dist: '22.1 miles • East Corridor', tags: ['Geriatrics', 'Rehab'], color: 'primary' },
+                                { name: 'Lakeside Recovery Center', type: 'Post-Acute Care', load: 45, beds: '18 / 40', dist: '31.8 miles • Lake Region', tags: ['Physical Therapy'], color: 'primary' },
+                            ].map((hospital, i) => (
+                                <motion.div 
+                                    key={i}
+                                    initial={{ opacity: 0, y: 20 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ delay: i * 0.1 }}
+                                    className={`bg-white rounded-[2.5rem] p-10 group hover:shadow-2xl hover:shadow-primary/5 transition-all duration-500 border border-white/60 relative overflow-hidden ${hospital.border ? 'border-l-[12px] border-l-tertiary' : ''}`}
+                                >
+                                    <div className="flex justify-between items-start mb-10">
+                                        <div>
+                                            <span className="text-[10px] font-black text-on-surface-variant/40 tracking-[0.2em] mb-1 block uppercase">{hospital.type}</span>
+                                            <h3 className="text-xl font-black font-headline group-hover:text-primary transition-colors leading-tight">{hospital.name}</h3>
+                                        </div>
+                                        <div className={`bg-${hospital.color}-container text-${hospital.color} text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter border border-${hospital.color}/10`}>
+                                            {hospital.load > 90 ? 'REACHING CAPACITY' : hospital.load > 80 ? 'HIGH LOAD' : 'OPTIMAL LOAD'}
+                                        </div>
+                                    </div>
+                                    <div className="flex items-end justify-between mb-10">
+                                        <div className="flex flex-col">
+                                            <span className="text-5xl font-black font-headline tracking-tighter text-on-surface leading-none">{hospital.load}%</span>
+                                            <span className="text-[10px] font-black text-on-surface-variant/40 mt-3 uppercase tracking-widest">Census Utilization</span>
+                                        </div>
+                                        <div className="text-right">
+                                            <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest opacity-40">Ward Inventory</p>
+                                            <p className="text-lg font-black font-headline text-on-surface">{hospital.beds} Beds</p>
+                                        </div>
+                                    </div>
+                                    <div className="space-y-6">
+                                        <div className="flex flex-wrap gap-2">
+                                            {hospital.tags.map((tag, j) => (
+                                                <span key={j} className="text-[10px] font-black px-4 py-2 bg-surface-container-high rounded-full uppercase tracking-widest text-primary/70">{tag}</span>
+                                            ))}
+                                        </div>
+                                        <div className="flex items-center gap-3 text-[10px] font-black text-on-surface-variant uppercase tracking-widest opacity-60">
+                                            <span className="material-symbols-outlined text-lg">location_on</span>
+                                            {hospital.dist}
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            ))}
+
+                            <div className="bg-primary/5 rounded-[2.5rem] border-4 border-dashed border-primary/20 p-10 flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-primary/10 transition-all duration-500">
+                                <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform group-hover:rotate-12">
+                                    <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>add_business</span>
+                                </div>
+                                <h3 className="font-black font-headline text-xl text-primary mb-3 uppercase tracking-tight">Onboard Facility</h3>
+                                <p className="text-[10px] font-bold text-on-surface-variant/60 px-6 uppercase tracking-widest leading-loose">Add specialized clinics or private hospitals to the Clinical Horizon monitoring grid.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Redirection FAB */}
+            <button className="btn-neon-flow fixed bottom-10 right-10 horizon-gradient text-white px-8 py-5 rounded-[2rem] shadow-2xl flex items-center gap-4 z-50">
+                <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_share</span>
+                <span className="font-black text-xs uppercase tracking-[0.2em]">Initiate Redirection</span>
+            </button>
+        </div>
+    );
+};
+
+export default HospitalNetwork;
