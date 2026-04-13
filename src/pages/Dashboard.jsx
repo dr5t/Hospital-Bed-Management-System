@@ -34,17 +34,17 @@ const Dashboard = () => {
           </div>
 
           <div className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left transition-all hover:scale-[1.02] cursor-pointer">
-            <div className="flex justify-between items-start mb-6">
-              <span className="p-3 bg-error-container text-on-error-container rounded-2xl shadow-sm">
-                <span className="material-symbols-outlined text-xl">person</span>
-              </span>
+            <div className="flex justify-between items-start">
+              <button className="btn-neon-flow w-20 bg-surface-container-low/50 rounded-[2rem] flex items-center justify-center border border-white/40 shadow-inner group">
+                <span className="material-symbols-outlined text-on-surface-variant text-2xl group-hover:rotate-90 transition-transform">tune</span>
+              </button>
               <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] opacity-60">Occupied</span>
             </div>
             <div className="text-5xl font-black text-error mb-1 font-headline tracking-tighter">412</div>
-            <div className="flex items-center gap-1.5 text-xs font-black text-error uppercase tracking-wider">
-              <span className="material-symbols-outlined text-sm">trending_up</span>
-              <span>82.4% Census</span>
-            </div>
+            <button className="btn-neon-flow bg-primary text-white px-10 py-4 rounded-[1.75rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 flex items-center gap-3">
+              <span>Locate Units</span>
+              <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>near_me</span>
+            </button>
           </div>
 
           <div className="bg-white p-7 rounded-[2rem] shadow-2xl shadow-tertiary/10 border-b-4 border-tertiary text-left transition-all hover:scale-[1.02] cursor-pointer relative overflow-hidden group">
@@ -76,7 +76,7 @@ const Dashboard = () => {
           <div className="lg:col-span-2 bg-white/70 backdrop-blur-md p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 text-left">
             <div className="flex justify-between items-center mb-10">
               <h2 className="text-2xl font-black tracking-tight font-headline text-primary">Ward Occupancy Breakdown</h2>
-              <button className="text-primary text-xs font-black uppercase tracking-widest hover:underline decoration-primary/20">View All Wards</button>
+              <button className="btn-neon-flow p-3 rounded-xl text-primary text-[10px] font-black uppercase tracking-widest bg-surface-container-low">View All Wards</button>
             </div>
             <div className="space-y-10">
               {[
@@ -86,6 +86,13 @@ const Dashboard = () => {
                 { name: 'Pediatrics', occupied: 15, total: 35, color: 'bg-tertiary' },
               ].map((ward, i) => (
                 <div key={i} className="space-y-3">
+                  <button 
+                      onClick={() => window.history.back()}
+                      className="btn-neon-flow p-4 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-3 mx-auto"
+                  >
+                      <span className="material-symbols-outlined text-sm">arrow_back</span>
+                      Return to Institutional Hub
+                  </button>
                   <div className="flex justify-between items-end text-sm mb-1 px-1">
                     <span className="font-black text-on-surface flex items-center gap-2">
                        <span className={`w-2 h-2 rounded-full ${ward.color}`}></span>
@@ -174,9 +181,12 @@ const Dashboard = () => {
                       <td className="px-8 py-6 text-on-surface-variant font-bold text-xs">{row.ward}</td>
                       <td className="px-8 py-6 text-outline font-bold text-[11px]">{row.time}</td>
                       <td className="px-8 py-6">
-                        <span className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-transparent ${row.color}`}>
-                          {row.status}
-                        </span>
+                        <button 
+                            type="submit"
+                            className="btn-neon-flow w-full h-16 horizon-gradient text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-2xl shadow-primary/30 mt-4"
+                        >
+                            Submit Recovery Request
+                        </button>
                       </td>
                     </tr>
                   ))}
@@ -219,9 +229,13 @@ const Dashboard = () => {
                       <td className="px-8 py-6 text-on-surface-variant font-bold text-xs">{row.ward}</td>
                       <td className="px-8 py-6 text-outline font-bold text-[11px]">{row.eta}</td>
                       <td className="px-8 py-6">
-                        <span className={`px-3 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-transparent ${row.color}`}>
-                          {row.task}
-                        </span>
+                        <button 
+                            onClick={() => window.print()}
+                            className="btn-neon-flow px-10 py-4 bg-surface-container-high rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm flex items-center gap-3"
+                        >
+                            <span className="material-symbols-outlined text-lg">print</span>
+                            Print Digital Policy
+                        </button>
                       </td>
                     </tr>
                   ))}
