@@ -76,7 +76,7 @@ const PrivacyTerms = () => {
                         </div>
                         <button 
                             onClick={() => window.print()}
-                            className="px-10 py-4 bg-surface-container-high rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-primary hover:bg-primary hover:text-white transition-all shadow-sm flex items-center gap-3 active:scale-95"
+                            className="btn-neon-flow px-10 py-4 bg-surface-container-high rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm flex items-center gap-3"
                         >
                             <span className="material-symbols-outlined text-lg">print</span>
                             Print Digital Policy
@@ -88,7 +88,7 @@ const PrivacyTerms = () => {
                 <div className="mt-16 text-center">
                     <button 
                         onClick={() => window.history.back()}
-                        className="text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] hover:text-primary transition-colors flex items-center gap-3 mx-auto"
+                        className="btn-neon-flow p-4 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-3 mx-auto"
                     >
                         <span className="material-symbols-outlined text-sm">arrow_back</span>
                         Return to Institutional Hub
