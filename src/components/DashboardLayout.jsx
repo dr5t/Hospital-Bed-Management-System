@@ -111,10 +111,10 @@ const DashboardLayout = ({ children }) => {
       <aside className={`bg-[#f3f4f5] dark:bg-slate-900 border-r border-outline-variant/10 h-screen w-64 fixed left-0 top-0 pt-0 flex flex-col transition-all duration-300 z-[60] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-8 pb-4">
             <div className="flex items-center gap-3 mb-2">
-                <div className="w-8 h-8 bg-[#004983] rounded-lg flex items-center justify-center">
+                <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center animate-neon-pulse shadow-lg shadow-primary/20">
                     <span className="material-symbols-outlined text-white text-sm" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
                 </div>
-                <span className="font-bold text-lg text-[#004983] dark:text-blue-300 truncate tracking-tight">Clinical Horizon</span>
+                <span className="font-black text-xl text-gradient text-neon truncate tracking-tighter">Clinical Horizon</span>
             </div>
             <p className="text-[10px] text-slate-500 font-bold uppercase tracking-widest px-1">
                 {user?.role === 'hospital_admin' ? 'Facility Command' : 'System Hub'}
@@ -163,7 +163,7 @@ const DashboardLayout = ({ children }) => {
       {/* Main Content Canvas */}
       <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${isSidebarOpen ? 'md:ml-64' : 'ml-0'}`}>
         {/* TopNavBar */}
-        <header className="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-outline-variant/10 shadow-sm shadow-blue-900/5">
+        <header className="nav-gradient-animate backdrop-blur-md sticky top-0 z-50 neon-border animate-neon-pulse shadow-sm">
           <div className="flex justify-between items-center px-8 py-4 w-full">
             <div className="flex items-center gap-4">
               <button 
