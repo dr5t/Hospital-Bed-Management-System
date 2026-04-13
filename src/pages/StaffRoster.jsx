@@ -60,7 +60,7 @@ const StaffRoster = () => {
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
                     <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Managing ICU Ward - North Wing - Oct 24, 2023</p>
                 </div>
-                <button className="horizon-gradient text-white px-8 py-3.5 rounded-2xl font-manrope font-black flex items-center gap-2 shadow-xl shadow-primary/20 scale-100 hover:scale-[1.02] transition-transform active:scale-95">
+                <button className="px-8 py-3.5 btn-neon-flow horizon-gradient text-white rounded-2xl">
                     <span className="material-symbols-outlined text-xl">person_add</span>
                     Assign Shift
                 </button>
@@ -115,8 +115,8 @@ const StaffRoster = () => {
                     <div className="flex items-center gap-8">
                         <h3 className="font-manrope font-black text-lg tracking-tight">Shift Timeline</h3>
                         <div className="flex bg-white dark:bg-slate-800 rounded-full p-1 border border-outline-variant/10 shadow-sm">
-                            <button className="px-5 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-full bg-primary text-white shadow-lg shadow-primary/20 transition-all">Daily</button>
-                            <button className="px-5 py-1.5 text-[10px] font-black uppercase tracking-wider rounded-full text-on-surface-variant hover:bg-surface transition-all">Weekly</button>
+                            <button className="px-5 py-1.5 text-[10px] rounded-full btn-neon-flow bg-primary text-white shadow-lg shadow-primary/20 transition-all">Daily</button>
+                            <button className="px-5 py-1.5 text-[10px] rounded-full btn-neon-flow text-on-surface-variant transition-all">Weekly</button>
                         </div>
                     </div>
                     <div className="flex gap-6">
@@ -261,14 +261,14 @@ const StaffRoster = () => {
                                             <p className="text-[9px] text-tertiary font-black uppercase tracking-widest opacity-80">{staff.role}</p>
                                         </div>
                                     </div>
-                                    <button className="w-10 h-10 rounded-xl text-primary hover:bg-primary/10 transition-all active:scale-90 flex items-center justify-center">
-                                        <span className="material-symbols-outlined text-2xl">add_circle</span>
-                                    </button>
+                                     <button className="w-10 h-10 btn-neon-flow text-primary bg-surface-container-low rounded-xl">
+                                         <span className="material-symbols-outlined text-2xl">add_circle</span>
+                                     </button>
                                 </div>
                             ))}
                         </div>
                         <div className="p-4 bg-surface-container-low text-center">
-                            <button className="text-[10px] font-black text-primary uppercase tracking-[0.2em] hover:underline">View All Float Pool</button>
+                             <button className="w-full text-[10px] btn-neon-flow text-primary bg-white py-2">View All Float Pool</button>
                         </div>
                     </div>
                 </div>
