@@ -42,10 +42,10 @@ const NotificationItem = ({ priority, category, title, timestamp, message, icon,
             </div>
         </div>
         <div className="ml-4 flex flex-col space-y-2 opacity-0 group-hover:opacity-100 transition-opacity">
-            <button className="p-2 hover:bg-surface-container-low rounded-xl text-slate-400 hover:text-primary transition-colors active:scale-90">
+            <button className="p-2 btn-neon-flow rounded-xl text-slate-400">
                 <span className="material-symbols-outlined text-xl">{read ? 'visibility' : 'mark_chat_read'}</span>
             </button>
-            <button className="p-2 hover:bg-surface-container-low rounded-xl text-slate-400 hover:text-error transition-colors active:scale-90">
+            <button className="p-2 btn-neon-flow rounded-xl text-slate-400">
                 <span className="material-symbols-outlined text-xl">delete_outline</span>
             </button>
         </div>
@@ -75,7 +75,7 @@ const NotificationCenter = () => {
                         <span className="w-1.5 h-1.5 bg-error rounded-full mr-2 animate-ping"></span>
                         Active Now
                     </span>
-                    <button className="px-8 py-3 bg-error text-white rounded-xl text-xs font-black uppercase tracking-widest shadow-xl shadow-error/20 hover:scale-105 active:scale-95 transition-all">Acknowledge</button>
+                    <button className="px-8 py-3 bg-error text-white rounded-xl btn-neon-flow text-xs">Acknowledge</button>
                 </div>
             </motion.div>
 
@@ -89,18 +89,18 @@ const NotificationCenter = () => {
 
             {/* Filter & Search Row */}
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-2">
-                <div className="flex space-x-2 p-1.5 bg-surface-container-low rounded-2xl w-fit shadow-inner">
-                    <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest horizon-gradient text-white shadow-lg shadow-primary/20">All Logs</button>
-                    <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:bg-white hover:text-primary transition-all">Critical</button>
-                    <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:bg-white hover:text-primary transition-all">Requests</button>
-                    <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:bg-white hover:text-primary transition-all">System</button>
+                <div className="flex space-x-2 p-1.5 bg-surface-container-low rounded-2xl w-fit shadow-inner border border-outline-variant/10">
+                    <button className="px-6 py-2 rounded-xl btn-neon-flow horizon-gradient text-white shadow-lg shadow-primary/20 text-[10px]">All Logs</button>
+                    <button className="px-6 py-2 rounded-xl btn-neon-flow text-slate-500 text-[10px]">Critical</button>
+                    <button className="px-6 py-2 rounded-xl btn-neon-flow text-slate-500 text-[10px]">Requests</button>
+                    <button className="px-6 py-2 rounded-xl btn-neon-flow text-slate-500 text-[10px]">System</button>
                 </div>
                 <div className="flex items-center space-x-6">
                     <div className="relative group">
                         <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors text-lg">search</span>
                         <input className="pl-12 pr-6 py-2.5 bg-white dark:bg-slate-800 border-none rounded-full text-xs font-bold w-64 shadow-sm ring-1 ring-outline-variant/10 focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-slate-400" placeholder="Search alert history..." type="text"/>
                     </div>
-                    <button className="flex items-center space-x-2 text-slate-500 hover:text-primary transition-all text-[11px] font-black uppercase tracking-[0.1em] active:scale-95">
+                    <button className="flex items-center space-x-2 text-slate-500 btn-neon-flow px-4 py-2 rounded-xl text-[11px]">
                         <span className="material-symbols-outlined text-lg">filter_list</span>
                         <span>Advanced Filters</span>
                     </button>
@@ -157,17 +157,16 @@ const NotificationCenter = () => {
 
             {/* Load More Section */}
             <div className="flex justify-center py-10">
-                <button className="group flex flex-col items-center space-y-2 text-primary hover:scale-105 transition-transform active:scale-95">
+                <button className="group flex flex-col items-center space-y-2 text-primary btn-neon-flow p-6 rounded-3xl">
                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">View Older Notifications</span>
                     <span className="material-symbols-outlined text-4xl group-hover:translate-y-1 transition-transform animate-bounce">expand_more</span>
                 </button>
             </div>
 
             {/* FAB: Urgent Report */}
-            <button className="fixed bottom-8 right-10 horizon-gradient text-white w-20 h-20 rounded-2xl shadow-2xl flex flex-col items-center justify-center hover:scale-110 active:scale-90 transition-all z-[100] group border-4 border-white/20 dark:border-slate-900 shadow-primary/40">
+            <button className="fixed bottom-8 right-10 btn-neon-flow horizon-gradient text-white w-20 h-20 rounded-2xl shadow-2xl flex flex-col items-center justify-center z-[100] group border-4 border-white/20 dark:border-slate-900 shadow-primary/40">
                 <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>add_alert</span>
-                <span className="text-[8px] font-black uppercase tracking-tighter mt-1">BROADCAST</span>
-                <span className="absolute right-full mr-6 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-black py-2 px-5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-2xl border border-white/10 uppercase tracking-widest">Broadcast Alert</span>
+                <span className="text-[8px] font-black uppercase tracking-tighter mt-1 relative z-10">BROADCAST</span>
             </button>
         </div>
     );
