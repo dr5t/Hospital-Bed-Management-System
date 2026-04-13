@@ -105,14 +105,14 @@ const AdmissionsHistory = () => {
                     <h1 className="text-5xl font-black font-headline tracking-tighter text-on-surface mt-2">Admissions Analytics</h1>
                 </div>
                 <div className="flex gap-4">
-                    <button className="px-6 py-3 bg-white dark:bg-slate-900 border border-outline-variant/10 rounded-2xl text-[10px] font-black uppercase tracking-widest text-primary shadow-sm flex items-center gap-2 hover:bg-primary hover:text-white transition-all">
+                    <button className="px-6 py-3 btn-neon-flow bg-white dark:bg-slate-900 border border-outline-variant/10 rounded-2xl text-[10px] text-primary shadow-sm">
                         <span className="material-symbols-outlined text-lg">download</span>
                         Export Report
                     </button>
                     <div className="flex bg-surface-container-high p-1 rounded-2xl">
-                        <button className="px-6 py-2.5 rounded-xl bg-white shadow-sm text-[10px] font-black uppercase tracking-widest text-primary">Live</button>
-                        <button className="px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-on-surface-variant opacity-60">24H</button>
-                        <button className="px-6 py-2.5 rounded-xl text-[10px] font-black uppercase tracking-widest text-on-surface-variant opacity-60">7D</button>
+                        <button className="px-6 py-2.5 rounded-xl btn-neon-flow bg-white shadow-sm text-[10px] text-primary">Live</button>
+                        <button className="px-6 py-2.5 rounded-xl btn-neon-flow text-[10px] text-on-surface-variant opacity-60">24H</button>
+                        <button className="px-6 py-2.5 rounded-xl btn-neon-flow text-[10px] text-on-surface-variant opacity-60">7D</button>
                     </div>
                 </div>
             </div>
@@ -183,7 +183,7 @@ const AdmissionsHistory = () => {
                             <span className="text-[10px] font-black uppercase tracking-[0.3em] opacity-80">AI Forecast</span>
                             <h3 className="text-2xl font-black font-headline mt-2 leading-tight">Patient surge predicted in 4 hours</h3>
                             <p className="text-sm mt-4 opacity-70 leading-relaxed font-medium">Historical patterns suggest a 15% increase in respiratory admissions tonight.</p>
-                            <button className="mt-8 px-8 py-3 bg-white text-primary rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl active:scale-95 transition-all">Prepare Units</button>
+                            <button className="mt-8 px-8 py-3 btn-neon-flow bg-white text-primary rounded-2xl text-[10px] shadow-xl">Prepare Units</button>
                         </div>
                         <span className="material-symbols-outlined absolute -right-4 -bottom-4 text-white/5 text-9xl group-hover:scale-110 transition-transform">auto_graph</span>
                     </div>
