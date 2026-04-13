@@ -74,11 +74,11 @@ const AuditLogs = () => {
                         <p className="text-on-surface-variant text-sm font-medium">Real-time oversight of cross-platform clinical actions</p>
                     </div>
                     <div className="flex items-center gap-3">
-                        <button className="bg-surface-container-highest px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:bg-slate-200 transition-all active:scale-95">
+                        <button className="bg-surface-container-highest px-5 py-2.5 rounded-xl btn-neon-flow text-sm font-bold flex items-center gap-2">
                             <span className="material-symbols-outlined text-sm">filter_list</span>
                             Filter
                         </button>
-                        <button className="horizon-gradient text-white px-5 py-2.5 rounded-xl text-sm font-bold flex items-center gap-2 hover:opacity-90 shadow-lg shadow-primary/20 transition-all active:scale-95">
+                        <button className="horizon-gradient text-white px-5 py-2.5 rounded-xl btn-neon-flow text-sm font-bold flex items-center gap-2 shadow-lg shadow-primary/20">
                             <span className="material-symbols-outlined text-sm">download</span>
                             Export CSV
                         </button>
@@ -139,9 +139,9 @@ const AuditLogs = () => {
                                         <code className="text-xs font-mono text-on-surface-variant/60 bg-surface-container-low px-2 py-1 rounded-md">{log.ip}</code>
                                     </td>
                                     <td className="px-6 py-5 text-right">
-                                        <button className="text-slate-400 group-hover:text-primary transition-colors">
-                                            <span className="material-symbols-outlined">open_in_new</span>
-                                        </button>
+                                         <button className="btn-neon-flow text-slate-400 p-2 rounded-lg">
+                                             <span className="material-symbols-outlined text-lg">open_in_new</span>
+                                         </button>
                                     </td>
                                 </motion.tr>
                             ))}
@@ -174,7 +174,7 @@ const AuditLogs = () => {
                         <p className="text-blue-100/80 text-sm leading-relaxed max-w-md font-medium">
                             Our system automatically scans audit logs for irregular access patterns to ensure HIPAA compliance. Any suspicious activity is flagged in real-time for institutional security review.
                         </p>
-                        <button className="mt-8 bg-white text-primary px-8 py-3 rounded-xl font-black text-sm hover:translate-y-[-2px] transition-all shadow-xl active:scale-95">
+                        <button className="mt-8 bg-white text-primary px-8 py-3 rounded-xl btn-neon-flow font-black text-sm shadow-xl">
                             Review Security Policy
                         </button>
                     </div>
@@ -189,7 +189,7 @@ const AuditLogs = () => {
                     </div>
                     <h4 className="font-manrope font-black text-xl text-primary mb-2 tracking-tight">Audit Insights</h4>
                     <p className="text-on-surface-variant text-sm font-medium mb-8">Let AI summarize last week's critical system changes.</p>
-                    <button className="w-full py-4 bg-tertiary text-white rounded-xl font-bold text-sm hover:opacity-95 shadow-lg shadow-tertiary/20 transition-all active:scale-95">
+                    <button className="w-full py-4 bg-tertiary text-white rounded-xl btn-neon-flow font-bold text-sm shadow-lg shadow-tertiary/20">
                         Generate AI Report
                     </button>
                 </div>
@@ -206,7 +206,7 @@ const AuditLogs = () => {
                         <p className="text-xs font-medium text-on-error-container/70">Log rotation is scheduled in 2 hours. Ensure all pending exports are completed.</p>
                     </div>
                 </div>
-                <button className="text-error font-black text-[10px] uppercase tracking-[0.2em] hover:underline px-4">Dismiss</button>
+                <button className="text-error font-black text-[10px] btn-neon-flow px-4 py-2 bg-white rounded-lg">Dismiss</button>
             </div>
         </div>
     );
