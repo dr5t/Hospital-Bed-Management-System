@@ -16,6 +16,16 @@ const SystemAdmin = lazy(() => import('./pages/SystemAdmin'));
 const BedGridView = lazy(() => import('./pages/BedGridView'));
 const HospitalOverview = lazy(() => import('./pages/HospitalOverview'));
 const UserDashboardView = lazy(() => import('./pages/UserDashboardView'));
+const MaintenanceQueue = lazy(() => import('./pages/MaintenanceQueue'));
+const DischargeFlow = lazy(() => import('./pages/DischargeFlow'));
+const AuditLogs = lazy(() => import('./pages/AuditLogs'));
+const NotificationCenter = lazy(() => import('./pages/NotificationCenter'));
+const HelpCenter = lazy(() => import('./pages/HelpCenter'));
+const StaffRoster = lazy(() => import('./pages/StaffRoster'));
+const AccountSettings = lazy(() => import('./pages/AccountSettings'));
+const PasswordReset = lazy(() => import('./pages/PasswordReset'));
+const PrivacyTerms = lazy(() => import('./pages/PrivacyTerms'));
+const HighFidelityNotFound = lazy(() => import('./pages/NotFound'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
