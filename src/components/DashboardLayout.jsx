@@ -59,6 +59,7 @@ const DashboardLayout = ({ children }) => {
         label: 'Command',
         links: [
           { label: 'Dashboard', icon: 'dashboard', href: '/dashboard', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'History Report', icon: 'analytics', href: '/admissions-history', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
           { label: 'Audit Logs', icon: 'history_edu', href: '/logs', roles: ['admin', 'superadmin'] },
         ]
@@ -69,7 +70,9 @@ const DashboardLayout = ({ children }) => {
         links: [
           { label: 'Patient List', icon: 'group', href: '/patients', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'Admissions', icon: 'assignment_turned_in', href: '/admissions', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Transfers', icon: 'swap_horiz', href: '/transfer', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'Discharge', icon: 'logout', href: '/discharge', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Staff Chat', icon: 'forum', href: '/chat', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
           { label: 'Staffing', icon: 'groups', href: '/staffing', roles: ['hospital_admin', 'admin', 'superadmin'] },
         ]
       },
@@ -79,6 +82,7 @@ const DashboardLayout = ({ children }) => {
         links: [
           { label: 'Ward Management', icon: 'domain', href: '/bed-manage', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'Bed Grid', icon: 'grid_view', href: '/bed-grid', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Asset Tracker', icon: 'inventory_2', href: '/assets', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'Maintenance', icon: 'build_circle', href: '/maintenance', roles: ['hospital_admin', 'admin', 'superadmin'] },
         ]
       },
@@ -87,8 +91,11 @@ const DashboardLayout = ({ children }) => {
         label: 'Hub',
         links: [
           { label: 'Notifications', icon: 'notifications_active', href: '/notifications', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Visitor Map', icon: 'badge', href: '/visitors', roles: ['hospital_admin', 'admin', 'superadmin'] },
+          { label: 'Billing/Insurance', icon: 'receipt_long', href: '/billing', roles: ['hospital_admin', 'admin', 'superadmin'] },
           { label: 'Settings', icon: 'settings', href: '/settings', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
           { label: 'Help Center', icon: 'help_center', href: '/help', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
+          { label: 'API Docs', icon: 'terminal', href: '/api-docs', roles: ['admin', 'superadmin'] },
           { label: 'Patient Locator', icon: 'near_me', href: '/nearby', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
         ]
       }

@@ -26,6 +26,14 @@ const AccountSettings = lazy(() => import('./pages/AccountSettings'));
 const PasswordReset = lazy(() => import('./pages/PasswordReset'));
 const PrivacyTerms = lazy(() => import('./pages/PrivacyTerms'));
 const HighFidelityNotFound = lazy(() => import('./pages/NotFound'));
+const AdmissionsHistory = lazy(() => import('./pages/AdmissionsHistory'));
+const BillingInsurance = lazy(() => import('./pages/BillingInsurance'));
+const PatientTransfer = lazy(() => import('./pages/PatientTransfer'));
+const VisitorManagement = lazy(() => import('./pages/VisitorManagement'));
+const StaffChat = lazy(() => import('./pages/StaffChat'));
+const AssetTracker = lazy(() => import('./pages/AssetTracker'));
+const KBArticle = lazy(() => import('./pages/KBArticle'));
+const APIDocs = lazy(() => import('./pages/APIDocs'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
@@ -188,6 +196,70 @@ function App() {
                 element={
                   <ProtectedRoute>
                     <AccountSettings />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/admissions-history" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <AdmissionsHistory />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/billing" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <BillingInsurance />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/transfer" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <PatientTransfer />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/visitors" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <VisitorManagement />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/chat" 
+                element={
+                  <ProtectedRoute>
+                    <StaffChat />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/assets" 
+                element={
+                  <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
+                    <AssetTracker />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/kb/:id" 
+                element={
+                  <ProtectedRoute>
+                    <KBArticle />
+                  </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/api-docs" 
+                element={
+                  <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
+                    <APIDocs />
                   </ProtectedRoute>
                 } 
               />

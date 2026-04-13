@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Horizon | Messaging &amp; Coordination Hub</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#f8f9fa",
+                        "surface-container-low": "#f3f4f5",
+                        "surface": "#f8f9fa",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary-fixed": "#b6ebff",
+                        "background": "#f8f9fa",
+                        "error": "#ba1a1a",
+                        "on-primary-container": "#c5dbff",
+                        "secondary": "#51606f",
+                        "on-secondary-fixed-variant": "#394857",
+                        "on-primary-fixed-variant": "#004882",
+                        "tertiary-fixed-dim": "#57d5fc",
+                        "tertiary-container": "#006880",
+                        "surface-tint": "#27609d",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed-variant": "#004e60",
+                        "outline": "#727783",
+                        "error-container": "#ffdad6",
+                        "on-surface-variant": "#424752",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "on-tertiary-fixed": "#001f28",
+                        "surface-container-high": "#e7e8e9",
+                        "secondary-fixed-dim": "#b9c8da",
+                        "secondary-container": "#d4e4f6",
+                        "on-error": "#ffffff",
+                        "on-secondary": "#ffffff",
+                        "tertiary": "#004e61",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#edeeef",
+                        "primary-container": "#28619e",
+                        "primary-fixed": "#d3e4ff",
+                        "on-error-container": "#93000a",
+                        "on-primary": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-container": "#576675",
+                        "on-surface": "#191c1d",
+                        "outline-variant": "#c2c6d4",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#9be4ff",
+                        "secondary-fixed": "#d4e4f6",
+                        "surface-dim": "#d9dadb",
+                        "primary": "#004983",
+                        "on-background": "#191c1d",
+                        "inverse-primary": "#a3c9ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #e1e3e4;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-md flex justify-between items-center px-8 h-16 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-blue-900 font-headline">Clinical Horizon</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 font-medium hover:text-blue-800 transition-colors font-headline font-semibold tracking-tight" href="#">Admissions</a>
+<a class="text-slate-500 font-medium hover:text-blue-800 transition-colors font-headline font-semibold tracking-tight" href="#">Transfers</a>
+<a class="text-slate-500 font-medium hover:text-blue-800 transition-colors font-headline font-semibold tracking-tight" href="#">Directory</a>
+<a class="text-slate-500 font-medium hover:text-blue-800 transition-colors font-headline font-semibold tracking-tight" href="#">Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-blue-800 transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-blue-800 transition-colors">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+<img alt="Clinician profile avatar" class="w-8 h-8 rounded-full border border-outline-variant" data-alt="portrait of a professional male clinician in blue scrubs with a stethoscope and friendly expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCu7Q1uEXpXmNPtO6eeVDcw1WoLyyUGw1s0-Ris92bts8hOVs7F-l2ibyg451307oPWQEGop8RUw1TIuqirqCr83AQQzTdm3VFffw8XKLIu17BcVLIaAkM9b8do3z3NBe0E2IQMAtf8s7hjYCAZKzMlcikV3Ngx_parawRbdiDl-JMs2tDWiDjD4axo3nCvEkem-A_Q0KRYg3XoqzRYuAiE8wMHrB8JoOTKt3PW8oniK89NOTW-o6Y0gIKieRwL6hsZ9n0tJbHUFTFB"/>
+</div>
+</nav>
+<!-- Main Layout Container -->
+<div class="flex pt-16 h-screen overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 flex flex-col py-6 gap-2 bg-slate-100 border-r border-transparent">
+<div class="px-6 mb-6">
+<div class="flex items-center gap-3">
+<img alt="Department Head" class="w-10 h-10 rounded-full" data-alt="headshot of a senior female doctor with graying hair and glasses, department head persona" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAx7-DhDjDf2OQu8klR_sVUALEXUA9CJJCi0GF5ROGyCeLCaUGOuUTAH98P6T5U_UBPvo_lbO0B0n4v6XVgRjaRX4qcnoRQpswg6d3zTFxnsPca2DV8napkbNfWCMlb8mYcoDMZjcQ7Ul9-fHY84VwgTJxOQRbLTZGkjcBocxuYK9IiuLViJGNxnBd1Hyfzmm2n_byCQerDeS-INxys8lccFPaAfi2PyNckddie5R4J7n9xf_9XbA8oBuPMqcDaJIEOFXhvTKcQrnoh"/>
+<div>
+<p class="font-headline font-bold text-on-surface text-sm">Ward 4B</p>
+<p class="text-xs text-on-surface-variant font-medium">On-Call: Dr. Smith</p>
+</div>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto px-2">
+<div class="mb-4">
+<p class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-2">Navigation</p>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 mx-2 my-1 px-4 py-3 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-blue-800" data-icon="bed">bed</span>
+<span class="font-medium text-sm">Bed Census</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 mx-2 my-1 px-4 py-3 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-blue-800" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-medium text-sm">Transfer Queue</span>
+</a>
+<a class="flex items-center gap-3 bg-white text-blue-700 shadow-sm rounded-lg mx-2 my-1 px-4 py-3 scale-98 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble" style="font-variation-settings: 'FILL' 1;">chat_bubble</span>
+<span class="font-medium text-sm">Staff Chat</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 mx-2 my-1 px-4 py-3 hover:bg-slate-200/50 hover:translate-x-1 transition-all duration-200" href="#">
+<span class="material-symbols-outlined text-blue-800" data-icon="auto_stories">auto_stories</span>
+<span class="font-medium text-sm">Resource Hub</span>
+</a>
+</nav>
+</div>
+<div class="mb-4">
+<p class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mb-2">Channels</p>
+<div class="space-y-1">
+<button class="w-full flex items-center justify-between px-4 py-2 text-sm text-on-surface-variant hover:bg-slate-200/50 rounded-lg transition-colors">
+<span class="flex items-center gap-2"># General</span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-2 text-sm text-blue-800 font-semibold bg-blue-50 rounded-lg transition-colors">
+<span class="flex items-center gap-2"># Ward 4B</span>
+<span class="w-2 h-2 bg-blue-600 rounded-full"></span>
+</button>
+<button class="w-full flex items-center justify-between px-4 py-2 text-sm text-on-surface-variant hover:bg-slate-200/50 rounded-lg transition-colors">
+<span class="flex items-center gap-2"># ICU-Coord</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-4 pt-4 border-t border-slate-200">
+<button class="w-full bg-gradient-to-br from-primary to-primary-container text-white py-3 rounded-full text-sm font-bold shadow-md hover:opacity-90 active:scale-95 transition-all">
+                    New Admission
+                </button>
+<div class="mt-4 flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 text-xs font-medium hover:text-blue-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-base" data-icon="help">help</span>
+                        Help Center
+                    </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2 text-xs font-medium hover:text-blue-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-base" data-icon="analytics">analytics</span>
+                        System Status
+                    </a>
+</div>
+</div>
+</aside>
+<!-- Message Hub Main Content -->
+<main class="flex-1 flex flex-col bg-surface overflow-hidden">
+<!-- Header Section -->
+<header class="h-16 px-8 flex items-center justify-between bg-surface-container-low border-b border-transparent">
+<div class="flex items-center gap-4">
+<h1 class="font-headline font-extrabold text-xl tracking-tight text-primary"># Ward 4B Discussion</h1>
+<span class="text-xs font-medium px-2 py-0.5 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full">12 Online</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex -space-x-2">
+<img alt="Doc 1" class="w-8 h-8 rounded-full border-2 border-surface" data-alt="male doctor in white coat smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCUXbv_PnI4cUoXl8pJqV8QmfYd9itlFT5xlTAfkeA2NjL56aMMR7M6pGBa6KQmfU4gQ8lj7KFQBD75UMJvGMdCbVx846FG0fQV3LQ3RlY8-VhA_EGXZyir1Olpl_J9L190zXfeePQG23mhTejZ7E1QtlJctQpKenGCjjdDSbjnOv4lEoGau0XDaXKd_ItyaSabnCGizPRsV-XZBkKSIlwQsiJK_wCy9v4DWZjKdcy3mjA2i-lA4aA1nPiUm5VawLXC9tlZxV24Tro-"/>
+<img alt="Nurse 1" class="w-8 h-8 rounded-full border-2 border-surface" data-alt="female nurse in medical scrub smiling" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCd0-lez9PeRPBBP9Bs3hy6CBhiOXJbi5oBNjSdgdP8b6uT8H75eZKCjI6LMCts8wQBv04-F47UqcVzgVj8OdLL8RlIJr7VVShR9wuyUAYJxKQFAbnLsp6s5qOWoII9qiShMKlRBts2HXnmUO2Li2RDJIeJv28IGD_ohEFAj4DlzF4C9AgXBi9r7skd6BbqUB4PeEtDU3Ce_KSQGMc80BYhSmCTmJnhtdSNoqfcDwbz0RCq2l3--aagEZjjayuumGLSTXpjEoRZFRzQ"/>
+<img alt="Nurse 2" class="w-8 h-8 rounded-full border-2 border-surface" data-alt="young male nurse with stethoscope" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_A-KvzyqHQnEt1FdSgPVs--Ror-0QmXFljGcDI2CbR70Mt2Ol8YXRz8w7L380_c4XbdiQDbFtXZxtfCytm__k7RvsRRXvYF6qrBZynydmVXOk_1Jc9FkxCTmVBH5q4_1T_n6zNHMahaq8GodoQjyBD-a5lPQ-JjBxYH2-yWS8DzSGb-L7-eC7DcxXWtP4SMYykj_K1HrqJwljKcNuIwbuitHBx31Er93c3rVYcQAMXxcw47xYxoqB7-75xT6kfW3Xmq3UB_r7IjMh"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-surface-container-highest flex items-center justify-center text-[10px] font-bold">+9</div>
+</div>
+<button class="text-primary hover:bg-primary/5 p-2 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+</button>
+</div>
+</header>
+<!-- Chat Area -->
+<div class="flex-1 flex">
+<!-- Messages Feed -->
+<section class="flex-1 flex flex-col min-w-0">
+<div class="flex-1 overflow-y-auto px-8 py-6 space-y-8 custom-scrollbar">
+<!-- System Message -->
+<div class="flex justify-center">
+<span class="px-4 py-1 bg-surface-container text-on-surface-variant text-[11px] font-bold rounded-full tracking-wider uppercase">Today - October 24</span>
+</div>
+<!-- Chat Message Left -->
+<div class="flex gap-4 group">
+<img alt="Dr. Aris" class="w-10 h-10 rounded-full self-start" data-alt="portrait of a male physician" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGo-_r3ajcIFIVbL_O3PamEsmUcvKR0OhaPSnIF2AlVgIxcyliVrfLar5wMX09W2ssaoNiJO3YFDbIzg_Q7SqarmaOutu2VZADSxOqcIqbHLLlmQldrpyt0CHIY0J0Y0hsy6pBmpoiEw3FmT3Fh5EI4FlkafMKZlgfFA7bX-qJpPgp2b9BmWHPQK0EkDcD4nwqMnsOi2rX7lru2wPWCV6Rm5pLHwmQu06YYUkmFW4AUAGKs4Ajw3cK0bPkQ9cWOSk_ez_9-AZbhkTG"/>
+<div class="flex flex-col gap-1 max-w-[70%]">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-primary">Dr. Aris Thorne</span>
+<span class="text-[10px] text-on-surface-variant font-medium">10:42 AM</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-r-xl rounded-bl-xl text-sm leading-relaxed shadow-sm">
+                                    Checking status of bed <span class="bg-blue-100 text-blue-900 px-1.5 py-0.5 rounded font-mono font-bold">4B-102</span>. The patient in 101 is ready for step-down to Ward 2, but we need to confirm the specialist sign-off.
+                                </div>
+</div>
+</div>
+<!-- Bed Allocation Card (Embedded Context) -->
+<div class="ml-14 bg-surface-container-lowest border border-outline-variant/15 p-5 rounded-2xl max-w-md shadow-sm border-l-4 border-l-primary">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="font-headline font-extrabold text-2xl text-primary leading-none">4B-102</h3>
+<p class="text-xs text-on-surface-variant font-medium mt-1">Surgical Recovery Unit</p>
+</div>
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant text-[10px] font-bold rounded-full uppercase tracking-tighter">Cleaning</span>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-1">
+<p class="text-[10px] uppercase text-on-surface-variant font-bold tracking-widest">Last Occupancy</p>
+<p class="text-sm font-semibold">Sarah Jenkins</p>
+</div>
+<div class="space-y-1">
+<p class="text-[10px] uppercase text-on-surface-variant font-bold tracking-widest">Est. Ready</p>
+<p class="text-sm font-semibold">11:30 AM</p>
+</div>
+</div>
+</div>
+<!-- Chat Message Right -->
+<div class="flex gap-4 flex-row-reverse group">
+<img alt="Nurse Elena" class="w-10 h-10 rounded-full self-start" data-alt="professional female clinical nurse" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4TbT5v70AnAgAVMdpw2hZq0JKWcRxrrK6MhxZDcFvbuqqE-Y0AG2OciKIHaPV7BbwTaKofwh9KmF2YC_K8uMKQxdm9Yb_8Jo3khCHiRsJLkSG7kqD9NjxC-ekZ5f1twTXxRq_IXrWm44grI6sl0iMjanWOjuj_4lvENLbad8L8QisGcnWLREsKdGRbP7kvl98weZBUQf6a-9MnCyZ3fro8i9UyMOPBd3fsyrrnZGFv2MX8uC8G4OSooeFo_evJXRYap7-09ZUXIMS"/>
+<div class="flex flex-col items-end gap-1 max-w-[70%]">
+<div class="flex items-center gap-2">
+<span class="text-[10px] text-on-surface-variant font-medium">10:45 AM</span>
+<span class="font-headline font-bold text-sm text-primary">Elena Rodriguez, RN</span>
+</div>
+<div class="bg-primary text-white p-4 rounded-l-xl rounded-br-xl text-sm leading-relaxed shadow-md">
+                                    Specialist sign-off just came through for 101. I'll start the transfer paperwork now. 102 will be ready for the new admission from ER within the hour.
+                                </div>
+</div>
+</div>
+<!-- Inline File/Patient ID Mention -->
+<div class="flex gap-4 group">
+<img alt="Nurse Mike" class="w-10 h-10 rounded-full self-start" data-alt="young male nursing officer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDldhS4o8LWlTn51whtTW5-uMiftujTBalrQpo2AucVmwqJBbKDIO5Ego6_ITBshXhiLmy0cQ7F_kAzjdLq5T8h_pBjK4JlTHhV-mF0Tx3sXmaVeCif7rpDVcLJI7C_NSaDxAIx_JhdKew-Ta0Ahh_dImGqkG6_FBudd3N8giBUBePjvamPFrIUWgjcEyxKjOjEi8pau44G1C0GOw9vmmGnMRZRsLRuOZkp0Zp-AoA0ALnoMh0J_tSnjBQfnjOEzOal-fPutLs8kEWn"/>
+<div class="flex flex-col gap-1 max-w-[70%]">
+<div class="flex items-center gap-2">
+<span class="font-headline font-bold text-sm text-primary">Mike Chen, LPN</span>
+<span class="text-[10px] text-on-surface-variant font-medium">10:48 AM</span>
+</div>
+<div class="bg-surface-container-low p-4 rounded-r-xl rounded-bl-xl text-sm leading-relaxed shadow-sm">
+                                    Copy that. Linking <button class="inline-flex items-center gap-1 bg-white border border-outline-variant/30 px-2 py-0.5 rounded text-primary font-bold hover:bg-primary-fixed transition-colors">
+<span class="material-symbols-outlined text-xs" data-icon="person">person</span>
+                                        ID-8829-X
+                                    </button> to this thread for the 102 admission.
+                                </div>
+</div>
+</div>
+<div class="flex justify-center py-4">
+<div class="w-full max-w-sm h-px bg-gradient-to-r from-transparent via-surface-container-highest to-transparent"></div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-center gap-2 ml-14">
+<div class="flex gap-1">
+<div class="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+<div class="w-1.5 h-1.5 bg-primary/40 rounded-full"></div>
+</div>
+<span class="text-[10px] font-medium text-on-surface-variant italic">Dr. Aris is typing...</span>
+</div>
+</div>
+<!-- Input Area -->
+<footer class="p-8 pt-2">
+<div class="bg-surface-container-lowest border border-outline-variant/20 rounded-2xl shadow-lg p-2 focus-within:ring-2 ring-primary/20 transition-all">
+<div class="flex items-end gap-2">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add_circle">add_circle</span>
+</button>
+<textarea class="flex-1 border-0 focus:ring-0 bg-transparent py-2 px-2 text-sm placeholder:text-slate-400 resize-none min-h-[40px] max-h-32 custom-scrollbar" placeholder="Discuss ward allocations or link patient ID (@)..." rows="1"></textarea>
+<div class="flex items-center gap-1 p-1">
+<button class="p-2 text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="mood">mood</span>
+</button>
+<button class="bg-primary text-white p-2 rounded-xl flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="send">send</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+</section>
+<!-- Contextual Sidebar (Right) -->
+<aside class="hidden lg:flex w-80 flex-col bg-surface-container-low border-l border-transparent p-6">
+<h2 class="font-headline font-extrabold text-sm uppercase tracking-widest text-on-surface-variant mb-6">Patient Context</h2>
+<div class="space-y-6">
+<!-- Pinned Patient Card -->
+<div class="bg-surface-container-lowest rounded-2xl p-5 shadow-sm">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</div>
+<div>
+<p class="text-sm font-bold text-primary">ID-8829-X</p>
+<p class="text-[10px] font-medium text-on-surface-variant">Arriving from Emergency</p>
+</div>
+</div>
+<div class="space-y-3">
+<div>
+<p class="text-[9px] uppercase text-on-surface-variant font-bold tracking-widest mb-1">Diagnosis</p>
+<p class="text-xs font-semibold">Post-Op Recovery (Cardiac)</p>
+</div>
+<div class="h-1 bg-surface-container track rounded-full overflow-hidden">
+<div class="h-full bg-primary w-3/4 rounded-full"></div>
+</div>
+<div class="flex justify-between items-center">
+<p class="text-[9px] font-bold text-on-surface-variant uppercase">Risk Level</p>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-[9px] font-bold rounded-full">MEDIUM</span>
+</div>
+</div>
+</div>
+<!-- Ward Activity Quick Stats -->
+<div class="space-y-4">
+<p class="text-[9px] uppercase text-on-surface-variant font-bold tracking-widest">Ward 4B Quick Look</p>
+<div class="grid grid-cols-2 gap-3">
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/10">
+<p class="text-[10px] text-on-surface-variant font-medium">Beds Free</p>
+<p class="text-xl font-headline font-extrabold text-primary">02</p>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-xl border border-outline-variant/10">
+<p class="text-[10px] text-on-surface-variant font-medium">Pending</p>
+<p class="text-xl font-headline font-extrabold text-tertiary">04</p>
+</div>
+</div>
+</div>
+<!-- Pinned Files -->
+<div class="space-y-3">
+<p class="text-[9px] uppercase text-on-surface-variant font-bold tracking-widest">Shared Files</p>
+<div class="space-y-2">
+<button class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="description">description</span>
+<div class="text-left">
+<p class="text-[11px] font-bold">Shift_Handover_4B.pdf</p>
+<p class="text-[9px] text-on-surface-variant">2.4 MB • 9:00 AM</p>
+</div>
+</button>
+<button class="w-full flex items-center gap-3 p-2 rounded-lg hover:bg-white transition-colors group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors" data-icon="image">image</span>
+<div class="text-left">
+<p class="text-[11px] font-bold">Chest_Xray_8829.jpg</p>
+<p class="text-[9px] text-on-surface-variant">1.1 MB • 10:15 AM</p>
+</div>
+</button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+</div>
+</body></html>

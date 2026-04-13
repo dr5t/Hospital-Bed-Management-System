@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Horizon | Billing &amp; Insurance Verification</title>
+<!-- Fonts & Icons -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#27609d",
+                    "primary-container": "#28619e",
+                    "tertiary": "#004e61",
+                    "tertiary-container": "#006880",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed": "#0d1d2a",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#d4e4f6",
+                    "inverse-primary": "#a3c9ff",
+                    "secondary": "#51606f",
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-fixed-variant": "#004e60",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed-variant": "#004882",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface": "#f8f9fa",
+                    "tertiary-fixed-dim": "#57d5fc",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a3c9ff",
+                    "secondary-container": "#d4e4f6",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#576675",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#b9c8da",
+                    "outline": "#727783",
+                    "on-tertiary-fixed": "#001f28",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#394857",
+                    "background": "#f8f9fa",
+                    "on-primary-container": "#c5dbff",
+                    "on-error-container": "#93000a",
+                    "primary": "#004983",
+                    "tertiary-fixed": "#b6ebff",
+                    "on-surface-variant": "#424752",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#9be4ff",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed": "#d3e4ff",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .signature-gradient {
+        background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-50 flex justify-between items-center w-full px-8 h-16 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<h1 class="text-xl font-bold tracking-tight text-blue-900 dark:text-blue-100 font-headline">Clinical Horizon</h1>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">Equipment</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">Visitors</a>
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 pb-1" href="#">Billing</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">API Docs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="pl-10 pr-4 py-1.5 rounded-full bg-surface-container-high border-none text-sm focus:ring-2 focus:ring-primary w-64" placeholder="Search Billing ID..." type="text"/>
+</div>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-full transition-all">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+<img alt="Chief Medical Officer Profile" class="w-8 h-8 rounded-full object-cover ml-2" data-alt="portrait of professional chief medical officer in white coat with calm authoritative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7ky7h9IZq7JcRK0C1bijVrusNCVVg5yiqd9PjtN87FP2VBR2j48hHwqWagKTo2Wb4PrZlIup_aR3DPKi9C_yt66S0X-hqSUM6NOvSh6sMRshrPuXPYZIizHGVOoo7AuGZmYOEbBUMUb5VvGqUXkZIRFErPO1md7u9IhpIls54FQTnpPEi5qU-YhIv-UH-juLuhHwS4dh7ncfTPP43nWG540LNZ9Ugxw08vuecA3mSQn5clzJKEUYAgAiurZVaS_gD2PgAePn1nY9C"/>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 sticky left-0 top-16 bg-slate-50 dark:bg-slate-950 flex flex-col py-6 pr-4 border-r border-slate-100/10 hidden lg:flex">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-weight="fill" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<p class="text-lg font-black text-blue-900 dark:text-blue-50 font-headline leading-tight">Medical Ops</p>
+<p class="text-xs text-slate-500 font-medium">Clinical Horizon</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all" href="#">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="font-medium font-body">Operations</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-medium font-body">Asset Log</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all" href="#">
+<span class="material-symbols-outlined">badge</span>
+<span class="font-medium font-body">Registry</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-r-full font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span class="font-body">Finance</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 dark:hover:bg-blue-900/10 transition-all" href="#">
+<span class="material-symbols-outlined">terminal</span>
+<span class="font-medium font-body">Developer</span>
+</a>
+</nav>
+<div class="px-6 mb-6">
+<button class="w-full py-3 rounded-xl signature-gradient text-white font-bold text-sm shadow-lg shadow-primary/20 flex items-center justify-center gap-2 scale-98 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">emergency_home</span>
+                    Emergency Alert
+                </button>
+</div>
+<div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-medium font-body text-sm">Support</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-medium font-body text-sm">Sign Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 bg-surface p-8 max-w-[1600px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<span class="text-primary font-bold tracking-widest text-xs uppercase mb-2 block">Financial Department</span>
+<h2 class="text-4xl font-extrabold font-headline text-on-surface tracking-tight">Billing &amp; Insurance</h2>
+<p class="text-on-surface-variant mt-2 max-w-lg">Verify patient coverage, generate stay estimates, and manage institutional claims with clinical precision.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 rounded-xl bg-surface-container-high text-on-surface font-semibold hover:bg-surface-container-highest transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">download</span>
+                        Export Report
+                    </button>
+<button class="px-8 py-3 rounded-xl signature-gradient text-white font-bold shadow-lg shadow-primary/20 hover:shadow-xl transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">verified</span>
+                        Verify Coverage
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+<!-- Patient Account Summary (Large Card) -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-8 transition-all relative overflow-hidden group">
+<div class="flex justify-between items-start mb-8">
+<div>
+<h3 class="text-xl font-bold font-headline mb-1">Patient Account Summary</h3>
+<p class="text-sm text-on-surface-variant">Active record: #CH-8829-01</p>
+</div>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">Inpatient</span>
+</div>
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-8">
+<div class="flex flex-col gap-1">
+<span class="text-xs font-medium text-outline uppercase tracking-wider">Patient Name</span>
+<span class="text-lg font-bold">Adrianne Sterling</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-medium text-outline uppercase tracking-wider">Primary Carrier</span>
+<span class="text-lg font-bold">BlueShield Horizon</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-medium text-outline uppercase tracking-wider">Member ID</span>
+<span class="text-lg font-bold">BS-991204-X</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="text-xs font-medium text-outline uppercase tracking-wider">Balance Due</span>
+<span class="text-lg font-bold text-primary">$1,240.50</span>
+</div>
+</div>
+<!-- Progress Bar (Internal visualization) -->
+<div class="mt-12">
+<div class="flex justify-between items-center mb-2">
+<span class="text-sm font-semibold">Total Claim Adjudication</span>
+<span class="text-sm font-bold text-primary">82%</span>
+</div>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden relative">
+<div class="absolute top-0 left-0 h-full signature-gradient rounded-full shadow-[inset_0_1px_2px_rgba(255,255,255,0.2)]" style="width: 82%"></div>
+</div>
+</div>
+</div>
+<!-- Insurance Status (Small Card) -->
+<div class="md:col-span-4 bg-surface-container-low rounded-xl p-8 flex flex-col items-center justify-center text-center">
+<div class="w-20 h-20 rounded-full bg-tertiary-fixed flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-fixed-variant" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h3 class="text-2xl font-bold font-headline mb-2">Verified</h3>
+<p class="text-on-surface-variant text-sm mb-6">Last checked: 42 minutes ago by AI-Validator</p>
+<div class="w-full space-y-3">
+<div class="flex justify-between text-xs px-4 py-2 bg-surface-container-lowest rounded-lg">
+<span class="text-outline">Group ID</span>
+<span class="font-bold">HE-882-P</span>
+</div>
+<div class="flex justify-between text-xs px-4 py-2 bg-surface-container-lowest rounded-lg">
+<span class="text-outline">Coverage Tier</span>
+<span class="font-bold">Premium Plus</span>
+</div>
+</div>
+</div>
+<!-- Stay Duration Estimates (Medium Card) -->
+<div class="md:col-span-5 bg-surface-container-lowest rounded-xl p-8">
+<h3 class="text-xl font-bold font-headline mb-6">Stay Duration Estimate</h3>
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed text-primary rounded-xl flex items-center justify-center font-bold text-lg font-headline">04</div>
+<div class="flex-1">
+<p class="font-bold">Projected Days</p>
+<p class="text-xs text-on-surface-variant">Standard Ward / Cardiology Unit</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 bg-surface-container-low rounded-xl">
+<span class="text-[10px] uppercase font-black text-outline block mb-1">Per Diem</span>
+<span class="text-xl font-bold font-headline">$450.00</span>
+</div>
+<div class="p-4 bg-surface-container-low rounded-xl">
+<span class="text-[10px] uppercase font-black text-outline block mb-1">Ancillary Est.</span>
+<span class="text-xl font-bold font-headline">$820.00</span>
+</div>
+</div>
+<div class="p-4 border border-outline-variant/20 rounded-xl flex justify-between items-center">
+<span class="font-bold">Estimated Out-of-Pocket</span>
+<span class="text-2xl font-black text-primary font-headline">$2,620.00</span>
+</div>
+</div>
+</div>
+<!-- Recent Invoices Table (Wide Card) -->
+<div class="md:col-span-7 bg-surface-container-lowest rounded-xl overflow-hidden">
+<div class="p-8 pb-4 flex justify-between items-center">
+<h3 class="text-xl font-bold font-headline">Recent Invoices</h3>
+<button class="text-primary text-sm font-bold hover:underline">View All History</button>
+</div>
+<div class="overflow-x-auto no-scrollbar">
+<table class="w-full text-left">
+<thead class="bg-surface-container-low">
+<tr>
+<th class="px-8 py-4 text-[10px] uppercase font-black text-outline">Invoice ID</th>
+<th class="px-4 py-4 text-[10px] uppercase font-black text-outline">Date</th>
+<th class="px-4 py-4 text-[10px] uppercase font-black text-outline">Service</th>
+<th class="px-4 py-4 text-[10px] uppercase font-black text-outline">Amount</th>
+<th class="px-8 py-4 text-[10px] uppercase font-black text-outline text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high">
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-5 text-sm font-bold">INV-0988-X</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Oct 24, 2023</td>
+<td class="px-4 py-5 text-sm">Diagnostic MRI</td>
+<td class="px-4 py-5 text-sm font-bold">$1,400.00</td>
+<td class="px-8 py-5 text-right">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-tertiary-fixed text-on-tertiary-fixed-variant">PAID</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-5 text-sm font-bold">INV-1002-A</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Oct 28, 2023</td>
+<td class="px-4 py-5 text-sm">Lab Panel (C)</td>
+<td class="px-4 py-5 text-sm font-bold">$240.50</td>
+<td class="px-8 py-5 text-right">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-error-container text-on-error-container">PENDING</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 transition-colors">
+<td class="px-8 py-5 text-sm font-bold">INV-1005-B</td>
+<td class="px-4 py-5 text-sm text-on-surface-variant">Nov 02, 2023</td>
+<td class="px-4 py-5 text-sm">Follow-up Consult</td>
+<td class="px-4 py-5 text-sm font-bold">$150.00</td>
+<td class="px-8 py-5 text-right">
+<span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-surface-container-highest text-on-surface-variant">DRAFT</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Contextual Messaging (Horizon Bar) -->
+<div class="mt-12 bg-surface-container-high rounded-xl p-4 flex flex-col md:flex-row items-center justify-between gap-4">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">info</span>
+<p class="text-sm font-medium">New carrier policy update for <span class="font-bold">BlueShield Horizon</span> starting Jan 1st. Automated verification recommended.</p>
+</div>
+<button class="text-primary font-bold text-sm bg-white px-4 py-1.5 rounded-lg shadow-sm">Review Guidelines</button>
+</div>
+</main>
+</div>
+<!-- Mobile Bottom Navigation Shell (Suppressed based on desktop primary intent, but following pivot logic) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white/90 backdrop-blur-lg grid grid-cols-5 h-16 items-center z-[100] border-t border-slate-100">
+<button class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">clinical_notes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">inventory_2</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">badge</span>
+</button>
+<button class="flex flex-col items-center justify-center text-blue-700">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-500">
+<span class="material-symbols-outlined">terminal</span>
+</button>
+</nav>
+</body></html>

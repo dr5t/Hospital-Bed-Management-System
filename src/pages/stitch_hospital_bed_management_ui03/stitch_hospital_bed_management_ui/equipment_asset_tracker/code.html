@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Horizon | Asset Log</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-tint": "#27609d",
+                    "primary-container": "#28619e",
+                    "tertiary": "#004e61",
+                    "tertiary-container": "#006880",
+                    "surface-variant": "#e1e3e4",
+                    "on-secondary-fixed": "#0d1d2a",
+                    "on-primary": "#ffffff",
+                    "on-tertiary": "#ffffff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#d4e4f6",
+                    "inverse-primary": "#a3c9ff",
+                    "secondary": "#51606f",
+                    "on-primary-fixed": "#001c38",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container": "#edeeef",
+                    "outline-variant": "#c2c6d4",
+                    "on-tertiary-fixed-variant": "#004e60",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-primary-fixed-variant": "#004882",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface": "#f8f9fa",
+                    "tertiary-fixed-dim": "#57d5fc",
+                    "on-surface": "#191c1d",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#a3c9ff",
+                    "secondary-container": "#d4e4f6",
+                    "on-background": "#191c1d",
+                    "on-secondary-container": "#576675",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#b9c8da",
+                    "outline": "#727783",
+                    "on-tertiary-fixed": "#001f28",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#394857",
+                    "background": "#f8f9fa",
+                    "on-primary-container": "#c5dbff",
+                    "on-error-container": "#93000a",
+                    "primary": "#004983",
+                    "tertiary-fixed": "#b6ebff",
+                    "on-surface-variant": "#424752",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#9be4ff",
+                    "surface-bright": "#f8f9fa",
+                    "primary-fixed": "#d3e4ff",
+                    "inverse-surface": "#2e3132"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .signature-gradient {
+            background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+        }
+        .glass-overlay {
+            backdrop-filter: blur(20px);
+            background: rgba(248, 249, 250, 0.8);
+        }
+        .ambient-glow {
+            box-shadow: 0 0 32px 0 rgba(25, 28, 29, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="bg-white/80 dark:bg-slate-900/80 backdrop-blur-md docked full-width top-0 sticky z-50">
+<div class="flex justify-between items-center w-full px-8 h-16 max-w-[1920px] mx-auto">
+<div class="flex items-center gap-12">
+<span class="text-xl font-bold tracking-tight text-blue-900 dark:text-blue-100 font-headline">Clinical Horizon</span>
+<div class="hidden md:flex gap-8">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 pb-1" href="#">Equipment</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">Visitors</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">Billing</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-colors" href="#">API Docs</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-sm">search</span>
+<input class="bg-surface-container-high border-none rounded-full pl-10 pr-4 py-2 text-sm focus:ring-2 ring-primary transition-all w-64" placeholder="Search assets..." type="text"/>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-all duration-200 p-2 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container-highest ring-1 ring-outline-variant">
+<img alt="Chief Medical Officer Profile" class="w-full h-full object-cover" data-alt="professional portrait of a senior physician in a clean clinical setting with soft natural light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgiO7Q7Y_gmBWvb9Z2It9H2o89x_G5xuqQD5P_i1S_hvc9r8tSctBtXuMWshdAkV2XyidzlE5h05bPLWr7FpwPNgLb2LpdftBwVbpX7pAC7FHJ-468Wb8j-GP0pNMZyMGm64jLRQ7IwPkbA2zBHpHZmajMwOs9TVN4dNbjKZHNzP1e_OMPp0yKwXu1e55qDtW0GqGiYybOsbiuciQiZ2nn8A7XLGHnNvPlXFdVDE4D1ZXiCsk7ObeudlkCqrxmPSs1LWWHP4ZuQS3E"/>
+</div>
+</div>
+</div>
+</div>
+</nav>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 bg-slate-50 dark:bg-slate-950 flex flex-col py-6 pr-4 border-r border-slate-100/10 z-40 hidden xl:flex">
+<div class="px-6 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl signature-gradient flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-blue-900 dark:text-blue-50 font-headline leading-tight">Medical Ops</h2>
+<p class="text-xs text-slate-500 font-medium">Clinical Horizon</p>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-4 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="clinical_notes">clinical_notes</span>
+<span class="font-medium">Operations</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 bg-blue-50 dark:bg-blue-900/20 text-blue-700 dark:text-blue-300 rounded-r-full font-bold" href="#">
+<span class="material-symbols-outlined" data-icon="inventory_2" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="font-medium">Asset Log</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="badge">badge</span>
+<span class="font-medium">Registry</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-medium">Finance</span>
+</a>
+<a class="flex items-center gap-4 px-6 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 hover:bg-blue-50/50 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+<span class="font-medium">Developer</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-3 px-4 rounded-xl signature-gradient text-white font-bold flex items-center justify-center gap-2 ambient-glow scale-100 hover:scale-[1.02] transition-transform active:scale-98">
+<span class="material-symbols-outlined text-sm">emergency</span>
+<span>Emergency Alert</span>
+</button>
+<div class="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-4 px-4 py-2 text-slate-500 hover:text-blue-600 text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-error hover:opacity-80 text-sm" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span>
+<span>Sign Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 xl:ml-64 p-8 bg-surface">
+<!-- Header Section -->
+<header class="mb-12">
+<div class="flex justify-between items-end">
+<div>
+<h1 class="text-4xl font-extrabold font-headline text-primary tracking-tight mb-2">Asset Inventory</h1>
+<p class="text-on-surface-variant font-medium">Real-time tracking of critical hospital infrastructure.</p>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 rounded-xl bg-surface-container-highest text-primary font-bold hover:bg-surface-container-high transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">filter_list</span>
+                            Filter
+                        </button>
+<button class="px-6 py-2.5 rounded-xl signature-gradient text-white font-bold hover:opacity-90 transition-all flex items-center gap-2 ambient-glow">
+<span class="material-symbols-outlined text-lg">add</span>
+                            Add Asset
+                        </button>
+</div>
+</div>
+<!-- Quick Stats Bento -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-glow">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Total Units</p>
+<h3 class="text-3xl font-extrabold font-headline text-primary">1,402</h3>
+<div class="mt-4 flex items-center gap-1 text-tertiary-container text-sm">
+<span class="material-symbols-outlined text-sm">trending_up</span>
+<span>+12 this month</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-glow">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Active Utilization</p>
+<h3 class="text-3xl font-extrabold font-headline text-primary">88%</h3>
+<div class="w-full bg-surface-container-highest h-1.5 rounded-full mt-4 relative overflow-hidden">
+<div class="absolute inset-y-0 left-0 bg-primary w-[88%] rounded-full shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-glow">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Maintenance Required</p>
+<h3 class="text-3xl font-extrabold font-headline text-error">14</h3>
+<div class="mt-4 flex items-center gap-2">
+<span class="px-2 py-0.5 rounded-full bg-error-container text-error text-[10px] font-bold uppercase">Critical</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl ambient-glow">
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-wider mb-2">Disinfected/Ready</p>
+<h3 class="text-3xl font-extrabold font-headline text-tertiary-fixed-dim" style="color: #006880;">942</h3>
+<p class="mt-4 text-sm text-on-surface-variant">Available for dispatch</p>
+</div>
+</div>
+</header>
+<!-- Inventory Grid -->
+<section class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold font-headline text-primary">Live Inventory Monitor</h2>
+<div class="flex gap-4">
+<span class="text-sm font-medium text-on-surface-variant">Sort by: <button class="text-primary font-bold">Recent</button></span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-8">
+<!-- Asset Card 1: Ventilator -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">VN-882-X</span>
+<h4 class="text-2xl font-extrabold font-headline text-primary leading-tight">Advanced Ventilator S3</h4>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-on-tertiary-fixed-variant text-xs font-bold">Active</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Current Location</span>
+<span class="font-bold text-primary">ICU - Bed 04</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Last Inspection</span>
+<span class="text-on-surface">Oct 24, 2023</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Oxygen Efficiency</span>
+<span class="text-tertiary font-bold">99.4%</span>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 py-3 text-sm font-bold text-primary hover:bg-surface-container-low rounded-xl transition-all border border-primary/10">View Metrics</button>
+<button class="flex-1 py-3 text-sm font-bold text-white signature-gradient rounded-xl transition-all shadow-sm">Manage</button>
+</div>
+</div>
+<!-- Asset Card 2: Monitor -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">MN-104-Y</span>
+<h4 class="text-2xl font-extrabold font-headline text-primary leading-tight">Vitals Monitor Pro</h4>
+</div>
+<span class="px-3 py-1 rounded-full bg-error-container text-error text-xs font-bold">Maintenance</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Current Location</span>
+<span class="font-bold text-on-surface">Tech Bay 2</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Alert Log</span>
+<span class="text-error font-bold">Sensor Calibration Failure</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Downtime</span>
+<span class="text-on-surface">14h 22m</span>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 py-3 text-sm font-bold text-error bg-error-container/20 hover:bg-error-container/40 rounded-xl transition-all">Request Service</button>
+<button class="flex-1 py-3 text-sm font-bold text-primary hover:bg-surface-container-low rounded-xl transition-all border border-primary/10">History</button>
+</div>
+</div>
+<!-- Asset Card 3: Infusion Pump -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">IP-551-A</span>
+<h4 class="text-2xl font-extrabold font-headline text-primary leading-tight">Infusion Pump Smart</h4>
+</div>
+<span class="px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container text-xs font-bold">Disinfected</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Current Location</span>
+<span class="font-bold text-primary">Ward 4 - Storage</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Battery Status</span>
+<span class="text-on-surface">100%</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Cleaned By</span>
+<span class="text-on-surface">Staff #8192</span>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="w-full py-3 text-sm font-bold text-white signature-gradient rounded-xl transition-all shadow-sm">Assign to Bed</button>
+</div>
+</div>
+<!-- Asset Card 4: Bed Module -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">BD-092-K</span>
+<h4 class="text-2xl font-extrabold font-headline text-primary leading-tight">Patient Bed Series X</h4>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-on-tertiary-fixed-variant text-xs font-bold">Occupied</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Room</span>
+<span class="font-bold text-primary">Ward A - 402</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Smart Mattress</span>
+<span class="text-tertiary font-bold">Nominal</span>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 py-3 text-sm font-bold text-primary hover:bg-surface-container-low rounded-xl transition-all border border-primary/10">Controls</button>
+<button class="flex-1 py-3 text-sm font-bold text-white signature-gradient rounded-xl transition-all shadow-sm">Details</button>
+</div>
+</div>
+<!-- Asset Card 5: Portable X-Ray -->
+<div class="bg-surface-container-lowest rounded-xl p-8 relative overflow-hidden group hover:translate-y-[-4px] transition-all duration-300">
+<div class="flex justify-between items-start mb-6">
+<div>
+<span class="text-xs font-bold text-outline uppercase tracking-widest">XR-221-Z</span>
+<h4 class="text-2xl font-extrabold font-headline text-primary leading-tight">Mobile Radiography</h4>
+</div>
+<span class="px-3 py-1 rounded-full bg-tertiary/10 text-on-tertiary-fixed-variant text-xs font-bold">In Use</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Last Known</span>
+<span class="font-bold text-primary">Radiology Floor 2</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-on-surface-variant">Charge Level</span>
+<span class="text-on-surface">42%</span>
+</div>
+</div>
+<div class="flex gap-3 mt-auto">
+<button class="w-full py-3 text-sm font-bold text-primary hover:bg-surface-container-low rounded-xl transition-all border border-primary/10">Locate Unit</button>
+</div>
+</div>
+<!-- Maintenance CTA Bento Slot -->
+<div class="rounded-xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center p-8 text-center bg-surface-container-low/50">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center text-primary mb-4 ambient-glow">
+<span class="material-symbols-outlined text-3xl">build_circle</span>
+</div>
+<h4 class="text-xl font-bold font-headline text-on-surface mb-2">Mass Request Service</h4>
+<p class="text-sm text-on-surface-variant mb-6">Need to schedule maintenance for multiple units at once?</p>
+<button class="px-8 py-3 rounded-xl bg-on-surface text-surface font-bold hover:opacity-90 transition-all">Start Batch Request</button>
+</div>
+</div>
+</section>
+</main>
+</div>
+<!-- Mobile Bottom Navigation -->
+<div class="md:hidden fixed bottom-0 left-0 right-0 glass-overlay border-t border-outline-variant/20 px-6 py-4 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">inventory_2</span>
+<span class="text-[10px] font-bold">Assets</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">clinical_notes</span>
+<span class="text-[10px] font-bold">Log</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</button>
+</div>
+</body></html>
