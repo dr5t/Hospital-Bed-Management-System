@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patient Admission | Clinical Horizon</title>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: Manrope & Inter -->
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f3f4f5",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#004882",
+                      "on-primary-fixed": "#001c38",
+                      "secondary-fixed": "#d4e4f6",
+                      "primary-fixed": "#d3e4ff",
+                      "on-secondary-fixed-variant": "#394857",
+                      "inverse-primary": "#a3c9ff",
+                      "on-tertiary": "#ffffff",
+                      "surface-bright": "#f8f9fa",
+                      "on-error-container": "#93000a",
+                      "tertiary": "#004e61",
+                      "on-surface": "#191c1d",
+                      "tertiary-fixed": "#b6ebff",
+                      "error-container": "#ffdad6",
+                      "error": "#ba1a1a",
+                      "on-secondary": "#ffffff",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-tertiary-fixed-variant": "#004e60",
+                      "surface-tint": "#27609d",
+                      "on-secondary-container": "#576675",
+                      "inverse-surface": "#2e3132",
+                      "outline-variant": "#c2c6d4",
+                      "surface-container-lowest": "#ffffff",
+                      "primary": "#004983",
+                      "secondary-fixed-dim": "#b9c8da",
+                      "outline": "#727783",
+                      "on-error": "#ffffff",
+                      "primary-container": "#28619e",
+                      "on-surface-variant": "#424752",
+                      "tertiary-fixed-dim": "#57d5fc",
+                      "on-tertiary-container": "#9be4ff",
+                      "on-tertiary-fixed": "#001f28",
+                      "on-background": "#191c1d",
+                      "surface": "#f8f9fa",
+                      "background": "#f8f9fa",
+                      "primary-fixed-dim": "#a3c9ff",
+                      "secondary-container": "#d4e4f6",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-highest": "#e1e3e4",
+                      "surface-dim": "#d9dadb",
+                      "secondary": "#51606f",
+                      "on-secondary-fixed": "#0d1d2a",
+                      "surface-variant": "#e1e3e4",
+                      "on-primary-container": "#c5dbff",
+                      "tertiary-container": "#006880",
+                      "surface-container": "#edeeef"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "fontFamily": {
+                      "headline": ["Manrope"],
+                      "body": ["Inter"],
+                      "label": ["Inter"]
+              }
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .step-active {
+            @apply border-primary text-primary;
+        }
+        .step-inactive {
+            @apply border-outline-variant text-on-surface-variant;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        h1, h2, h3, .brand-font {
+            font-family: 'Manrope', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar -->
+<header class="fixed top-0 z-50 w-full h-16 px-8 flex justify-between items-center bg-slate-50 dark:bg-slate-900 font-['Manrope'] tracking-tight">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-900 dark:text-blue-200">Clinical Horizon</span>
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 dark:bg-slate-800 border-none rounded-full w-64 focus:ring-2 focus:ring-primary text-sm" placeholder="Search patients, beds, or staff..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors scale-95 active:duration-75">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors scale-95 active:duration-75">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="Chief Nursing Officer Profile" data-alt="professional portrait of a senior medical director in a hospital setting with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAZxHZUuxXN8as6-vMXotvm2QR1cvAUhJ4fcKMRc9kO8qR3STZA60c8S5Svm0JMvLCYemXnhkLNLhE8bRtmzd3nq0NEoVKQzrXsLv_dEVX_msMw7o5KhDagAACek6cgdh3yJvqkGdpTluI2lZvbm3AeTrok5ALj7oMz1wpNv3zaYfQyb_ctO8Dv8hwAPBE7GtKVqxvwz4w7w6IIF-Z0187gXswRNyxOTsVzcjlsGZsMRp82QVKtj2yClt3IXPz3I1uUfLToB11LNCH5"/>
+</div>
+</div>
+</header>
+<div class="flex pt-16">
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 h-[calc(100vh-64px)] w-72 flex flex-col py-6 bg-slate-100 dark:bg-slate-950 font-['Inter'] font-medium shadow-[32px_0_32px_0_rgba(0,0,0,0.02)] z-40">
+<div class="px-6 mb-8 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_hospital</span>
+</div>
+<div>
+<h2 class="text-lg font-black text-blue-900 dark:text-white leading-none">Ward Management</h2>
+<p class="text-xs text-slate-500 uppercase tracking-widest mt-1">Central Command</p>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">emergency</span>
+<span>Emergency (ER)</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">monitor_heart</span>
+<span>Intensive Care (ICU)</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">medical_services</span>
+<span>Surgery Ward</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 hover:translate-x-1 transition-transform duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined">bed</span>
+<span>General Medicine</span>
+</a>
+</nav>
+<div class="px-6 py-4">
+<button class="w-full py-3 bg-gradient-to-br from-primary to-primary-container text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity">
+                    Quick Admit
+                </button>
+</div>
+<footer class="px-4 mt-auto border-t border-slate-200/50 pt-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 transition-colors" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 hover:text-blue-700 transition-colors" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</footer>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-1 min-h-[calc(100vh-64px)] bg-surface p-12">
+<div class="max-w-5xl mx-auto">
+<!-- Header & Breadcrumb -->
+<div class="mb-10">
+<nav class="flex text-sm text-on-surface-variant mb-4 gap-2 items-center">
+<span>Admissions</span>
+<span class="material-symbols-outlined text-xs">chevron_right</span>
+<span class="text-primary font-medium">New Patient Entry</span>
+</nav>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight mb-2">Patient Admission</h1>
+<p class="text-on-surface-variant text-lg">Initiate a new clinical record and assign ward resources.</p>
+</div>
+<!-- Stepper -->
+<div class="flex items-center justify-between mb-12 relative">
+<div class="absolute top-1/2 left-0 w-full h-0.5 bg-surface-container-highest -z-10 -translate-y-1/2"></div>
+<!-- Step 1 Active -->
+<div class="flex flex-col items-center gap-3 bg-surface px-4">
+<div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-bold ring-4 ring-primary/20">1</div>
+<span class="text-sm font-bold text-primary">Patient Information</span>
+</div>
+<!-- Step 2 Inactive -->
+<div class="flex flex-col items-center gap-3 bg-surface px-4">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant bg-surface-container-low text-on-surface-variant flex items-center justify-center font-bold">2</div>
+<span class="text-sm font-medium text-on-surface-variant">Ward &amp; Bed Selection</span>
+</div>
+<!-- Step 3 Inactive -->
+<div class="flex flex-col items-center gap-3 bg-surface px-4">
+<div class="w-10 h-10 rounded-full border-2 border-outline-variant bg-surface-container-low text-on-surface-variant flex items-center justify-center font-bold">3</div>
+<span class="text-sm font-medium text-on-surface-variant">Review &amp; Confirm</span>
+</div>
+</div>
+<!-- Form Card -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Left: Main Form Fields -->
+<div class="lg:col-span-2 space-y-8">
+<div class="bg-surface-container-lowest rounded-full p-8 shadow-[0px_32px_64px_-12px_rgba(0,0,0,0.06)]">
+<h2 class="headline-sm text-xl font-bold text-primary mb-8 flex items-center gap-2">
+<span class="material-symbols-outlined">person_add</span>
+                                Primary Identity Details
+                            </h2>
+<div class="grid grid-cols-2 gap-x-8 gap-y-10">
+<div class="col-span-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Full Legal Name</label>
+<input class="w-full bg-surface-container-high border-none border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-lg p-3 text-lg transition-all" placeholder="e.g. Jonathan Aris" type="text"/>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Date of Birth</label>
+<div class="relative">
+<input class="w-full bg-surface-container-high border-none border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-lg p-3 text-lg transition-all" type="date"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Gender Identity</label>
+<select class="w-full bg-surface-container-high border-none border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-lg p-3 text-lg transition-all appearance-none">
+<option>Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Non-binary</option>
+<option>Prefer not to say</option>
+</select>
+</div>
+<div class="col-span-2">
+<label class="block text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-2">Priority Level</label>
+<div class="flex gap-4">
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="priority" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-outline-variant peer-checked:border-tertiary peer-checked:bg-tertiary-fixed/30 flex items-center justify-center gap-2 transition-all">
+<div class="w-2 h-2 rounded-full bg-tertiary"></div>
+<span class="font-bold text-tertiary">Routine</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input checked="" class="hidden peer" name="priority" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-outline-variant peer-checked:border-primary peer-checked:bg-primary-fixed/30 flex items-center justify-center gap-2 transition-all">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-bold text-primary">Urgent</span>
+</div>
+</label>
+<label class="flex-1 cursor-pointer group">
+<input class="hidden peer" name="priority" type="radio"/>
+<div class="p-4 rounded-xl border-2 border-outline-variant peer-checked:border-error peer-checked:bg-error-container flex items-center justify-center gap-2 transition-all">
+<div class="w-2 h-2 rounded-full bg-error"></div>
+<span class="font-bold text-error">Emergency</span>
+</div>
+</label>
+</div>
+</div>
+</div>
+</div>
+<!-- Secondary Info (Editorial style) -->
+<div class="bg-surface-container-low rounded-full p-8">
+<h2 class="headline-sm text-lg font-bold text-on-surface mb-6">Medical History Summary</h2>
+<textarea class="w-full bg-white/50 border-none border-b-2 border-transparent focus:border-primary focus:ring-0 rounded-xl p-4 text-on-surface-variant transition-all" placeholder="Briefly describe any chronic conditions, allergies, or immediate symptoms reported during intake..." rows="4"></textarea>
+</div>
+<div class="flex justify-end gap-4 pt-4">
+<button class="px-8 py-3 text-primary font-bold hover:bg-primary-fixed/20 rounded-xl transition-colors">Save as Draft</button>
+<button class="px-10 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all flex items-center gap-2">
+                                Next: Ward Selection
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right: Contextual Helper / Info -->
+<div class="space-y-6">
+<div class="bg-primary p-8 rounded-full text-white overflow-hidden relative">
+<div class="absolute top-0 right-0 -mr-8 -mt-8 w-32 h-32 bg-white/10 rounded-full blur-3xl"></div>
+<h3 class="font-bold text-xl mb-4 leading-tight">Patient Intake Guidance</h3>
+<p class="text-on-primary-container text-sm leading-relaxed mb-6">
+                                Ensure all legal identification matches the clinical portal records. Missing DOB or Gender may delay insurance processing.
+                            </p>
+<ul class="space-y-3 text-sm">
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Verify Photo ID</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Confirm Next of Kin</span>
+</li>
+<li class="flex items-start gap-2">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span>Consent for Treatment</span>
+</li>
+</ul>
+</div>
+<div class="bg-white border border-outline-variant/10 p-6 rounded-full shadow-sm">
+<h4 class="font-bold text-on-surface mb-4">Staff on Duty</h4>
+<div class="flex flex-col gap-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img alt="Nurse Profile" data-alt="professional medical staff portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYIzhux752-RNa5_QKkqwO09Ews11e9FIRGYIfaeCDj_bn8X4tTorDzv3S_FOY_r8cuz1CsLZOntb3udGURnb5ZwrKbPrY_jH-D4ldPnPPC19HzS08CJ_q8uuR_yzoAZpkG5c2-F2_7Ie08p0e1xOEhS2sAl7oJLwtQvBz4v_2eILyGSKABTDFfN1LFo0lkCNEA-gHoyUVw4OzzVNMPMyTOLGaA4dTY_ZAz80-zLMJVTSbU38cpEl6OGSGCNW001jnigFO3eEzocY5"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-none">Nurse Elena Vance</p>
+<p class="text-xs text-on-surface-variant">Triage Specialist</p>
+</div>
+<span class="ml-auto w-2 h-2 rounded-full bg-green-500"></span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden">
+<img alt="Doctor Profile" data-alt="doctor in white coat medical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtfBmOY5xD9rYcHxvbP839zxitowB_4TBLpfZHeP22YxPdTRPAu1qb7kyMmSs3ypkukPW5kNDL3m7Hv5Qu8k6tXQPduRXCAZOWnzBA59oJAfiXC3mk9xQ_P9rXWBDPJW3Nry6P3DCITL3K5gcZKHPUiLOHmVD9VkPHHuOArpDavVV-GbGT2L9KxUQO55ZvmFAAif3T2fW_-T4fohYulFJaYsUP5A0ix6O_yYF1fzGaMYBCNGo-G9SkS078RzVGSh3b7G5fSgLxUBEH"/>
+</div>
+<div>
+<p class="text-sm font-bold leading-none">Dr. Julian Reed</p>
+<p class="text-xs text-on-surface-variant">Attending Physician</p>
+</div>
+<span class="ml-auto w-2 h-2 rounded-full bg-green-500"></span>
+</div>
+</div>
+</div>
+<div class="relative rounded-full overflow-hidden aspect-video group">
+<img class="w-full h-full object-cover" data-alt="modern luxury hospital hallway with wide windows and sunlight streaming through" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClhjh2zquNYaBWEKuBuv12i3CsGH_k-MaSy1HfJsQna5Lzvt1HDwDmYnJj6aoWELBdcaUTY4QgQFEsSeRgNFEH9KYJyWu_6NM-Ue8nLuRUiuFO8Xz5MRSOrFApLezxcn-_Frw5ifSXz7PdXQAQHi0h7gECJWN4-8jENeOo9T2jbj9dm-8iPHQB67JmaNROabQlfYeCQcbS2yA1_bV6OvRa1zhMrZtoYADlprHXAPzZJVspfn8FYmwzP9vy__2jZtyQV8TzTNhtN2oM"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 to-transparent flex items-end p-6">
+<p class="text-white text-xs font-medium italic">"Designing calm into clinical workflows."</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Background Decoration for Horizon Feel -->
+<div class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[120px] -z-10 translate-x-1/2 translate-y-1/2"></div>
+<div class="fixed top-0 left-0 w-[400px] h-[400px] bg-tertiary/5 rounded-full blur-[100px] -z-10 -translate-x-1/2 -translate-y-1/2"></div>
+</body></html>

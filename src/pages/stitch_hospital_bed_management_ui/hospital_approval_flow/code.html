@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Hospital Approval Flow | Clinical Horizon Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                "on-primary-fixed-variant": "#004882",
+                "on-tertiary-fixed-variant": "#004e60",
+                "on-primary-fixed": "#001c38",
+                "inverse-on-surface": "#f0f1f2",
+                "tertiary": "#004e61",
+                "on-tertiary-container": "#9be4ff",
+                "on-secondary-container": "#576675",
+                "surface-container-low": "#f3f4f5",
+                "on-secondary-fixed-variant": "#394857",
+                "on-primary-container": "#c5dbff",
+                "secondary-fixed": "#d4e4f6",
+                "surface-dim": "#d9dadb",
+                "surface-container-high": "#e7e8e9",
+                "outline": "#727783",
+                "surface-tint": "#27609d",
+                "surface-bright": "#f8f9fa",
+                "on-error-container": "#93000a",
+                "on-surface": "#191c1d",
+                "surface-container": "#edeeef",
+                "primary-container": "#28619e",
+                "tertiary-fixed-dim": "#57d5fc",
+                "primary-fixed-dim": "#a3c9ff",
+                "on-surface-variant": "#424752",
+                "surface": "#f8f9fa",
+                "secondary-fixed-dim": "#b9c8da",
+                "error-container": "#ffdad6",
+                "surface-variant": "#e1e3e4",
+                "secondary": "#51606f",
+                "surface-container-lowest": "#ffffff",
+                "tertiary-container": "#006880",
+                "on-error": "#ffffff",
+                "primary-fixed": "#d3e4ff",
+                "on-primary": "#ffffff",
+                "inverse-surface": "#2e3132",
+                "inverse-primary": "#a3c9ff",
+                "primary": "#004983",
+                "secondary-container": "#d4e4f6",
+                "on-tertiary": "#ffffff",
+                "on-secondary-fixed": "#0d1d2a",
+                "tertiary-fixed": "#b6ebff",
+                "outline-variant": "#c2c6d4",
+                "surface-container-highest": "#e1e3e4",
+                "on-tertiary-fixed": "#001f28",
+                "on-secondary": "#ffffff",
+                "on-background": "#191c1d",
+                "error": "#ba1a1a",
+                "background": "#f8f9fa"
+            },
+            "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+            },
+            "fontFamily": {
+                "headline": ["Manrope"],
+                "body": ["Inter"],
+                "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .glass-panel {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-0 h-full z-40 flex flex-col bg-slate-100 dark:bg-slate-900 h-screen w-64 border-r-0">
+<div class="p-6">
+<h1 class="text-xl font-bold tracking-tight text-blue-900 dark:text-white">BedLink Admin</h1>
+<p class="text-xs text-slate-500 font-medium tracking-widest uppercase mt-1">Network Control</p>
+</div>
+<nav class="flex-1 px-2 space-y-1 overflow-y-auto">
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label text-sm">Dashboard</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="domain">domain</span>
+<span class="font-label text-sm">Hospital Network</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="bed">bed</span>
+<span class="font-label text-sm">Bed Requests</span>
+</div>
+<!-- ACTIVE TAB: Workflow Approval -->
+<div class="flex items-center gap-3 px-4 py-3 text-blue-700 dark:text-blue-300 font-bold border-r-4 border-blue-700 dark:border-blue-400 bg-slate-200/50 dark:bg-slate-800/50 transition-all">
+<span class="material-symbols-outlined" data-icon="assignment_turned_in">assignment_turned_in</span>
+<span class="font-label text-sm">Workflow Approval</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="leaderboard">leaderboard</span>
+<span class="font-label text-sm">Analytics</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 font-medium hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors duration-200 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label text-sm">System Settings</span>
+</div>
+</nav>
+<div class="p-4 bg-surface-container-low/50">
+<button class="w-full bg-primary text-white py-3 rounded-full font-semibold flex items-center justify-center gap-2 hover:opacity-90 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="add">add</span>
+<span class="text-sm">Add New Hospital</span>
+</button>
+</div>
+<div class="p-4 space-y-1">
+<div class="flex items-center gap-3 px-4 py-2 text-slate-500 font-medium hover:text-blue-700 transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-label text-sm">Support</span>
+</div>
+<div class="flex items-center gap-3 px-4 py-2 text-slate-500 font-medium hover:text-error transition-colors cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-label text-sm">Logout</span>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Shell -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 flex justify-between items-center px-8 z-30 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-lg font-extrabold text-blue-900 dark:text-blue-100">Clinical Horizon Admin</span>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 transition-all" href="#">Network Stats</a>
+<a class="text-blue-700 dark:text-blue-400 font-semibold border-b-2 border-blue-700" href="#">Audit Log</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 text-sm font-semibold text-slate-500 hover:text-blue-600 transition-all">Export Data</button>
+<button class="px-6 py-2 bg-primary text-white rounded-full text-sm font-bold shadow-md transform active:scale-95 transition-all">Approve Pending</button>
+<div class="flex items-center gap-2 ml-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<img class="w-8 h-8 rounded-full object-cover" data-alt="professional male hospital administrator portrait with a calm and confident expression in a bright modern office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCMhHHLDj9wH6PJ66qxjytQ8y4XrR71XtdREjlMOiPbAXO7sLTRXYmFKt3XvEaLZqdcN1mpn1debyxR8KSAPkXJXwVuRPVa_M7Om3W8W2hHLJDj1xjtsUZOQWtuE4mzHGpUw84nVuDNxlzAMt0iezF_wpRW8D41NOQym97j6KKNX6zjun0aOf4KQ4HCHxqoFUgxvssXucJGXBmi3oZ-38n4w_yy7oMzeizoztyi8NTWU8fEep2AEIJBv8rzoZrN2yKJuoUyMGVaeW4p"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-10 min-h-screen">
+<!-- Breadcrumb / Focus Header -->
+<div class="mb-10">
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mb-4">
+<span>Hospital Network</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span>Pending Approvals</span>
+<span class="material-symbols-outlined text-xs" data-icon="chevron_right">chevron_right</span>
+<span class="text-primary font-semibold">St. Jude Medical Center</span>
+</div>
+<div class="flex justify-between items-end">
+<div>
+<h2 class="font-headline text-5xl font-extrabold tracking-tight text-primary mb-2">St. Jude Medical Center</h2>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-1 text-on-surface-variant">
+<span class="material-symbols-outlined text-lg" data-icon="location_on">location_on</span>
+<span class="font-medium">789 Healthcare Way, Los Angeles, CA 90001</span>
+</div>
+<span class="px-3 py-1 bg-error-container text-error text-xs font-bold rounded-full tracking-wider uppercase">Pending Review</span>
+</div>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-3 border-2 border-primary text-primary rounded-full font-bold hover:bg-primary/5 transition-all">
+                        Request Further Info
+                    </button>
+</div>
+</div>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Column: Main Details -->
+<div class="col-span-8 space-y-8">
+<!-- Application Details Section -->
+<section class="bg-surface-container-lowest rounded-full p-8 shadow-sm">
+<h3 class="font-headline text-xl font-bold text-tertiary mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="info">info</span>
+                        Application Details
+                    </h3>
+<div class="grid grid-cols-2 gap-y-8 gap-x-12">
+<div>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-widest mb-1">Founding Date</p>
+<p class="font-headline text-xl text-on-surface font-semibold">May 14, 1982</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-widest mb-1">License ID</p>
+<p class="font-headline text-xl text-on-surface font-semibold">CAL-90210-MED-X</p>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-widest mb-1">Accreditation Status</p>
+<div class="flex items-center gap-2 text-tertiary">
+<span class="material-symbols-outlined text-lg" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+<p class="font-headline text-xl font-semibold">Joint Commission Platinum</p>
+</div>
+</div>
+<div>
+<p class="text-xs text-on-surface-variant font-bold uppercase tracking-widest mb-1">Primary Contact</p>
+<p class="font-headline text-xl text-on-surface font-semibold">Dr. Sarah Jenkins</p>
+<p class="text-sm text-on-surface-variant">Chief Medical Officer • s.jenkins@stjude.med</p>
+</div>
+</div>
+</section>
+<!-- Facility Overview Section -->
+<section class="bg-surface-container-low rounded-full p-8 overflow-hidden relative">
+<!-- Subtle background abstract -->
+<div class="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<h3 class="font-headline text-xl font-bold text-tertiary mb-8 relative z-10">Facility Capacity &amp; Specialized Units</h3>
+<div class="grid grid-cols-4 gap-6 relative z-10">
+<div class="bg-surface-container-lowest p-6 rounded-xl text-center">
+<span class="material-symbols-outlined text-primary text-3xl mb-2" data-icon="bed">bed</span>
+<p class="font-headline text-3xl font-extrabold text-primary">450</p>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Total Beds</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl text-center">
+<span class="material-symbols-outlined text-error text-3xl mb-2" data-icon="emergency">emergency</span>
+<p class="font-headline text-3xl font-extrabold text-error">24/7</p>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Emergency Care</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl text-center">
+<span class="material-symbols-outlined text-tertiary text-3xl mb-2" data-icon="monitor_heart">monitor_heart</span>
+<p class="font-headline text-3xl font-extrabold text-tertiary">85</p>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">ICU Units</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-xl text-center">
+<span class="material-symbols-outlined text-on-primary-fixed-variant text-3xl mb-2" data-icon="helipad">helicopter</span>
+<p class="font-headline text-3xl font-extrabold text-on-primary-fixed-variant">Level 1</p>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-tighter">Trauma Center</p>
+</div>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/30 grid grid-cols-2 gap-8">
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Response Capabilities</p>
+<ul class="space-y-3">
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    Biohazard Containment Level 3
+                                </li>
+<li class="flex items-center gap-3 text-sm font-medium">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+                                    Multi-organ Transplant Surgery
+                                </li>
+</ul>
+</div>
+<div>
+<p class="text-xs font-bold text-on-surface-variant uppercase tracking-widest mb-4">Oxygen Supply</p>
+<div class="w-full h-3 bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[92%] relative">
+<div class="absolute inset-0 bg-white/20 blur-[1px]"></div>
+</div>
+</div>
+<p class="text-right text-xs font-bold text-primary mt-2">92% Reserves Capacity</p>
+</div>
+</div>
+</section>
+<!-- Verification Documents -->
+<section>
+<h3 class="font-headline text-xl font-bold text-tertiary mb-4">Verification Documents</h3>
+<div class="grid grid-cols-3 gap-4">
+<div class="group bg-surface-container-low p-4 rounded-xl flex items-center justify-between cursor-pointer hover:bg-white hover:shadow-md transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<div>
+<p class="text-sm font-bold">Medical_License.pdf</p>
+<p class="text-[10px] text-on-surface-variant">Signed Dec 2023 • 4.2 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+<div class="group bg-surface-container-low p-4 rounded-xl flex items-center justify-between cursor-pointer hover:bg-white hover:shadow-md transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user">verified_user</span>
+<div>
+<p class="text-sm font-bold">Accreditation_Cert.pdf</p>
+<p class="text-[10px] text-on-surface-variant">Signed Jan 2024 • 1.8 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+<div class="group bg-surface-container-low p-4 rounded-xl flex items-center justify-between cursor-pointer hover:bg-white hover:shadow-md transition-all">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary" data-icon="gavel">gavel</span>
+<div>
+<p class="text-sm font-bold">Bylaws_Legal.pdf</p>
+<p class="text-[10px] text-on-surface-variant">Signed Nov 2023 • 12.5 MB</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary transition-colors" data-icon="download">download</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Column: Action Panel & Notes -->
+<div class="col-span-4 space-y-8">
+<!-- Action Panel -->
+<section class="bg-primary p-8 rounded-[2rem] shadow-xl text-white relative overflow-hidden">
+<div class="absolute -bottom-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+<h3 class="font-headline text-2xl font-extrabold mb-6">Decision Authority</h3>
+<div class="space-y-4 relative z-10">
+<button class="w-full py-4 bg-white text-primary rounded-full font-bold flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="check_circle">check_circle</span>
+                            Approve Hospital
+                        </button>
+<button class="w-full py-4 border-2 border-white/40 text-white rounded-full font-bold flex items-center justify-center gap-2 hover:bg-white/10 transition-all">
+<span class="material-symbols-outlined" data-icon="cancel">cancel</span>
+                            Reject Application
+                        </button>
+</div>
+<div class="mt-8 pt-8 border-t border-white/20">
+<p class="text-xs font-bold text-white/60 uppercase tracking-widest mb-4">Assigned Auditor</p>
+<div class="flex items-center gap-4">
+<img class="w-12 h-12 rounded-full border-2 border-white/20 object-cover" data-alt="professional female clinical auditor portrait with glasses in a soft lit modern medical facility environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-QIqwvNeU5Q3NRpQ_9cPzPnxoghIVVF2Y7PNYnauspnQI6yDu1isYEE0LQB6shbUHjSElVaB29e8kQoebcN-U93sI8N0j34P71XHythq5HcAy4Qf60DllLxRgX-XkP7pY94v04_6Qvsoz7YAmGYfRy-D3jZ1dHvECpu6Jdhro5bRuI9Z4F1Gr0eHfD_okn54U4kEJeuFNssMvFlY1RD5pIcjFsul-Bd9L-67HS4nkJnHkXbh1qZfiCy_jkqurePkEKvu5ylVRhRHD"/>
+<div>
+<p class="font-bold">Admin Maria Voss</p>
+<p class="text-xs text-white/70">Compliance Department</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Notes / Comments -->
+<section class="bg-surface-container-high rounded-full p-8">
+<h3 class="font-headline text-lg font-bold text-on-surface mb-4">Internal Audit Notes</h3>
+<textarea class="w-full bg-surface-container-lowest border-none rounded-xl p-4 text-sm font-body text-on-surface-variant focus:ring-2 focus:ring-primary h-40 resize-none placeholder:text-slate-400" placeholder="Add internal notes regarding the hospital infrastructure, compliance status, or conversation history..."></textarea>
+<div class="mt-4 space-y-4">
+<div class="bg-surface/50 p-4 rounded-xl">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-primary">System Log</span>
+<span class="text-[10px] text-on-surface-variant">2h ago</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Document 'Accreditation_Cert.pdf' verified against state database. Authentic.</p>
+</div>
+<div class="bg-surface/50 p-4 rounded-xl">
+<div class="flex justify-between items-start mb-1">
+<span class="text-xs font-bold text-primary">Maria Voss</span>
+<span class="text-[10px] text-on-surface-variant">5h ago</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Initial facility walk-through confirmed ICU capacity matches claim.</p>
+</div>
+</div>
+</section>
+<!-- Map / Location Context -->
+<section class="rounded-[2rem] overflow-hidden shadow-sm h-48 relative">
+<div class="absolute inset-0 bg-slate-200">
+<img class="w-full h-full object-cover grayscale opacity-50" data-alt="abstract architectural rendering of a modern minimalist city map with blue and grey tones" data-location="Los Angeles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkUblMuqFqde66RG5LwdSvrGM3L-t7Gp_T3sCxej61zDjJPKAsoSpstcUbw71HYgdGLY3zR-dYfW1KrIaQ3L4k7xMI_sFQ7mMfbkKh4sBqLpIED9QvwRFnn1rJ6nUVzlzoSGgA9yH7jpct75BEIbM036-Fyjpu9UyL3IuykSjotsmPNS4QjN4JtUWfE3Tm7bslzbq7JgxsQaJu-RGk2jS0kXHCO00qTAuIQrRlZ8Tv7OcEcpv9dhDq3w8zg0U52QlWtBL3Hp8whWzO"/>
+</div>
+<div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 to-transparent"></div>
+<div class="absolute bottom-4 left-6 flex items-center gap-2">
+<div class="p-2 bg-primary text-white rounded-full">
+<span class="material-symbols-outlined text-sm" data-icon="location_searching">location_searching</span>
+</div>
+<p class="text-white text-xs font-bold">View Regional Density</p>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>

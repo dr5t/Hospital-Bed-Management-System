@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bed Inventory | Clinical Horizon</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#001f28",
+                        "on-surface": "#191c1d",
+                        "surface-container-high": "#e7e8e9",
+                        "primary": "#004983",
+                        "secondary": "#51606f",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container": "#edeeef",
+                        "surface-container-highest": "#e1e3e4",
+                        "secondary-container": "#d4e4f6",
+                        "on-surface-variant": "#424752",
+                        "on-primary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "tertiary": "#004e61",
+                        "surface-variant": "#e1e3e4",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "on-primary-fixed-variant": "#004882",
+                        "outline-variant": "#c2c6d4",
+                        "on-tertiary-fixed-variant": "#004e60",
+                        "surface": "#f8f9fa",
+                        "inverse-surface": "#2e3132",
+                        "on-tertiary-container": "#9be4ff",
+                        "surface-tint": "#27609d",
+                        "secondary-fixed-dim": "#b9c8da",
+                        "tertiary-fixed-dim": "#57d5fc",
+                        "on-error-container": "#93000a",
+                        "surface-dim": "#d9dadb",
+                        "on-primary-fixed": "#001c38",
+                        "on-background": "#191c1d",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#d3e4ff",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary-fixed": "#d4e4f6",
+                        "tertiary-fixed": "#b6ebff",
+                        "tertiary-container": "#006880",
+                        "on-secondary-fixed-variant": "#394857",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#a3c9ff",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "on-secondary-container": "#576675",
+                        "primary-container": "#28619e",
+                        "on-primary-container": "#c5dbff",
+                        "surface-bright": "#f8f9fa",
+                        "outline": "#727783"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        h1, h2, h3, .font-headline { font-family: 'Manrope', sans-serif; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen flex overflow-hidden">
+<!-- SideNavBar (Authority: JSON & Design System) -->
+<aside class="fixed left-0 top-0 h-full flex flex-col py-6 bg-slate-100 dark:bg-slate-950 h-screen w-72 flex-shrink-0 shadow-[32px_0_32px_0_rgba(0,0,0,0.02)] z-50 font-['Inter'] font-medium">
+<div class="px-8 mb-10 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg overflow-hidden">
+<img alt="Hospital Logo" data-alt="Stylized hospital emblem icon with clinical blue and white medical cross aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBt3wKPgJWarGjww3Pjy7BsDA9lnelr89h0fIsGWRKltMZvsa3KV5DrqZXeWtOuJUh7xhHSTi0HsHjRUJnDxZpT3syOCEPbO9jGv69AU4SeGtIDiqJwHIox8tN7zvbgXdsoVpmj5Luk_jZ1IbXjCb8slf2GJZcm_hgnRb39nbkGFIx1PNrWlhO5fwPDhMI3ZQKoj8q4-lO9Z9Cj4DyCFdGAbHkut4yHT-zV12fo9EfyHyeX_q-3HElyCSf0o-gf0RUoSZ-ZHmdK_pI1"/>
+</div>
+<div>
+<h2 class="text-lg font-black text-blue-900 dark:text-white leading-tight">Ward Management</h2>
+<p class="text-xs text-slate-500 uppercase tracking-widest font-bold">Central Command</p>
+</div>
+</div>
+<nav class="flex-1 space-y-2 px-4 overflow-y-auto no-scrollbar">
+<!-- Nav Item 1 -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:text-blue-700 dark:hover:text-blue-200 hover:translate-x-1 transition-transform text-slate-600 dark:text-slate-400 duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="font-semibold">Emergency (ER)</span>
+</a>
+<!-- Nav Item 2 -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:text-blue-700 dark:hover:text-blue-200 hover:translate-x-1 transition-transform text-slate-600 dark:text-slate-400 duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="monitor_heart">monitor_heart</span>
+<span class="font-semibold">Intensive Care (ICU)</span>
+</a>
+<!-- Nav Item 3 -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl hover:text-blue-700 dark:hover:text-blue-200 hover:translate-x-1 transition-transform text-slate-600 dark:text-slate-400 duration-200 ease-in-out group" href="#">
+<span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+<span class="font-semibold">Surgery Ward</span>
+</a>
+<!-- Nav Item 4: ACTIVE (Matching "Bed Inventory" intent) -->
+<a class="flex items-center gap-4 px-4 py-3 rounded-xl text-blue-900 dark:text-blue-100 font-bold border-r-4 border-blue-800 dark:border-blue-400 bg-white/50 dark:bg-white/5 duration-200 ease-in-out" href="#">
+<span class="material-symbols-outlined" data-icon="bed">bed</span>
+<span class="font-semibold">General Medicine</span>
+</a>
+</nav>
+<div class="px-6 mt-auto">
+<button class="w-full py-4 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                Quick Admit
+            </button>
+<div class="mt-8 space-y-2 border-t border-slate-200 pt-6">
+<a class="flex items-center gap-4 px-4 py-2 text-slate-500 hover:text-blue-700 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-4 px-4 py-2 text-slate-500 hover:text-error transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="text-sm">Logout</span>
+</a>
+</div>
+</div>
+</aside>
+<main class="flex-1 ml-72 min-h-screen flex flex-col relative overflow-hidden">
+<!-- TopNavBar (Authority: JSON & Design System) -->
+<header class="flex justify-between items-center w-full px-8 h-16 bg-slate-50 dark:bg-slate-900 font-['Manrope'] tracking-tight fixed top-0 z-50">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold text-blue-900 dark:text-blue-200">Clinical Horizon</span>
+<div class="relative w-96">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-slate-100 border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-primary/20" placeholder="Search Patient or Bed ID..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-1">
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors rounded-full">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3">
+<div class="text-right">
+<p class="text-xs font-bold text-blue-900">Dr. Sarah Jenkins</p>
+<p class="text-[10px] text-slate-500">Chief Nursing Officer</p>
+</div>
+<img alt="Chief Nursing Officer Profile" class="w-10 h-10 rounded-full border-2 border-primary/20 p-0.5" data-alt="Portrait of a professional healthcare leader in a modern clinical setting, soft focus laboratory background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-dBklYp-Kfq_5l5MPWbzTlBHToIlL34_je0efbxaWdOFPn-XF2j3PJ9X5lYrFxfM_k0ZWl_P7lRcSf58yR-w1re1G31CVMWSNzHsfq0Dt6D4bqSXw_qQiq3s58NqRbXcGEUVFyttwBLxobu9icNnqjzDf_5X9kFRcHNm84IG8c-sZtVhxttYK9vlh9rgx6mDXXsLcuCPW_6NyPodNBb-3ohq8JHTvp_Rt9nD25DwZfnbU44W4-4t4QbAjx-Aq5t_hiXsd55BgwpWv"/>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<div class="mt-16 p-8 flex-1 overflow-y-auto bg-surface">
+<!-- Header Section with Stats -->
+<section class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl font-extrabold text-blue-900 tracking-tight mb-2">Bed Inventory</h1>
+<div class="flex items-center gap-4">
+<span class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-full text-xs font-bold uppercase tracking-widest">General Medicine</span>
+<p class="text-on-surface-variant font-medium">Showing <span class="text-primary font-bold">142</span> total units across ward.</p>
+</div>
+</div>
+<!-- Summary Bento -->
+<div class="flex gap-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[32px_0_32px_0_rgba(0,0,0,0.02)] border-b-4 border-tertiary min-w-[140px]">
+<p class="text-[10px] uppercase font-bold text-slate-500 mb-1">Available</p>
+<p class="text-2xl font-headline font-extrabold text-tertiary">38</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[32px_0_32px_0_rgba(0,0,0,0.02)] border-b-4 border-error min-w-[140px]">
+<p class="text-[10px] uppercase font-bold text-slate-500 mb-1">Occupied</p>
+<p class="text-2xl font-headline font-extrabold text-error">94</p>
+</div>
+<div class="bg-surface-container-lowest p-4 rounded-xl shadow-[32_0_32px_0_rgba(0,0,0,0.02)] border-b-4 border-secondary min-w-[140px]">
+<p class="text-[10px] uppercase font-bold text-slate-500 mb-1">Turnover</p>
+<p class="text-2xl font-headline font-extrabold text-secondary">10</p>
+</div>
+</div>
+</section>
+<!-- Filter Bar -->
+<div class="bg-surface-container-low rounded-2xl p-4 mb-8 flex flex-wrap items-center justify-between gap-6">
+<div class="flex flex-wrap items-center gap-3">
+<!-- Ward Select -->
+<div class="relative group">
+<select class="appearance-none bg-surface-container-lowest border-none pl-10 pr-10 py-2.5 rounded-xl text-sm font-semibold text-on-surface-variant focus:ring-2 focus:ring-primary/20 cursor-pointer shadow-sm">
+<option>All Wards</option>
+<option>Emergency (ER)</option>
+<option>Intensive Care (ICU)</option>
+<option>Surgery Ward</option>
+<option selected="">General Medicine</option>
+</select>
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">location_on</span>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">expand_more</span>
+</div>
+<!-- Status Filter -->
+<div class="flex bg-surface-container rounded-xl p-1 shadow-inner">
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold transition-all bg-surface-container-lowest text-primary shadow-sm">All</button>
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:bg-white/50 transition-all">Available</button>
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:bg-white/50 transition-all">Occupied</button>
+<button class="px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:bg-white/50 transition-all">Cleaning</button>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- View Toggle -->
+<div class="flex items-center bg-surface-container-highest rounded-xl p-1">
+<button class="p-2 bg-surface-container-lowest rounded-lg text-primary shadow-sm transition-all">
+<span class="material-symbols-outlined block" data-icon="grid_view">grid_view</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-slate-700 transition-all">
+<span class="material-symbols-outlined block" data-icon="list">list</span>
+</button>
+</div>
+<button class="bg-primary text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="tune">tune</span>
+                        Advanced Filters
+                    </button>
+</div>
+</div>
+<!-- Bed Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+<!-- Bed Card: Occupied -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)] group">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-error-container text-error rounded-lg text-[10px] font-black uppercase tracking-wider">Occupied</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-302</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing B</p>
+</div>
+<div class="flex items-start gap-3 border-t border-slate-50 pt-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary font-bold text-xs">RJ</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Robert J. Wilson</p>
+<p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 14h 22m since admission
+                            </p>
+</div>
+</div>
+</div>
+<!-- Bed Card: Available -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg text-[10px] font-black uppercase tracking-wider">Available</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-304</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing B</p>
+</div>
+<div class="flex flex-col items-center justify-center h-[60px] border-t border-slate-50 pt-4 border-dashed">
+<p class="text-[11px] font-bold text-tertiary uppercase tracking-widest">Ready for Admission</p>
+</div>
+</div>
+<!-- Bed Card: Cleaning -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-secondary-container text-secondary rounded-lg text-[10px] font-black uppercase tracking-wider">Cleaning</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-305</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing B</p>
+</div>
+<div class="w-full bg-surface-container-highest h-1 rounded-full overflow-hidden mt-4">
+<div class="bg-secondary h-full w-2/3 shadow-[0_0_8px_rgba(81,96,111,0.4)]"></div>
+</div>
+<p class="text-[10px] text-right mt-1 text-on-surface-variant font-bold uppercase">65% Progress</p>
+</div>
+<!-- Bed Card: Occupied -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-error-container text-error rounded-lg text-[10px] font-black uppercase tracking-wider">Occupied</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-308</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing A</p>
+</div>
+<div class="flex items-start gap-3 border-t border-slate-50 pt-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary font-bold text-xs">EL</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Lopez</p>
+<p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 2d 04h since admission
+                            </p>
+</div>
+</div>
+</div>
+<!-- Bed Card: Maintenance -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden opacity-75 grayscale-[0.5] transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-surface-container-highest text-on-surface-variant rounded-lg text-[10px] font-black uppercase tracking-wider">Maintenance</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-309</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing A</p>
+</div>
+<div class="flex items-center gap-2 border-t border-slate-50 pt-4">
+<span class="material-symbols-outlined text-error text-lg">build</span>
+<p class="text-[11px] font-bold text-on-surface-variant uppercase">Hardware Issue: Pump Fail</p>
+</div>
+</div>
+<!-- Bed Card: Occupied -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-error-container text-error rounded-lg text-[10px] font-black uppercase tracking-wider">Occupied</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-312</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing C</p>
+</div>
+<div class="flex items-start gap-3 border-t border-slate-50 pt-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary font-bold text-xs">MT</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Mark T. Simmons</p>
+<p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 05h 10m since admission
+                            </p>
+</div>
+</div>
+</div>
+<!-- Bed Card: Available -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-lg text-[10px] font-black uppercase tracking-wider">Available</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-314</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 3 • Wing C</p>
+</div>
+<div class="flex flex-col items-center justify-center h-[60px] border-t border-slate-50 pt-4 border-dashed">
+<p class="text-[11px] font-bold text-tertiary uppercase tracking-widest">Ready for Admission</p>
+</div>
+</div>
+<!-- Bed Card: Occupied -->
+<div class="bg-surface-container-lowest rounded-2xl p-6 relative overflow-hidden transition-all hover:translate-y-[-4px] hover:shadow-[0_20px_40px_rgba(0,0,0,0.04)]">
+<div class="absolute top-0 right-0 p-4">
+<div class="px-2.5 py-1 bg-error-container text-error rounded-lg text-[10px] font-black uppercase tracking-wider">Occupied</div>
+</div>
+<div class="mb-6">
+<h3 class="text-3xl font-headline font-black text-blue-900">GM-401</h3>
+<p class="text-xs text-on-surface-variant font-medium">Floor 4 • Wing A</p>
+</div>
+<div class="flex items-start gap-3 border-t border-slate-50 pt-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-secondary font-bold text-xs">SC</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Connor</p>
+<p class="text-[11px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">schedule</span> 12h 45m since admission
+                            </p>
+</div>
+</div>
+</div>
+<!-- Add Bed Placeholder -->
+<button class="border-2 border-dashed border-slate-200 rounded-2xl p-6 flex flex-col items-center justify-center gap-2 hover:border-primary/50 hover:bg-primary/5 transition-all group">
+<div class="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-all">
+<span class="material-symbols-outlined">add</span>
+</div>
+<p class="text-sm font-bold text-slate-400 group-hover:text-primary transition-all">Register New Bed</p>
+</button>
+</div>
+</div>
+</main>
+<!-- Contextual FAB (Only for Home/Inventory Dashboard) -->
+<button class="fixed bottom-8 right-8 w-16 h-16 bg-primary text-on-primary rounded-full shadow-[0_12px_24px_rgba(0,73,131,0.3)] flex items-center justify-center hover:scale-110 active:scale-95 transition-all z-[60] group">
+<span class="material-symbols-outlined text-3xl" data-icon="add_box">add_box</span>
+<div class="absolute right-full mr-4 bg-inverse-surface text-inverse-on-surface px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 pointer-events-none transition-opacity whitespace-nowrap">
+            Admit New Patient
+        </div>
+</button>
+</body></html>

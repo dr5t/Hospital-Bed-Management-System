@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Horizon | Patient Dashboard</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Icons -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#57d5fc",
+                        "surface-container": "#edeeef",
+                        "on-surface": "#191c1d",
+                        "error-container": "#ffdad6",
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#d3e4ff",
+                        "secondary-fixed": "#d4e4f6",
+                        "on-secondary": "#ffffff",
+                        "on-primary-fixed-variant": "#004882",
+                        "on-primary-fixed": "#001c38",
+                        "tertiary-fixed": "#b6ebff",
+                        "primary-container": "#28619e",
+                        "on-secondary-container": "#576675",
+                        "on-primary-container": "#c5dbff",
+                        "on-secondary-fixed": "#0d1d2a",
+                        "tertiary": "#004e61",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface": "#f8f9fa",
+                        "inverse-primary": "#a3c9ff",
+                        "tertiary-container": "#006880",
+                        "primary": "#004983",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#51606f",
+                        "on-tertiary": "#ffffff",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#004e60",
+                        "secondary-fixed-dim": "#b9c8da",
+                        "inverse-surface": "#2e3132",
+                        "on-primary": "#ffffff",
+                        "secondary-container": "#d4e4f6",
+                        "surface-dim": "#d9dadb",
+                        "on-secondary-fixed-variant": "#394857",
+                        "surface-container-lowest": "#ffffff",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-bright": "#f8f9fa",
+                        "on-background": "#191c1d",
+                        "background": "#f8f9fa",
+                        "surface-tint": "#27609d",
+                        "on-surface-variant": "#424752",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-container": "#9be4ff",
+                        "surface-container-high": "#e7e8e9",
+                        "primary-fixed-dim": "#a3c9ff",
+                        "outline-variant": "#c2c6d4",
+                        "on-tertiary-fixed": "#001f28",
+                        "outline": "#727783"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Manrope"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- TopNavBar (Shared Component JSON Applied) -->
+<header class="bg-slate-50 dark:bg-slate-950 text-blue-700 dark:text-blue-400 font-manrope font-semibold tracking-tight full-width top-0 sticky bg-slate-100 dark:bg-slate-900 flat no shadows flex justify-between items-center w-full px-6 py-3 h-16 z-50">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-bold text-blue-900 dark:text-blue-100">Clinical Horizon</span>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 hover:text-blue-600 dark:hover:text-blue-300 transition-colors scale-95 active:duration-75" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors scale-95 active:duration-75" href="#">Bed Registry</a>
+<a class="text-slate-500 dark:text-slate-400 font-medium hover:text-blue-600 dark:hover:text-blue-300 transition-colors scale-95 active:duration-75" href="#">Patient Portal</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer" data-icon="notifications">notifications</span>
+<div class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></div>
+</div>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer" data-icon="settings">settings</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User profile" data-alt="Portrait of a medical professional with a friendly smile, soft laboratory background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBV109GumUqtDY6So4-_QguCnsS-CDH-b-wedrCfS0i2ZNSyqyRxUlyGkmlVRtIUYdhVt7JwJINXIKX4e7oBnVj4ZB-1pIR49XZXxkTQFl49OieRkmBRkbDgGsdg_gujEGp4tA5SQ0LTykb8BLz4N026ls2b4beY1YTJ_wIKADTx8tE4Gq5AVoVPGZlMgAYhd1zN1Lyq3PWfFONresteSJcxyAiGrJSsJHvTLfpbXpd9zObVr8_1eP_dD_FThqkO_VuZ0nQPk4jEZMA"/>
+</div>
+</div>
+</header>
+<main class="flex min-h-screen">
+<!-- SideNavBar (Shared Component JSON Applied) -->
+<aside class="hidden lg:flex bg-slate-100 dark:bg-slate-900 text-blue-800 dark:text-blue-300 font-manrope text-sm h-screen w-64 fixed left-0 top-16 flex-col h-full border-r-0 p-4">
+<div class="mb-8 px-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="medical_services">medical_services</span>
+</div>
+<div>
+<div class="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">Medical Center</div>
+<div class="text-xs text-slate-500">Central Hub</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<!-- Active Tab -->
+<a class="flex items-center gap-3 px-4 py-3 text-blue-900 dark:text-blue-200 bg-white dark:bg-slate-800 rounded-lg font-bold ease-in-out duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all ease-in-out duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bed">bed</span>
+<span>Bed Registry</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all ease-in-out duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span>Staff Rotas</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all ease-in-out duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span>Patient Portal</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all ease-in-out duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="analytics">analytics</span>
+<span>Analytics</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1 pb-20">
+<button class="w-full bg-error text-white py-3 rounded-xl font-bold mb-4 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined" data-icon="emergency_share">emergency_share</span>
+<span>Emergency Alert</span>
+</button>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<section class="flex-1 lg:ml-64 p-6 lg:p-10 bg-surface">
+<!-- Header Section -->
+<header class="mb-10 max-w-6xl mx-auto">
+<h1 class="text-4xl font-headline font-extrabold tracking-tight text-primary mb-2">Nearby Care Horizons</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl">Locate approved medical facilities with real-time capacity and bed availability across the network.</p>
+</header>
+<!-- Bento Grid Search & Filters -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-6xl mx-auto mb-12">
+<div class="md:col-span-8 bg-surface-container-lowest rounded-xl p-1 flex items-center shadow-sm">
+<div class="flex-1 flex items-center px-4">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="w-full border-none focus:ring-0 bg-transparent text-on-surface placeholder:text-outline py-4" placeholder="Search hospitals, zip codes, or specialties..." type="text"/>
+</div>
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-semibold m-1 flex items-center gap-2">
+<span>Locate</span>
+<span class="material-symbols-outlined text-sm" data-icon="near_me">near_me</span>
+</button>
+</div>
+<div class="md:col-span-4 flex gap-4">
+<div class="flex-1 bg-surface-container-low rounded-xl p-4 flex flex-col justify-center">
+<span class="text-xs font-bold text-on-secondary-container uppercase tracking-widest mb-1">Active Filter</span>
+<span class="text-primary font-headline font-bold flex items-center gap-1">
+                            Critical Care <span class="material-symbols-outlined text-sm" data-icon="expand_more">expand_more</span>
+</span>
+</div>
+<div class="w-16 bg-surface-container-low rounded-xl flex items-center justify-center cursor-pointer hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="tune">tune</span>
+</div>
+</div>
+</div>
+<!-- Content Area: Map & List Split -->
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-10 max-w-6xl mx-auto">
+<!-- Hospital List -->
+<div class="xl:col-span-5 space-y-6">
+<h2 class="text-headline-sm font-bold text-primary flex items-center gap-2">
+<span class="material-symbols-outlined" data-icon="list">list</span>
+                        Network Facilities
+                    </h2>
+<!-- Hospital Card 1 -->
+<div class="group bg-surface-container-lowest rounded-xl p-6 transition-all hover:scale-[1.01]">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-on-surface">St. Jude Medical Center</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+<span>2.4 miles • West Hollywood</span>
+</div>
+</div>
+<div class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-xs font-bold flex items-center gap-1">
+<span class="material-symbols-outlined text-[10px]" data-icon="bolt">bolt</span>
+                                FAST TRACK
+                            </div>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-container-low p-3 rounded-lg text-center">
+<div class="text-display-xs font-headline font-bold text-primary">04</div>
+<div class="text-[10px] uppercase font-bold text-outline">ICU</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg text-center">
+<div class="text-display-xs font-headline font-bold text-primary">12</div>
+<div class="text-[10px] uppercase font-bold text-outline">General</div>
+</div>
+<div class="bg-surface-container-low p-3 rounded-lg text-center">
+<div class="text-display-xs font-headline font-bold text-primary">02</div>
+<div class="text-[10px] uppercase font-bold text-outline">Surgery</div>
+</div>
+</div>
+<button class="w-full bg-primary text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 shadow-sm">
+<span>Request Admission</span>
+<span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+<!-- Hospital Card 2 -->
+<div class="group bg-surface-container-low rounded-xl p-6 opacity-90">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h3 class="text-xl font-headline font-extrabold text-on-surface">Cedars-Sinai Specialty</h3>
+<div class="flex items-center gap-2 text-on-surface-variant text-sm mt-1">
+<span class="material-symbols-outlined text-xs" data-icon="location_on">location_on</span>
+<span>4.8 miles • Beverly Grove</span>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-3 mb-6">
+<div class="bg-surface-container-lowest p-3 rounded-lg text-center border border-outline-variant/10">
+<div class="text-display-xs font-headline font-bold text-error">00</div>
+<div class="text-[10px] uppercase font-bold text-outline">ICU</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg text-center border border-outline-variant/10">
+<div class="text-display-xs font-headline font-bold text-primary">08</div>
+<div class="text-[10px] uppercase font-bold text-outline">General</div>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg text-center border border-outline-variant/10">
+<div class="text-display-xs font-headline font-bold text-primary">05</div>
+<div class="text-[10px] uppercase font-bold text-outline">Surgery</div>
+</div>
+</div>
+<button class="w-full text-primary py-4 rounded-xl font-bold flex items-center justify-center gap-2 border-2 border-primary/10 hover:bg-primary hover:text-white transition-all">
+<span>View Details</span>
+</button>
+</div>
+</div>
+<!-- Map Integration Visual -->
+<div class="xl:col-span-7">
+<div class="bg-surface-container-high rounded-3xl h-[600px] relative overflow-hidden group shadow-inner">
+<img alt="Interactive hospital map" class="w-full h-full object-cover grayscale-[0.3] brightness-[0.95]" data-alt="Detailed minimalist city map showing street grid in soft grays and blues with glowing medical markers for hospitals" data-location="Los Angeles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA71QBKMnnrLBrI9aqgqM40RwGWbgyIlVODEj0rQu0AKMXfhdPpL77nEdq1TolwQLid-Z1mIKvBEPoMUzntogtfwSi-Nd49hs4ISSoA1vPa5A2IP6HMMAViZXlFF-GOTE5HKvQpJpQ_dgVEI5g_Kzbky6X-PV1rZIZ-qcsJ5-7xQ_n0VQzu-1rwWRG0pB8OlvKncpNCO0ZD4-nNOWIRcxCItPa701PKpt2d10A8qomp2kZveq00TQB1DpTnZwWtjmOzybmou4bYadbY"/>
+<!-- Map Overlays -->
+<div class="absolute inset-0 pointer-events-none">
+<!-- Marker 1 -->
+<div class="absolute top-[30%] left-[45%] flex flex-col items-center animate-pulse">
+<div class="bg-primary text-white p-2 rounded-full shadow-lg scale-125">
+<span class="material-symbols-outlined text-xl" data-icon="local_hospital">local_hospital</span>
+</div>
+<div class="mt-2 bg-white px-3 py-1 rounded-lg shadow-md font-bold text-xs text-primary">St. Jude</div>
+</div>
+<!-- Marker 2 -->
+<div class="absolute top-[60%] left-[25%] flex flex-col items-center">
+<div class="bg-tertiary text-white p-2 rounded-full shadow-lg">
+<span class="material-symbols-outlined text-xl" data-icon="local_hospital">local_hospital</span>
+</div>
+<div class="mt-2 bg-white px-3 py-1 rounded-lg shadow-md font-bold text-xs text-tertiary">Cedars-Sinai</div>
+</div>
+</div>
+<!-- Map Controls -->
+<div class="absolute bottom-6 right-6 flex flex-col gap-2">
+<button class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="remove">remove</span>
+</button>
+</div>
+<!-- Legend Overlay -->
+<div class="absolute top-6 right-6 bg-white/90 backdrop-blur-md p-4 rounded-2xl shadow-xl border border-white/20">
+<div class="flex items-center gap-3 mb-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-bold text-on-surface">Available Beds</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-3 h-3 rounded-full bg-error"></div>
+<span class="text-xs font-bold text-on-surface">At Capacity</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<footer class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-900 flex justify-around py-3 px-4 z-50 shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+<a class="flex flex-col items-center text-blue-700 dark:text-blue-400" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="text-[10px] mt-1">Nearby</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="emergency">emergency</span>
+<span class="text-[10px] mt-1">SOS</span>
+</a>
+<a class="flex flex-col items-center text-slate-400" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] mt-1">Profile</span>
+</a>
+</footer>
+</body></html>

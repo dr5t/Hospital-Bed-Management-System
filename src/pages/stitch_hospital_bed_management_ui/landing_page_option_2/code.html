@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Clinical Horizon | Hospital Bed Management System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed-dim": "#57d5fc",
+                    "surface-container-lowest": "#ffffff",
+                    "surface-tint": "#27609d",
+                    "primary-fixed-dim": "#a3c9ff",
+                    "on-tertiary-fixed-variant": "#004e60",
+                    "tertiary-fixed": "#b6ebff",
+                    "tertiary": "#004e61",
+                    "surface-container-high": "#e7e8e9",
+                    "secondary": "#51606f",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-tertiary-container": "#9be4ff",
+                    "on-tertiary": "#ffffff",
+                    "secondary-fixed-dim": "#b9c8da",
+                    "inverse-primary": "#a3c9ff",
+                    "surface-bright": "#f8f9fa",
+                    "on-tertiary-fixed": "#001f28",
+                    "primary": "#004983",
+                    "on-primary-fixed-variant": "#004882",
+                    "primary-fixed": "#d3e4ff",
+                    "error": "#ba1a1a",
+                    "surface-container": "#edeeef",
+                    "on-secondary-fixed": "#0d1d2a",
+                    "tertiary-container": "#006880",
+                    "on-background": "#191c1d",
+                    "secondary-container": "#d4e4f6",
+                    "on-surface-variant": "#424752",
+                    "surface": "#f8f9fa",
+                    "inverse-surface": "#2e3132",
+                    "primary-container": "#28619e",
+                    "error-container": "#ffdad6",
+                    "surface-dim": "#d9dadb",
+                    "on-surface": "#191c1d",
+                    "on-primary-fixed": "#001c38",
+                    "secondary-fixed": "#d4e4f6",
+                    "on-secondary-fixed-variant": "#394857",
+                    "inverse-on-surface": "#f0f1f2",
+                    "outline-variant": "#c2c6d4",
+                    "on-primary": "#ffffff",
+                    "on-primary-container": "#c5dbff",
+                    "on-secondary-container": "#576675",
+                    "surface-container-low": "#f3f4f5",
+                    "on-secondary": "#ffffff",
+                    "outline": "#727783",
+                    "background": "#f8f9fa",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(248, 249, 250, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .text-gradient {
+            background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-xl shadow-blue-900/5 dark:shadow-none">
+<nav class="flex justify-between items-center px-8 py-4 w-full">
+<div class="flex items-center gap-8">
+<span class="text-2xl font-extrabold tracking-tight text-blue-900 dark:text-blue-100 font-headline">Clinical Horizon</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="text-blue-700 dark:text-blue-400 font-bold border-b-2 border-blue-700 dark:border-blue-400 font-headline text-lg" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all duration-300 font-headline text-lg" href="#">Hospital Network</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-blue-600 transition-all duration-300 font-headline text-lg" href="#">Resources</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden lg:flex bg-slate-100/50 dark:bg-slate-900/50 rounded-full px-4 py-2 items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface" placeholder="Search facilities..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="p-2 rounded-full hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 active:scale-90">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">dark_mode</span>
+</button>
+<button class="p-2 rounded-full hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 active:scale-90">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-white/50 dark:hover:bg-slate-800/50 transition-all duration-300 active:scale-90">
+<span class="material-symbols-outlined text-slate-600 dark:text-slate-300">account_circle</span>
+</button>
+</div>
+</div>
+</nav>
+</header>
+<main class="pt-24 min-h-screen">
+<!-- Hero Section: Split Layout -->
+<section class="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<div class="space-y-8">
+<div class="inline-flex items-center px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold tracking-widest uppercase">
+                    System Version 4.0 Live
+                </div>
+<h1 class="text-6xl lg:text-7xl font-extrabold font-headline leading-[1.1] tracking-tight text-on-surface">
+                    The Horizon of <span class="text-gradient">Patient Care</span>
+</h1>
+<p class="text-xl text-on-surface-variant max-w-xl leading-relaxed">
+                    Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
+                </p>
+<!-- Integrated Search Card -->
+<div class="glass-panel p-6 rounded-full shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl">
+<div class="flex flex-col md:flex-row gap-4">
+<div class="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">local_hospital</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">Facility</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text"/>
+</div>
+</div>
+<div class="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
+<span class="material-symbols-outlined text-primary">bed</span>
+<div class="flex flex-col">
+<span class="text-[10px] font-bold text-outline uppercase tracking-tighter">Department</span>
+<input class="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text"/>
+</div>
+</div>
+<button class="btn-gradient text-on-primary px-8 py-3 rounded-full font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-transform flex items-center justify-center gap-2">
+<span>Analyze</span>
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</button>
+</div>
+</div>
+</div>
+<!-- High-Quality Visual Anchor -->
+<div class="relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full"></div>
+<div class="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl">
+<img class="w-full h-full object-cover" data-alt="high-tech hospital hallway with clean minimal aesthetic soft blue lighting and blurred medical staff in motion" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"/>
+<!-- Glass Data Overlay -->
+<div class="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs">
+<div class="flex items-center gap-4 mb-4">
+<div class="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed">
+<span class="material-symbols-outlined">insights</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-sm">Live Occupancy</h4>
+<p class="text-xs text-on-surface-variant">Central Metropolitan</p>
+</div>
+</div>
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+<p class="mt-2 text-right text-xs font-bold text-primary">82% Capacity</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats Counter Section -->
+<section class="bg-surface-container-low py-16">
+<div class="max-w-[1440px] mx-auto px-8">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-32 h-32 rounded-full border-4 border-primary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-primary border-t-transparent rounded-full rotate-45"></div>
+<span class="text-3xl font-extrabold font-headline text-on-surface">98.4%</span>
+</div>
+<div class="space-y-1">
+<h5 class="font-bold text-sm text-on-surface uppercase tracking-widest">Uptime</h5>
+<p class="text-xs text-on-surface-variant">Mission critical reliability</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-32 h-32 rounded-full border-4 border-tertiary/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-tertiary border-b-transparent rounded-full -rotate-12"></div>
+<span class="text-3xl font-extrabold font-headline text-on-surface">14ms</span>
+</div>
+<div class="space-y-1">
+<h5 class="font-bold text-sm text-on-surface uppercase tracking-widest">Latency</h5>
+<p class="text-xs text-on-surface-variant">Real-time synchronization</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-32 h-32 rounded-full border-4 border-primary-container/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-primary-container border-l-transparent rounded-full rotate-180"></div>
+<span class="text-3xl font-extrabold font-headline text-on-surface">520+</span>
+</div>
+<div class="space-y-1">
+<h5 class="font-bold text-sm text-on-surface uppercase tracking-widest">Hospitals</h5>
+<p class="text-xs text-on-surface-variant">Global network integration</p>
+</div>
+</div>
+<div class="flex flex-col items-center text-center space-y-4">
+<div class="w-32 h-32 rounded-full border-4 border-error/20 flex items-center justify-center relative">
+<div class="absolute inset-0 border-4 border-error border-r-transparent rounded-full"></div>
+<span class="text-3xl font-extrabold font-headline text-on-surface">24%</span>
+</div>
+<div class="space-y-1">
+<h5 class="font-bold text-sm text-on-surface uppercase tracking-widest">Efficiency</h5>
+<p class="text-xs text-on-surface-variant">Average increase in flow</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Hospital CTA: Clinical Precision Section -->
+<section class="py-24 px-8">
+<div class="max-w-7xl mx-auto rounded-[3rem] bg-primary relative overflow-hidden group shadow-2xl">
+<!-- Background visual noise/texture -->
+<div class="absolute inset-0 opacity-10 mix-blend-overlay">
+<div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white to-transparent"></div>
+</div>
+<div class="relative px-8 md:px-20 py-20 flex flex-col md:flex-row items-center justify-between gap-12">
+<div class="max-w-2xl space-y-6">
+<h2 class="text-4xl md:text-5xl font-extrabold font-headline text-on-primary leading-tight">
+                            Ready to Orchestrate Your Facility?
+                        </h2>
+<p class="text-on-primary-container text-lg">
+                            Join the leading healthcare institutions using Clinical Horizon to reduce wait times and improve patient outcomes through intelligent logistics.
+                        </p>
+<div class="flex flex-wrap gap-4 pt-4">
+<button class="bg-white text-primary px-8 py-4 rounded-full font-bold shadow-xl hover:bg-primary-fixed transition-colors flex items-center gap-2">
+                                Request Facility Demo
+                                <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+<button class="border-2 border-on-primary/30 text-on-primary px-8 py-4 rounded-full font-bold hover:bg-white/10 transition-colors">
+                                View Case Studies
+                            </button>
+</div>
+</div>
+<div class="w-full md:w-auto">
+<div class="bg-white/10 backdrop-blur-md rounded-3xl p-8 border border-white/20">
+<div class="flex items-center gap-4 mb-6">
+<img class="w-16 h-16 rounded-full object-cover border-2 border-white/40" data-alt="professional portrait of a senior female medical director in a modern clinical setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKGx_flvxkOyWkmzpvrVKeeGw70WUeKV-xn-z46SJXSgFokD2A0ttny7-A7ouQV-ezo_PW1VWfY9WvcvKR8GqGVGADH7EisgGGYBoBDK8qYKx76979a8RLrYRcvvuYFriMw8zb2IxsrKGEyvA4LtQZmMKKZFzgZYND_y41oO9yV6HsOEb3w5DAPdSYxiOco3BTOh5KB8zIQ6TxO8AF5NaYME4Ba1kegyR6oMxADWVKjxFL3X45NO_wXNOmp8lbBnkgl-YFnUucwjaZ"/>
+<div>
+<p class="text-on-primary font-bold">Dr. Elena Rodriguez</p>
+<p class="text-on-primary-container text-xs">Chief of Operations, Metro Health</p>
+</div>
+</div>
+<p class="text-on-primary/90 italic font-body leading-relaxed max-w-xs">
+                                "Clinical Horizon transformed our patient flow. We've seen a 30% reduction in ED boarding times in just six months."
+                            </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-8 mt-auto bg-slate-50 dark:bg-slate-950 border-t border-slate-200/50 dark:border-slate-800/50">
+<div class="max-w-7xl mx-auto px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex flex-col md:flex-row items-center gap-8">
+<span class="text-blue-900 dark:text-blue-100 font-extrabold font-headline">Clinical Horizon</span>
+<p class="font-['Inter'] text-xs text-slate-500">© 2024 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
+</div>
+<div class="flex gap-6">
+<a class="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" href="#">Privacy Policy</a>
+<a class="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" href="#">Terms of Service</a>
+<a class="font-['Inter'] text-xs text-slate-500 hover:text-slate-600 underline decoration-blue-500/30 opacity-80 hover:opacity-100 transition-opacity" href="#">Security Compliance</a>
+</div>
+</div>
+</footer>
+</body></html>
