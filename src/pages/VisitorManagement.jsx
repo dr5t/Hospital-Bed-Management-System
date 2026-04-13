@@ -33,7 +33,7 @@ const VisitorRow = ({ name, type, relation, patient, timeIn, timeOut, status }) 
             </span>
         </td>
         <td className="py-6 px-4 text-right">
-            <button className="px-5 py-2 bg-surface-container-high text-on-surface-variant text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-error/10 hover:text-error transition-all">
+            <button className="btn-neon-flow px-5 py-2 bg-surface-container-high text-on-surface-variant text-[10px] rounded-xl hover:bg-error/10 hover:text-error">
                 {status === 'ACTIVE' ? 'CHECK OUT' : 'ARCHIVE'}
             </button>
         </td>
@@ -50,11 +50,11 @@ const VisitorManagement = () => {
                     <h1 className="text-5xl font-black font-headline tracking-tighter text-on-surface mt-2">Visitor Management</h1>
                 </div>
                 <div className="flex gap-4">
-                    <button className="h-14 px-8 bg-white border border-outline-variant/10 rounded-2xl text-[10px] font-black uppercase tracking-widest text-primary shadow-sm flex items-center gap-3 active:scale-95 transition-all">
+                    <button className="h-14 px-8 btn-neon-flow bg-white border border-outline-variant/10 rounded-2xl text-[10px] text-primary shadow-sm">
                          <span className="material-symbols-outlined">print</span>
                          Print Badge
                     </button>
-                    <button className="h-14 px-8 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 active:scale-95 transition-all flex items-center gap-3">
+                    <button className="h-14 px-8 btn-neon-flow horizon-gradient text-white rounded-2xl text-[10px] shadow-xl shadow-primary/20">
                         <span className="material-symbols-outlined">person_add</span>
                         New Registration
                     </button>

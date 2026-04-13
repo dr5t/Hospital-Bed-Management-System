@@ -46,8 +46,8 @@ const AssetCard = ({ name, id, category, status, location, battery, health }) =>
             </div>
 
             <div className="flex gap-2">
-                <button className="flex-1 py-3 bg-surface-container-low hover:bg-surface-container-high rounded-xl text-[10px] font-black uppercase tracking-widest text-on-surface-variant transition-all">Maintenance</button>
-                <button className={`flex-1 py-3 rounded-xl text-[10px] font-black uppercase tracking-widest transition-all active:scale-95 shadow-lg ${status === 'AVAILABLE' ? 'horizon-gradient text-white' : 'bg-surface-container text-on-surface-variant opacity-60 cursor-not-allowed'}`}>
+                <button className="flex-1 py-3 btn-neon-flow bg-surface-container-low text-on-surface-variant">Maintenance</button>
+                <button className={`flex-1 py-3 rounded-xl btn-neon-flow ${status === 'AVAILABLE' ? 'horizon-gradient text-white shadow-lg shadow-primary/20' : 'bg-surface-container text-on-surface-variant opacity-60 cursor-not-allowed'}`}>
                     {status === 'AVAILABLE' ? 'DEPLOY' : 'VIEW USE'}
                 </button>
             </div>
@@ -69,7 +69,7 @@ const AssetTracker = () => {
                         <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary opacity-40">search</span>
                         <input className="w-80 h-14 pl-12 pr-6 bg-surface-container border-none rounded-2xl text-[10px] font-black uppercase tracking-widest focus:ring-4 focus:ring-primary/10 transition-all focus:bg-white" placeholder="Search Asset or Serial..." type="text" />
                     </div>
-                    <button className="h-14 px-8 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 active:scale-95 transition-all flex items-center gap-3">
+                    <button className="h-14 px-8 btn-neon-flow horizon-gradient text-white rounded-2xl text-[10px] shadow-xl shadow-primary/20">
                         <span className="material-symbols-outlined">add_circle</span>
                         Register Asset
                     </button>
@@ -121,7 +121,7 @@ const AssetTracker = () => {
                         <p className="text-sm font-medium text-error/80 mt-1 max-w-xl">5 pieces of Tier 1 critical equipment (SN-44321 series) are reporting abnormal battery cycles and require immediate voltage verification in Depot 2.</p>
                     </div>
                 </div>
-                <button className="px-10 py-5 bg-error text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-error/30 active:scale-95 transition-all">
+                <button className="px-10 py-5 btn-neon-flow bg-error text-white rounded-2xl text-[10px] shadow-xl shadow-error/30">
                     Initiate Bulk Sync
                 </button>
             </div>

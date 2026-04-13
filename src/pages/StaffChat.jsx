@@ -29,7 +29,7 @@ const StaffChat = () => {
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-8">
                         <h2 className="text-xl font-black font-headline text-primary tracking-tighter">Coordination</h2>
-                        <button className="w-10 h-10 rounded-xl bg-primary/5 flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all">
+                        <button className="w-10 h-10 rounded-xl btn-neon-flow bg-primary/5 text-primary">
                              <span className="material-symbols-outlined text-xl">add_comment</span>
                         </button>
                     </div>
@@ -97,7 +97,7 @@ const StaffChat = () => {
                         <button className="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant hover:text-primary transition-all">
                             <span className="material-symbols-outlined">video_call</span>
                         </button>
-                        <button className="w-12 h-12 rounded-xl bg-primary shadow-lg shadow-primary/20 flex items-center justify-center text-white active:scale-95 transition-all">
+                        <button className="w-12 h-12 rounded-xl btn-neon-flow bg-primary shadow-lg shadow-primary/20 text-white">
                              <span className="material-symbols-outlined">person_add</span>
                         </button>
                     </div>
@@ -148,7 +148,7 @@ const StaffChat = () => {
                             <button className="w-12 h-12 rounded-xl flex items-center justify-center text-outline-variant hover:text-primary transition-all">
                                 <span className="material-symbols-outlined">sentiment_satisfied</span>
                             </button>
-                            <button className="w-16 h-12 rounded-xl horizon-gradient flex items-center justify-center text-white shadow-lg active:scale-95 transition-all">
+                            <button className="w-16 h-12 rounded-xl btn-neon-flow horizon-gradient text-white shadow-lg">
                                 <span className="material-symbols-outlined">send</span>
                             </button>
                         </div>

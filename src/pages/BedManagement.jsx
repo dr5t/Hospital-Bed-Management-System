@@ -25,7 +25,7 @@ const BedManagement = () => {
                     <div className="flex gap-3">
                         <button 
                             onClick={() => setIsModalOpen(true)}
-                            className="bg-primary hover:bg-primary-container text-white px-6 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all shadow-lg shadow-primary/20 active:scale-95"
+                            className="h-12 px-8 btn-neon-flow bg-primary text-white rounded-xl shadow-lg shadow-primary/20"
                         >
                             <span className="material-symbols-outlined text-[20px]">add</span>
                             Register New Bed
@@ -70,8 +70,8 @@ const BedManagement = () => {
                         <div className="flex items-center justify-between mb-10">
                             <h2 className="text-2xl font-black font-headline text-primary tracking-tight">Live Inventory Matrix</h2>
                             <div className="flex gap-3">
-                                <button className="px-5 py-2 bg-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-surface-container-high transition-all border border-outline-variant/10 shadow-sm">Filters</button>
-                                <button className="px-5 py-2 bg-white text-[10px] font-black uppercase tracking-widest rounded-xl hover:bg-surface-container-high transition-all border border-outline-variant/10 shadow-sm">Export CSV</button>
+                                <button className="px-5 py-2 btn-neon-flow bg-white text-[10px] rounded-xl border border-outline-variant/10 shadow-sm">Filters</button>
+                                <button className="px-5 py-2 btn-neon-flow bg-white text-[10px] rounded-xl border border-outline-variant/10 shadow-sm">Export CSV</button>
                             </div>
                         </div>
                         <div className="overflow-x-auto">
@@ -141,7 +141,7 @@ const BedManagement = () => {
                                 <p className="text-xs text-on-error-container font-medium leading-relaxed mb-6">
                                     4 beds in North Wing have overdue safety inspections.
                                 </p>
-                                <button className="w-full py-4 bg-error text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-[1.25rem] shadow-lg shadow-error/20 hover:opacity-90 transition-all active:scale-95">
+                                <button className="w-full py-4 btn-neon-flow bg-error text-white rounded-[1.25rem] shadow-lg shadow-error/20">
                                     Schedule Audit
                                 </button>
                             </div>
