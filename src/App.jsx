@@ -5,8 +5,8 @@ import './index.css';
 
 // Higher Fidelity Lazy Loading
 const LandingPage = lazy(() => import('./pages/LandingPage'));
-const LoginPage = lazy(() => import('./pages/LoginPage'));
-const RegisterPage = lazy(() => import('./pages/RegisterPage'));
+const LoginPage = lazy(() => import('./pages/Login'));
+const RegisterPage = lazy(() => import('./pages/Register'));
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const BedManagement = lazy(() => import('./pages/BedManagement'));
 const PatientManagement = lazy(() => import('./pages/PatientManagement'));
@@ -15,6 +15,7 @@ const Approvals = lazy(() => import('./pages/Approvals'));
 const SystemAdmin = lazy(() => import('./pages/SystemAdmin'));
 const BedGridView = lazy(() => import('./pages/BedGridView'));
 const HospitalOverview = lazy(() => import('./pages/HospitalOverview'));
+const UserDashboardView = lazy(() => import('./pages/UserDashboardView'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
@@ -116,6 +117,12 @@ function App() {
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <HospitalOverview />
                   </ProtectedRoute>
+                } 
+              />
+              <Route 
+                path="/nearby" 
+                element={
+                  <UserDashboardView />
                 } 
               />
               <Route path="*" element={<Navigate to="/" />} />

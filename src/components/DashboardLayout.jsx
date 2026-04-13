@@ -55,6 +55,7 @@ const DashboardLayout = ({ children }) => {
       { label: 'Workflow Approval', icon: 'verified', href: '/approvals', roles: ['admin', 'superadmin'] },
       { label: 'System Admin', icon: 'admin_panel_settings', href: '/admin', roles: ['admin', 'superadmin'] },
       { label: 'Hospital Overview', icon: 'business', href: '/hospital-overview', roles: ['admin', 'superadmin'] },
+      { label: 'Patient Locator', icon: 'near_me', href: '/nearby', roles: ['user', 'hospital_admin', 'admin', 'superadmin'] },
     ];
 
     return [...common, ...roleBased].filter(link => link.roles.includes(user?.role));
