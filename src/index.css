@@ -1,21 +1,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap');
 
 :root {
+  /* Core Clinical Horizon Palette */
   --primary: #004983;
-  --primary-container: #28619e;
   --on-primary: #ffffff;
+  --primary-container: #28619e;
+  --on-primary-container: #c5dbff;
+  
   --secondary: #51606f;
   --secondary-container: #d4e4f6;
+  --on-secondary-container: #576675;
+  
   --tertiary: #004e61;
   --tertiary-container: #006880;
+  --tertiary-fixed: #b6ebff;
+  --on-tertiary-fixed-variant: #004e60;
+  
   --background: #f8f9fa;
   --surface: #f8f9fa;
   --on-surface: #191c1d;
   --on-surface-variant: #424752;
+  
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f3f4f5;
+  --surface-container: #edeeef;
+  --surface-container-high: #e7e8e9;
+  --surface-container-highest: #e1e3e4;
+  
   --outline: #727783;
   --outline-variant: #c2c6d4;
-  --glass-bg: rgba(255, 255, 255, 0.7);
   --error: #ba1a1a;
+  --error-container: #ffdad6;
+  
+  /* Layout Tokens */
+  --glass-bg: rgba(255, 255, 255, 0.82);
+  --border-radius-lg: 0.25rem;
+  --border-radius-xl: 0.5rem;
+  --border-radius-full: 0.75rem;
 }
 
 * {
@@ -30,89 +51,91 @@ body {
   color: var(--on-surface);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
 }
 
+/* Typography Matrix */
 .font-headline {
   font-family: 'Manrope', sans-serif;
 }
 
-h1, h2, h3, h4, .font-headline {
-  font-family: 'Manrope', sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.01em;
+.font-body {
+  font-family: 'Inter', sans-serif;
 }
 
-/* 1:1 Stitch Utility Classes */
-.glass-effect {
+h1, h2, h3, h4, .display-lg {
+  font-family: 'Manrope', sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+/* 1:1 High-Fidelity Utility Classes */
+.glass-panel {
   background: var(--glass-bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .horizon-gradient {
-  background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
+}
+
+.btn-gradient {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
 }
 
 .text-gradient {
-  background: linear-gradient(135deg, #004983 0%, #28619e 100%);
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-container) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
-.btn-gradient {
-  background: linear-gradient(135deg, #004983 0%, #28619e 100%);
-}
-
 .text-glow {
-    text-shadow: 0 0 20px rgba(0, 73, 131, 0.2);
+    text-shadow: 0 0 30px rgba(0, 73, 131, 0.15);
 }
 
 .material-symbols-outlined {
   font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
   display: inline-block;
   line-height: 1;
+  vertical-align: middle;
 }
 
-/* 1:1 Custom Card Style */
-.premium-card {
-  background: var(--glass-bg);
-  border: 1px solid var(--outline-variant);
-  border-radius: 1.5rem;
-  padding: 2rem;
-  box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+/* Branded Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
 }
 
-.premium-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 20px 60px -15px rgba(0, 73, 131, 0.1);
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: var(--surface-container-low);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--outline-variant);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--outline);
 }
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Button Reset */
-.btn-primary {
-  background: linear-gradient(135deg, #004983 0%, #28619e 100%);
-  color: white;
-  padding: 0.75rem 1.5rem;
-  border-radius: 9999px;
-  border: none;
-  font-weight: 700;
-  font-family: 'Manrope', sans-serif;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
+/* Branding Selection */
+::selection {
+  background-color: rgba(0, 73, 131, 0.15);
+  color: var(--primary);
 }
 
-.btn-primary:active {
-  transform: scale(0.98);
+/* 1:1 Branded Transition */
+.page-fade-in {
+    animation: fadeIn 0.6s ease-out;
 }
 
-.btn-primary:hover {
-  box-shadow: 0 8px 16px -4px rgba(0, 73, 131, 0.2);
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
 }
