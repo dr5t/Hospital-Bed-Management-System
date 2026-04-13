@@ -1,5 +1,33 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useSpring, useTransform, useMotionValue, useInView } from 'framer-motion';
+
+const StatCounter = ({ value }) => {
+  const ref = useRef(null);
+  const motionValue = useMotionValue(0);
+  const springValue = useSpring(motionValue, {
+    damping: 30,
+    stiffness: 100,
+  });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  
+  const displayValue = useTransform(springValue, (latest) => {
+    // Check if it's a whole number or has decimals
+    return Number.isInteger(value) ? Math.floor(latest) : latest.toFixed(1);
+  });
+
+  useEffect(() => {
+    if (isInView) {
+      motionValue.set(value);
+    }
+  }, [isInView, value, motionValue]);
+
+  return (
+    <motion.span ref={ref} className="text-4xl font-extrabold font-headline text-on-surface">
+      {displayValue}
+    </motion.span>
+  );
+};
 
 const LandingPage = () => {
   return (
@@ -108,25 +136,67 @@ const LandingPage = () => {
         </section>
 
         {/* Stats Counter Section */}
-        <section className="bg-surface-container-low py-16">
+        <section className="bg-surface-container-low py-24 overflow-hidden">
           <div className="max-w-[1440px] mx-auto px-8">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
               {[
-                { label: 'Uptime', val: '98.4%', sub: 'Mission critical reliability', color: 'primary' },
-                { label: 'Latency', val: '14ms', sub: 'Real-time synchronization', color: 'tertiary' },
-                { label: 'Hospitals', val: '520+', sub: 'Global network integration', color: 'primary-container' },
-                { label: 'Efficiency', val: '24%', sub: 'Average increase in flow', color: 'error' },
+                { label: 'Uptime', val: 98.4, suffix: '%', target: 98.4, sub: 'Mission critical reliability', color: 'var(--primary)' },
+                { label: 'Latency', val: 14, suffix: 'ms', target: 75, sub: 'Real-time synchronization', color: 'var(--tertiary)' },
+                { label: 'Hospitals', val: 520, suffix: '+', target: 60, sub: 'Global network integration', color: 'var(--secondary)' },
+                { label: 'Efficiency', val: 24, suffix: '%', target: 24, sub: 'Average increase in flow', color: 'var(--error)' },
               ].map((stat, i) => (
-                <div key={i} className="flex flex-col items-center text-center space-y-4">
-                  <div className={`w-32 h-32 rounded-full border-4 border-${stat.color}/20 flex items-center justify-center relative`}>
-                    <div className={`absolute inset-0 border-4 border-${stat.color} border-t-transparent rounded-full rotate-45`}></div>
-                    <span className="text-3xl font-extrabold font-headline text-on-surface">{stat.val}</span>
+                <motion.div 
+                  key={i}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.3 }}
+                  transition={{ delay: i * 0.1, duration: 0.8 }}
+                  className="flex flex-col items-center text-center space-y-6 group"
+                >
+                  <div className="relative w-40 h-40 flex items-center justify-center">
+                    {/* Background Circle */}
+                    <svg className="absolute inset-0 w-full h-full -rotate-90">
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r="74"
+                        fill="transparent"
+                        stroke="currentColor"
+                        strokeWidth="8"
+                        className="text-surface-container-highest opacity-30"
+                      />
+                      {/* Progress Circle */}
+                      <motion.circle
+                        cx="80"
+                        cy="80"
+                        r="74"
+                        fill="transparent"
+                        stroke={stat.color}
+                        strokeWidth="8"
+                        strokeDasharray={465}
+                        initial={{ strokeDashoffset: 465 }}
+                        whileInView={{ strokeDashoffset: 465 - (465 * stat.target) / 100 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: i * 0.1 + 0.5, duration: 2, ease: "easeOut" }}
+                        strokeLinecap="round"
+                        style={{ filter: `drop-shadow(0 0 8px ${stat.color}44)` }}
+                      />
+                    </svg>
+                    
+                    {/* Val Counter */}
+                    <div className="flex flex-col items-center z-10">
+                      <div className="flex items-baseline">
+                        <StatCounter value={stat.val} />
+                        <span className="text-xl font-black text-on-surface ml-0.5">{stat.suffix}</span>
+                      </div>
+                    </div>
                   </div>
-                  <div className="space-y-1">
-                    <h5 className="font-bold text-sm text-on-surface uppercase tracking-widest">{stat.label}</h5>
-                    <p className="text-xs text-on-surface-variant">{stat.sub}</p>
+                  
+                  <div className="space-y-2">
+                    <h5 className="font-bold text-base text-on-surface uppercase tracking-[0.2em]">{stat.label}</h5>
+                    <p className="text-sm text-on-surface-variant font-medium opacity-70 group-hover:opacity-100 transition-opacity">{stat.sub}</p>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
