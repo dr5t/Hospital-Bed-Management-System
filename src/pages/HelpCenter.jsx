@@ -43,7 +43,9 @@ const HelpCenter = () => {
                         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-200">Popular:</span>
                         <div className="flex gap-3">
                             {["Bed Turnover", "Patient Discharge", "MFA Setup"].map(tag => (
-                                <button key={tag} className="px-4 py-1.5 bg-white/10 hover:bg-white/20 rounded-lg text-[9px] font-black uppercase tracking-widest text-white transition-colors">{tag}</button>
+                                <button key={tag} className="px-4 py-1.5 btn-neon-flow bg-white/10 text-white rounded-lg text-[9px]">
+                                    {tag}
+                                </button>
                             ))}
                         </div>
                     </div>
@@ -107,8 +109,8 @@ const HelpCenter = () => {
                     <h3 className="font-manrope font-black text-3xl text-primary mb-4 tracking-tighter">Need Institutional Support?</h3>
                     <p className="text-on-surface-variant font-medium leading-relaxed max-w-xl">Our technical support team is available 24/7 for critical system issues. For non-urgent inquiries, please submit a ticket via the resource portal.</p>
                     <div className="flex gap-6 mt-10">
-                        <button className="px-10 py-4 horizon-gradient text-white rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-xl shadow-primary/20 hover:scale-105 active:scale-95 transition-all">Start Live Chat</button>
-                        <button className="px-10 py-4 bg-white text-primary rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-sm border border-primary/10 hover:translate-y-[-2px] active:scale-95 transition-all">Submit Work Ticket</button>
+                        <button className="px-10 py-4 btn-neon-flow horizon-gradient text-white rounded-2xl text-[10px] shadow-xl shadow-primary/20">Start Live Chat</button>
+                        <button className="px-10 py-4 btn-neon-flow bg-white text-primary rounded-2xl text-[10px] shadow-sm border border-primary/10">Submit Work Ticket</button>
                     </div>
                 </div>
                 <div className="flex-shrink-0 relative z-10 hidden lg:block">
