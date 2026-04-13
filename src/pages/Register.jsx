@@ -193,7 +193,7 @@ const Register = () => {
                             {/* CTA Button */}
                             <button
                                 disabled={loading}
-                                className="w-full py-6 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-black text-sm uppercase tracking-[0.3em] shadow-2xl shadow-primary/30 hover:shadow-primary/50 transition-all flex items-center justify-center gap-3 active:scale-95 disabled:opacity-70"
+                                className="w-full py-6 btn-neon-flow bg-gradient-to-br from-primary to-primary-container text-white rounded-full"
                                 type="submit"
                             >
                                 {loading ? (
