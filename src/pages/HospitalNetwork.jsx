@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const HospitalNetwork = () => {
     return (
         <div className="bg-surface text-on-surface min-h-screen font-body">
-                             
+
             <nav className="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm flex justify-between items-center px-8 h-16">
                 <div className="flex items-center gap-8">
                     <Link to="/" className="text-xl font-bold text-primary dark:text-blue-100 tracking-tighter font-headline">Clinical Horizon</Link>
@@ -29,7 +29,7 @@ const HospitalNetwork = () => {
             </nav>
 
             <div className="pt-20 px-8 pb-12 max-w-[1440px] mx-auto text-left">
-                                      
+
                 <header className="mb-12">
                     <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
                         <div>
@@ -49,9 +49,8 @@ const HospitalNetwork = () => {
                     </div>
                 </header>
 
-                                         
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-                                    
+
                     <div className="lg:col-span-8 bg-surface-container-lowest rounded-[2.5rem] overflow-hidden relative shadow-xl shadow-blue-900/5 h-[450px] border border-white/60">
                         <div className="absolute top-8 left-8 z-10">
                             <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-lg border border-white/40">
@@ -67,14 +66,14 @@ const HospitalNetwork = () => {
                             </div>
                         </div>
                         <div className="w-full h-full bg-slate-100 flex items-center justify-center relative">
-                            <img 
-                                className="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply" 
-                                alt="Network Map" 
+                            <img
+                                className="w-full h-full object-cover grayscale opacity-40 mix-blend-multiply"
+                                alt="Network Map"
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxrh0Q2Br7F7tCd1INnPzpX8bmvb--j-uboD9tauq_T3YbgnmK-wjQ9usbNt7Qtk8zr4IGbkg1USmPidO_xTN_h_JTMwQvPOpEhm1qc0mv0KEPyFr_wPyqrkLA1gTr5Oq-sEUOd7uaErJwJPwfDEFlFlKMwPDWLnICWTfQs4LnrpXgDbYhg5l9H2l8NT0CzsVhisXqltESPNDXJrsBtT-LjIdX2ul0b-eyB9oJplY4fedh2huLb7Yge8Yem_EkpD_f79s6cJMuuLPM"
                             />
                             <div className="absolute inset-0 flex items-center justify-center">
-                                <motion.div 
-                                    animate={{ scale: [1, 1.5, 1] }} 
+                                <motion.div
+                                    animate={{ scale: [1, 1.5, 1] }}
                                     transition={{ repeat: Infinity, duration: 3 }}
                                     className="relative"
                                 >
@@ -85,7 +84,6 @@ const HospitalNetwork = () => {
                         </div>
                     </div>
 
-                                               
                     <div className="lg:col-span-4 flex flex-col gap-8">
                         <div className="bg-primary p-10 rounded-[2.5rem] text-white flex-grow relative overflow-hidden group">
                             <div className="absolute -right-16 -bottom-16 opacity-10 group-hover:scale-110 transition-transform duration-700">
@@ -100,7 +98,7 @@ const HospitalNetwork = () => {
                                         <span className="text-3xl font-black font-headline">24</span>
                                     </div>
                                     <div className="w-full bg-white/20 h-2.5 rounded-full overflow-hidden shadow-inner font-black">
-                                        <motion.div 
+                                        <motion.div
                                             initial={{ width: '0%' }}
                                             animate={{ width: '65%' }}
                                             transition={{ duration: 1.5 }}
@@ -115,7 +113,6 @@ const HospitalNetwork = () => {
                         </div>
                     </div>
 
-                                              
                     <div className="lg:col-span-12">
                         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8 mt-4">
                             <h2 className="text-2xl font-black font-headline text-on-surface uppercase tracking-tight">Facility Directory</h2>
@@ -125,7 +122,7 @@ const HospitalNetwork = () => {
                                     <input className="bg-surface-container-high border-none rounded-full pl-12 pr-6 py-4 text-xs font-black uppercase tracking-widest focus:ring-2 focus:ring-primary/20 w-80 shadow-sm transition-all" placeholder="Search facilities..." type="text"/>
                                 </div>
                                 <button className="btn-neon-flow bg-surface-container-low px-8 py-4 rounded-full text-[10px] font-black uppercase tracking-widest flex items-center gap-3 border border-outline-variant/10 shadow-sm">
-                                    <span className="material-symbols-outlined text-sm">filter_list</span> 
+                                    <span className="material-symbols-outlined text-sm">filter_list</span>
                                     Filter Network
                                 </button>
                             </div>
@@ -138,7 +135,7 @@ const HospitalNetwork = () => {
                                 { name: 'Eastwood General Hospital', type: 'General Community', load: 81, beds: '97 / 120', dist: '22.1 miles • East Corridor', tags: ['Geriatrics', 'Rehab'], color: 'primary' },
                                 { name: 'Lakeside Recovery Center', type: 'Post-Acute Care', load: 45, beds: '18 / 40', dist: '31.8 miles • Lake Region', tags: ['Physical Therapy'], color: 'primary' },
                             ].map((hospital, i) => (
-                                <motion.div 
+                                <motion.div
                                     key={i}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
@@ -190,7 +187,6 @@ const HospitalNetwork = () => {
                 </div>
             </div>
 
-                                   
             <button className="btn-neon-flow fixed bottom-10 right-10 horizon-gradient text-white px-8 py-5 rounded-[2rem] shadow-2xl flex items-center gap-4 z-50">
                 <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_share</span>
                 <span className="font-black text-xs uppercase tracking-[0.2em]">Initiate Redirection</span>

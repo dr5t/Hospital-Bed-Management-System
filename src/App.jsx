@@ -3,7 +3,6 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import { AuthProvider, useAuth } from './context/AuthContext';
 import './index.css';
 
-                               
 const LandingPage = lazy(() => import('./pages/LandingPage'));
 const LoginPage = lazy(() => import('./pages/Login'));
 const RegisterPage = lazy(() => import('./pages/Register'));
@@ -75,203 +74,203 @@ function App() {
               <Route path="/" element={<LandingPage />} />
               <Route path="/login" element={<LoginPage />} />
               <Route path="/register" element={<RegisterPage />} />
-              <Route 
-                path="/dashboard" 
+              <Route
+                path="/dashboard"
                 element={
                   <ProtectedRoute allowedRoles={['user', 'hospital_admin', 'admin', 'superadmin']}>
                     <Dashboard />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/bed-manage" 
+              <Route
+                path="/bed-manage"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <BedManagement />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/patients" 
+              <Route
+                path="/patients"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <PatientManagement />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/admissions" 
+              <Route
+                path="/admissions"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <Admissions />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/approvals" 
+              <Route
+                path="/approvals"
                 element={
                   <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
                     <Approvals />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/admin" 
+              <Route
+                path="/admin"
                 element={
                   <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
                     <SystemAdmin />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/bed-grid" 
+              <Route
+                path="/bed-grid"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <BedGridView />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/hospital-overview" 
+              <Route
+                path="/hospital-overview"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <HospitalOverview />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/hospital-network" 
-                element={<HospitalNetwork />} 
+              <Route
+                path="/hospital-network"
+                element={<HospitalNetwork />}
               />
-              <Route 
-                path="/resources" 
-                element={<ResourceHub />} 
+              <Route
+                path="/resources"
+                element={<ResourceHub />}
               />
-              <Route 
-                path="/nearby" 
+              <Route
+                path="/nearby"
                 element={
                   <UserDashboardView />
-                } 
+                }
               />
-              <Route 
-                path="/maintenance" 
+              <Route
+                path="/maintenance"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <MaintenanceQueue />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/discharge" 
+              <Route
+                path="/discharge"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <DischargeFlow />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/logs" 
+              <Route
+                path="/logs"
                 element={
                   <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
                     <AuditLogs />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/notifications" 
+              <Route
+                path="/notifications"
                 element={
                   <ProtectedRoute>
                     <NotificationCenter />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/help" 
+              <Route
+                path="/help"
                 element={
                   <ProtectedRoute>
                     <HelpCenter />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/staffing" 
+              <Route
+                path="/staffing"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <StaffRoster />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/settings" 
+              <Route
+                path="/settings"
                 element={
                   <ProtectedRoute>
                     <AccountSettings />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/admissions-history" 
+              <Route
+                path="/admissions-history"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <AdmissionsHistory />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/billing" 
+              <Route
+                path="/billing"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <BillingInsurance />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/transfer" 
+              <Route
+                path="/transfer"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <PatientTransfer />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/visitors" 
+              <Route
+                path="/visitors"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <VisitorManagement />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/chat" 
+              <Route
+                path="/chat"
                 element={
                   <ProtectedRoute>
                     <StaffChat />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/assets" 
+              <Route
+                path="/assets"
                 element={
                   <ProtectedRoute allowedRoles={['hospital_admin', 'admin', 'superadmin']}>
                     <AssetTracker />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/kb/:id" 
+              <Route
+                path="/kb/:id"
                 element={
                   <ProtectedRoute>
                     <KBArticle />
                   </ProtectedRoute>
-                } 
+                }
               />
-              <Route 
-                path="/api-docs" 
+              <Route
+                path="/api-docs"
                 element={
                   <ProtectedRoute allowedRoles={['admin', 'superadmin']}>
                     <APIDocs />
                   </ProtectedRoute>
-                } 
+                }
               />
               <Route path="/privacy" element={<PrivacyTerms />} />
               <Route path="/password-reset" element={<PasswordReset />} />

@@ -54,7 +54,7 @@ const StaffRoster = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-                                       
+
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
@@ -66,17 +66,16 @@ const StaffRoster = () => {
                 </button>
             </div>
 
-                                               
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-                <MetricCard 
-                    label="Staff : Bed Ratio" 
-                    value="1 : 4.2" 
-                    indicator="trending_up" 
-                    subtext="Optimal: 1:4.0" 
+                <MetricCard
+                    label="Staff : Bed Ratio"
+                    value="1 : 4.2"
+                    indicator="trending_up"
+                    subtext="Optimal: 1:4.0"
                 />
-                <MetricCard 
-                    label="Occupancy Rate" 
-                    value="88%" 
+                <MetricCard
+                    label="Occupancy Rate"
+                    value="88%"
                     subtext={
                         <div className="w-full bg-surface-container-highest h-1.5 rounded-full mt-2 overflow-hidden">
                             <div className="h-full bg-primary w-[88%] shadow-[inset_0_1px_1px_rgba(255,255,255,0.3)]"></div>
@@ -109,7 +108,6 @@ const StaffRoster = () => {
                 </div>
             </div>
 
-                                        
             <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
                 <div className="p-6 bg-surface-container/50 flex flex-col md:flex-row justify-between items-center gap-4">
                     <div className="flex items-center gap-8">
@@ -130,7 +128,7 @@ const StaffRoster = () => {
                         </div>
                     </div>
                 </div>
-                
+
                 <div className="overflow-x-auto">
                     <table className="w-full border-collapse">
                         <thead>
@@ -157,13 +155,13 @@ const StaffRoster = () => {
                                     </td>
                                     <td className="p-2 relative" colSpan={7}>
                                         <div className="relative h-10 w-full bg-surface-container-low/20 rounded-xl overflow-hidden">
-                                            <motion.div 
+                                            <motion.div
                                                 initial={{ scaleX: 0 }}
                                                 animate={{ scaleX: 1 }}
                                                 transition={{ delay: idx * 0.1, duration: 0.8 }}
                                                 className={`absolute inset-y-1 rounded-lg flex items-center px-4 gap-3 shadow-sm border border-white/10 ${staff.color}`}
-                                                style={{ 
-                                                    left: `${(staff.offset / 7) * 100}%`, 
+                                                style={{
+                                                    left: `${(staff.offset / 7) * 100}%`,
                                                     width: `${(staff.span / 7) * 100}%`,
                                                     transformOrigin: 'left'
                                                 }}
@@ -196,7 +194,6 @@ const StaffRoster = () => {
                 </div>
             </div>
 
-                                                                  
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
                     <h4 className="font-manrope font-black text-2xl flex items-center gap-3 tracking-tight">
@@ -229,7 +226,7 @@ const StaffRoster = () => {
                             </div>
                             <div className="col-span-2 pt-6 border-t border-outline-variant/10 mt-2">
                                 <p className="text-xs text-on-surface-variant/80 leading-relaxed font-medium">
-                                    Current staffing levels are <span className="font-black text-primary">Sub-Optimal</span> for the high patient acuity level recorded. 
+                                    Current staffing levels are <span className="font-black text-primary">Sub-Optimal</span> for the high patient acuity level recorded.
                                     <span className="block mt-2 italic text-on-surface-variant/60 font-bold">Recommended Action: Pull float staff for the 18:00 shift transition.</span>
                                 </p>
                             </div>

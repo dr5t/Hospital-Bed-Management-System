@@ -16,14 +16,14 @@ const BedManagement = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto">
-                                   
+
                 <header className="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4 text-left">
                     <div>
                         <h1 className="text-3xl font-extrabold font-headline tracking-tight text-primary">Ward Inventory</h1>
                         <p className="text-on-surface-variant font-medium text-sm mt-1">Real-time occupancy and maintenance monitoring.</p>
                     </div>
                     <div className="flex gap-3">
-                        <button 
+                        <button
                             onClick={() => setIsModalOpen(true)}
                             className="h-12 px-8 btn-neon-flow bg-primary text-white rounded-xl shadow-lg shadow-primary/20"
                         >
@@ -33,7 +33,6 @@ const BedManagement = () => {
                     </div>
                 </header>
 
-                                  
                 <section className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
                     <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
                         <div className="bg-primary/10 p-4 rounded-2xl shadow-sm">
@@ -65,7 +64,7 @@ const BedManagement = () => {
                 </section>
 
                 <div className="grid grid-cols-1 xl:grid-cols-4 gap-8">
-                                              
+
                     <div className="xl:col-span-3 bg-white/70 backdrop-blur-md rounded-[3rem] p-10 shadow-xl shadow-blue-900/5 border border-white/60 text-left">
                         <div className="flex items-center justify-between mb-10">
                             <h2 className="text-2xl font-black font-headline text-primary tracking-tight">Live Inventory Matrix</h2>
@@ -109,9 +108,8 @@ const BedManagement = () => {
                         </div>
                     </div>
 
-                                      
                     <div className="xl:col-span-1 space-y-8">
-                                                 
+
                         <div className="bg-white p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left">
                             <h4 className="text-xs font-black font-headline text-primary mb-8 uppercase tracking-[0.25em] opacity-80">Ward Saturation</h4>
                             <div className="space-y-8">
@@ -133,7 +131,6 @@ const BedManagement = () => {
                             </div>
                         </div>
 
-                                                      
                         <div className="relative overflow-hidden rounded-[2.5rem] p-10 bg-error/5 border border-error/10 text-left group">
                             <div className="relative z-10">
                                 <span className="material-symbols-outlined text-error mb-4 text-3xl scale-110 block" style={{ fontVariationSettings: "'FILL' 1" }}>engineering</span>
@@ -148,14 +145,13 @@ const BedManagement = () => {
                             <div className="absolute -right-8 -bottom-8 w-40 h-40 bg-error/5 rounded-full blur-[60px] group-hover:scale-125 transition-transform duration-700"></div>
                         </div>
 
-                                           
                         <div className="bg-primary p-10 rounded-[2.5rem] shadow-2xl shadow-primary/20 text-white text-left relative overflow-hidden group">
                            <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform"></div>
                            <h4 className="text-[10px] font-black font-headline text-on-primary-container mb-6 uppercase tracking-[0.25em] opacity-80">Shift Authority</h4>
                            <div className="flex items-center gap-4 relative z-10">
                                 <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl group-hover:border-white/40 transition-all">
-                                    <img 
-                                        className="w-full h-full object-cover" 
+                                    <img
+                                        className="w-full h-full object-cover"
                                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqMe98ncAivHRrVz85dytzbavV5lcpiJyzLKRxH_whl0K8kUeagNgdVtEoNF75DynTAalCb783MV151SfMxgu1H30IFyglxqupVlxVPKjPxaQ9VIB0JUlDRQ-Gbu8pewZDKWlkQrLcaoDpSFruKDRDYl4voL6ntC8K6mMH4mH3bHuVDOpG8aSINvVtvWE6YQHWBUS00SMfrrejb9ZcdGMyOiA72o6rdVWkVCGpdEaGIf95YS7f6KzKQ2ZXyt2M3_Xv1UFTqURQoLB"
                                         alt="Dr Julian"
                                     />
@@ -170,18 +166,17 @@ const BedManagement = () => {
                 </div>
             </div>
 
-                         
             <AnimatePresence>
                 {isModalOpen && (
                     <div className="fixed inset-0 z-[100] flex items-center justify-center p-4">
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsModalOpen(false)}
                             className="absolute inset-0 bg-on-surface/40 backdrop-blur-xl"
                         />
-                        <motion.div 
+                        <motion.div
                             initial={{ opacity: 0, scale: 0.9, y: 20 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
                             exit={{ opacity: 0, scale: 0.9, y: 20 }}
@@ -218,7 +213,7 @@ const BedManagement = () => {
                                 </div>
                             </div>
                             <div className="p-10 bg-[#f8f9fa] flex justify-end gap-4 border-t border-outline-variant/10">
-                                <button 
+                                <button
                                     onClick={() => setIsModalOpen(false)}
                                     className="px-8 py-3 text-xs font-black uppercase tracking-widest text-on-surface-variant hover:bg-white rounded-2xl transition-all shadow-sm"
                                 >

@@ -24,7 +24,7 @@ const ChatBubble = ({ sender, role, time, message, isSelf, avatar }) => (
 const StaffChat = () => {
     return (
         <div className="max-w-7xl mx-auto h-[calc(100vh-12rem)] flex gap-8">
-                                                  
+
             <div className="w-80 flex flex-col gap-6 h-full">
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10 flex-1 flex flex-col">
                     <div className="flex items-center justify-between mb-8">
@@ -70,9 +70,8 @@ const StaffChat = () => {
                 </div>
             </div>
 
-                                       
             <div className="flex-1 bg-white dark:bg-slate-900 rounded-[2.5rem] shadow-sm border border-outline-variant/10 flex flex-col overflow-hidden">
-                                   
+
                 <div className="px-10 py-6 border-b border-outline-variant/5 flex items-center justify-between bg-surface-container/30">
                     <div className="flex items-center gap-6">
                         <div className="relative">
@@ -103,41 +102,39 @@ const StaffChat = () => {
                     </div>
                 </div>
 
-                                     
                 <div className="flex-1 overflow-y-auto p-10 space-y-10 no-scrollbar">
                     <div className="flex justify-center">
                         <span className="px-6 py-1.5 bg-surface-container-high rounded-full text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em]">Institutional Log Started Today</span>
                     </div>
 
-                    <ChatBubble 
-                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist" 
+                    <ChatBubble
+                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist"
                         time="10:42 AM" isSelf={false}
                         message="Patient PX-902 is showing signs of moderate respiratory distress. Initiating rapid transfer to ICU A for high-fidelity monitoring. Logistics team, please confirm bed 12A status."
                         avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7TCFS0auIRNbXfnCY2CatBuruXdCKk6QCDWgUHT5ihSucqHIdi2EEnAq4wNefZKSj4WTzy5OV_yz-u0mIij9BtnIULD5RysuGAeqHKARySsrk2BxG_8VFYcPCEr9Qoop1wP9W-XU_4kXdCd7D7oq7Gn92Yiw23-SDy63eLdZkQnzOAXBRLwvgzcu0LZlvZg8HRbppCaKF9bbSc7WLGVMhLoNjzT__R-zOuhPc3ec5qkkCrhZyzN-JaKsSR3lnF8wF6DgAW-tdsGp"
                     />
 
-                    <ChatBubble 
-                        sender="Sarah Chen" role="Logistics Lead" 
+                    <ChatBubble
+                        sender="Sarah Chen" role="Logistics Lead"
                         time="10:45 AM" isSelf={false}
                         message="Copy that, Dr. Tiwaram. Bed 12A is ready and fully telemetry-synced. Transport team Alpha is currently at Ward 4B for pickup."
                         avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-pP9N39b9pW-4TfF_P0-I4p0hYmP_Wf6m7t5r5v_f9Q5a7p-Yn1b2v3w4x5y6z0"
                     />
 
-                    <ChatBubble 
-                        sender="Me" role="System Admin" 
+                    <ChatBubble
+                        sender="Me" role="System Admin"
                         time="10:50 AM" isSelf={true}
                         message="Verification successful. Bed 12A has been reassigned in the central matrix. Real-time telemetry connection established for PX-902. Monitoring from Command Hub."
                     />
 
-                    <ChatBubble 
-                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist" 
+                    <ChatBubble
+                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist"
                         time="10:52 AM" isSelf={false}
                         message="Excellent. Transport has arrived. Transfer sequence starting now. ETA to ICU A is 8 minutes."
                         avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7TCFS0auIRNbXfnCY2CatBuruXdCKk6QCDWgUHT5ihSucqHIdi2EEnAq4wNefZKSj4WTzy5OV_yz-u0mIij9BtnIULD5RysuGAeqHKARySsrk2BxG_8VFYcPCEr9Qoop1wP9W-XU_4kXdCd7D7oq7Gn92Yiw23-SDy63eLdZkQnzOAXBRLwvgzcu0LZlvZg8HRbppCaKF9bbSc7WLGVMhLoNjzT__R-zOuhPc3ec5qkkCrhZyzN-JaKsSR3lnF8wF6DgAW-tdsGp"
                     />
                 </div>
 
-                                  
                 <div className="p-10 bg-surface-container/20 border-t border-outline-variant/10">
                     <div className="flex items-center gap-6 bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-sm ring-1 ring-outline-variant/20 focus-within:ring-4 focus-within:ring-primary/10 transition-all">
                         <button className="w-12 h-12 rounded-xl flex items-center justify-center text-outline-variant hover:text-primary transition-all">

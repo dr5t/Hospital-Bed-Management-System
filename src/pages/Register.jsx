@@ -10,7 +10,7 @@ const Register = () => {
     const handleSubmit = (e) => {
         e.preventDefault();
         setLoading(true);
-                                
+
         setTimeout(() => {
             navigate('/dashboard');
         }, 1500);
@@ -19,7 +19,7 @@ const Register = () => {
     return (
         <div className="bg-surface font-body text-on-surface min-h-screen flex flex-col antialiased">
             <main className="flex-grow flex items-center justify-center relative py-12 px-4 overflow-hidden">
-                                                       
+
                 <div className="absolute top-[-10%] left-[-5%] w-[40%] h-[40%] bg-primary-fixed/30 rounded-full blur-[120px] pointer-events-none"></div>
                 <div className="absolute bottom-[-10%] right-[-5%] w-[40%] h-[40%] bg-tertiary-fixed/20 rounded-full blur-[120px] pointer-events-none"></div>
 
@@ -28,7 +28,7 @@ const Register = () => {
                     animate={{ opacity: 1, y: 0 }}
                     className="w-full max-w-5xl grid md:grid-cols-12 shadow-2xl shadow-primary/10 rounded-[3rem] overflow-hidden relative z-10 bg-white border border-white/60"
                 >
-                                                                    
+
                     <div className="md:col-span-5 bg-primary p-12 text-on-primary flex flex-col justify-between relative overflow-hidden group">
                         <div className="absolute inset-0 opacity-20 transition-transform duration-1000 group-hover:scale-110">
                             <img
@@ -67,11 +67,9 @@ const Register = () => {
                             </div>
                         </div>
 
-                                                           
                         <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/20 to-transparent pointer-events-none"></div>
                     </div>
 
-                                                  
                     <div className="md:col-span-7 bg-white/60 backdrop-blur-3xl p-10 md:p-16 flex flex-col justify-center text-left">
                         <div className="mb-12">
                             <h3 className="font-headline text-4xl font-black text-primary tracking-tighter uppercase leading-none mb-3">Create Account</h3>
@@ -79,7 +77,7 @@ const Register = () => {
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-8">
-                                                  
+
                             <div className="space-y-4">
                                 <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Account Role</label>
                                 <div className="grid grid-cols-2 p-1.5 bg-[#edeeef] rounded-full shadow-inner border border-outline-variant/5">
@@ -114,7 +112,6 @@ const Register = () => {
                                 </div>
                             </div>
 
-                                              
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Full Name</label>
@@ -178,7 +175,6 @@ const Register = () => {
                                 </div>
                             </div>
 
-                                                  
                             <div className="flex items-start gap-4 px-2">
                                 <input
                                     className="mt-1 w-5 h-5 rounded border-outline-variant text-primary focus:ring-primary focus:ring-offset-0 transition-all cursor-pointer shadow-sm"
@@ -190,7 +186,6 @@ const Register = () => {
                                 </span>
                             </div>
 
-                                              
                             <button
                                 disabled={loading}
                                 className="w-full py-6 btn-neon-flow bg-gradient-to-br from-primary to-primary-container text-white rounded-full"
@@ -219,7 +214,6 @@ const Register = () => {
                 </motion.div>
             </main>
 
-                                        
             <footer className="w-full py-8 mt-auto bg-slate-50 border-t border-slate-200/50">
                 <div className="max-w-7xl mx-auto px-10 flex flex-col md:flex-row justify-between items-center gap-6">
                     <p className="text-[10px] font-black text-outline uppercase tracking-[0.2em]">

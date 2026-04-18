@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 const KBArticle = () => {
     return (
         <div className="max-w-7xl mx-auto grid grid-cols-12 gap-12 pb-20">
-                                                   
+
             <aside className="col-span-12 lg:col-span-3 space-y-10">
                 <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-8 shadow-sm border border-outline-variant/10">
                     <h3 className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.3em] mb-6">Subject Hubs</h3>
@@ -31,10 +31,10 @@ const KBArticle = () => {
                 </div>
             </aside>
 
-            {/* Main Article Content */}
+            {}
             <main className="col-span-12 lg:col-span-9 space-y-12">
                 <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-12 lg:p-16 shadow-sm border border-outline-variant/10 relative overflow-hidden">
-                    {/* Floating Decorative Icon */}
+                    {}
                     <span className="material-symbols-outlined absolute -right-10 -top-10 text-[20rem] text-primary/5 -rotate-12 pointer-events-none">auto_stories</span>
 
                     <div className="relative z-10">
@@ -42,7 +42,7 @@ const KBArticle = () => {
                             <span className="px-3 py-1 bg-primary/10 text-primary text-[9px] font-black rounded-lg tracking-widest uppercase">Protocol Guide</span>
                             <span className="text-[9px] font-bold text-outline-variant uppercase tracking-widest">Update: Oct 12, 2023</span>
                         </div>
-                        
+
                         <h1 className="text-5xl lg:text-6xl font-black font-headline tracking-tighter text-on-surface leading-[0.95] mb-10 max-w-4xl">
                             Institutional Sequence for Patient Intra-Facility Transfer
                         </h1>
@@ -62,7 +62,7 @@ const KBArticle = () => {
                             </div>
                         </div>
 
-                        {/* Article Body */}
+                        {}
                         <div className="prose prose-slate max-w-none space-y-10">
                             <p className="text-xl font-medium text-on-surface-variant leading-relaxed italic">
                                 This document outlines the mandatory multi-step sequence required to execute a patient transfer between clinical wards using the Horizon Central Matrix.
@@ -111,7 +111,6 @@ const KBArticle = () => {
                             </section>
                         </div>
 
-                                                                 
                         <div className="mt-20 pt-10 border-t border-outline-variant/10 flex flex-col items-center gap-6">
                             <h3 className="text-[10px] font-black uppercase tracking-[0.4em] text-on-surface-variant">Was this protocol helpful?</h3>
                             <div className="flex gap-4">
@@ -128,7 +127,6 @@ const KBArticle = () => {
                     </div>
                 </div>
 
-                                                   
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="p-8 bg-surface-container-low rounded-[2.5rem] border border-outline-variant/10 group cursor-pointer hover:bg-white transition-all">
                         <span className="text-[9px] font-black text-primary uppercase tracking-widest block mb-4">Read Next</span>

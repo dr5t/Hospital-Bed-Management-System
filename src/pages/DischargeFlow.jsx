@@ -8,8 +8,8 @@ const StepIndicator = ({ step, currentStep, label, icon }) => {
     return (
         <div className="flex flex-col items-center group relative cursor-pointer">
             <div className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-xl ${
-                isActive ? 'horizon-gradient text-white scale-110' : 
-                isCompleted ? 'bg-primary/10 text-primary border-2 border-primary' : 
+                isActive ? 'horizon-gradient text-white scale-110' :
+                isCompleted ? 'bg-primary/10 text-primary border-2 border-primary' :
                 'bg-white dark:bg-slate-800 text-slate-300 border-2 border-outline-variant/10 group-hover:bg-slate-50'
             }`}>
                 <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: isActive || isCompleted ? "'FILL' 1" : "" }}>{icon}</span>
@@ -39,7 +39,7 @@ const DischargeFlow = () => {
 
     return (
         <div className="space-y-12 max-w-7xl mx-auto pb-20">
-                               
+
             <div className="flex justify-between items-end">
                 <div>
                     <h2 className="font-manrope font-black text-4xl text-primary tracking-tighter">Patient Discharge Workflow</h2>
@@ -54,19 +54,17 @@ const DischargeFlow = () => {
                 </div>
             </div>
 
-                                   
             <div className="bg-white dark:bg-slate-900 rounded-3xl p-10 py-12 shadow-xl shadow-blue-900/5 flex justify-between items-center max-w-4xl mx-auto border border-outline-variant/10">
                 {steps.map((step) => (
                     <StepIndicator key={step.id} {...step} currentStep={currentStep} step={step.id} />
                 ))}
             </div>
 
-                                         
             <div className="grid grid-cols-12 gap-10">
-                                                  
+
                 <div className="col-span-12 lg:col-span-8 space-y-8">
                     <AnimatePresence mode="wait">
-                        <motion.div 
+                        <motion.div
                             key={currentStep}
                             initial={{ opacity: 0, x: 20 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -187,7 +185,7 @@ const DischargeFlow = () => {
                             </div>
 
                             <div className="mt-12 flex justify-between items-center pt-8 border-t border-outline-variant/10">
-                                <button 
+                                <button
                                     onClick={prevStep}
                                     disabled={currentStep === 1}
                                     className={`px-8 py-3.5 rounded-2xl btn-neon-flow text-[10px] ${
@@ -196,7 +194,7 @@ const DischargeFlow = () => {
                                 >
                                     Previous Segment
                                 </button>
-                                <button 
+                                <button
                                     onClick={nextStep}
                                     className="px-10 py-3.5 btn-neon-flow horizon-gradient text-white rounded-2xl text-[10px] shadow-xl shadow-primary/20"
                                 >
@@ -207,7 +205,6 @@ const DischargeFlow = () => {
                     </AnimatePresence>
                 </div>
 
-                                                      
                 <aside className="col-span-12 lg:col-span-4 space-y-8">
                     <div className="bg-surface-container p-8 rounded-3xl border border-outline-variant/10 shadow-sm">
                         <div className="flex items-center gap-6 mb-8 pb-8 border-b border-outline-variant/10">

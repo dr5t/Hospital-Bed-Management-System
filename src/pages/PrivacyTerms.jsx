@@ -17,9 +17,9 @@ const PrivacyTerms = () => {
     return (
         <div className="min-h-screen bg-surface-container py-20 px-6">
             <div className="max-w-4xl mx-auto">
-                                      
+
                 <div className="text-center mb-20 space-y-6">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="inline-flex items-center gap-3 px-6 py-2 bg-primary/5 rounded-full border border-primary/10 mb-4"
@@ -31,8 +31,7 @@ const PrivacyTerms = () => {
                     <p className="text-on-surface-variant font-medium text-lg opacity-60">Last Updated: Oct 24, 2023 • System Version 4.2.0-ST</p>
                 </div>
 
-                                         
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 40 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ delay: 0.2 }}
@@ -44,23 +43,23 @@ const PrivacyTerms = () => {
                         </p>
                     </div>
 
-                    <Section 
-                        title="Institutional Data Harvesting" 
+                    <Section
+                        title="Institutional Data Harvesting"
                         content="Clinical Horizon collects real-time diagnostic telemetry, ward occupancy metrics, and clinician activity logs to optimize healthcare delivery. All data is encrypted at rest using AES-256 standards and processed within the secure hospital network infrastructure."
                     />
 
-                    <Section 
-                        title="HIPAA & PII Compliance" 
+                    <Section
+                        title="HIPAA & PII Compliance"
                         content="Personally Identifiable Information (PII) and Protected Health Information (PHI) are handled with the highest level of institutional security. Our system undergoes monthly third-party forensic audits to ensure zero leakage across the diagnostic telemetry stack."
                     />
 
-                    <Section 
-                        title="Institutional Terms of Use" 
+                    <Section
+                        title="Institutional Terms of Use"
                         content="Unauthorized access attempts to the central command hub or administrative modules (Audit Logs, System Roster) will be automatically flagged for institutional security review. Users are responsible for maintaining the confidentiality of their clinical credentials."
                     />
 
-                    <Section 
-                        title="Telemetry Sharing" 
+                    <Section
+                        title="Telemetry Sharing"
                         content="De-identified capacity metrics may be shared with regional healthcare coordination centers during emergency mass-casualty events to ensure optimal patient distribution across the institutional network."
                     />
 
@@ -74,7 +73,7 @@ const PrivacyTerms = () => {
                                 <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest opacity-60">Compliance ID: CH-PROTO-8842</p>
                             </div>
                         </div>
-                        <button 
+                        <button
                             onClick={() => window.print()}
                             className="btn-neon-flow px-10 py-4 bg-surface-container-high rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-primary shadow-sm flex items-center gap-3"
                         >
@@ -84,9 +83,8 @@ const PrivacyTerms = () => {
                     </div>
                 </motion.div>
 
-                                         
                 <div className="mt-16 text-center">
-                    <button 
+                    <button
                         onClick={() => window.history.back()}
                         className="btn-neon-flow p-4 text-slate-400 font-black text-[10px] uppercase tracking-[0.3em] flex items-center gap-3 mx-auto"
                     >

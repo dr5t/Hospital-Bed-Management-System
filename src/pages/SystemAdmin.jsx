@@ -6,7 +6,7 @@ const SystemAdmin = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                                                     
+
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left">
                     {[
                         { label: 'TOTAL SITES', val: '124', icon: 'apartment', color: 'primary', trend: '+12% vs last quarter', success: true },
@@ -14,7 +14,7 @@ const SystemAdmin = () => {
                         { label: 'ACTIVE STAFF', val: '14.2k', icon: 'medical_services', color: 'secondary', sub: 'Live connectivity across 8 regions' },
                         { label: 'PENDING APPROVALS', val: '09', icon: 'notification_important', color: 'error', sub: 'Action required for expansion', alert: true },
                     ].map((metric, i) => (
-                        <motion.div 
+                        <motion.div
                             key={i}
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
@@ -44,9 +44,8 @@ const SystemAdmin = () => {
                     ))}
                 </div>
 
-                                                     
                 <div className="grid grid-cols-12 gap-10">
-                                                   
+
                     <div className="col-span-12 lg:col-span-8 space-y-8 text-left">
                         <div className="flex justify-between items-end px-4">
                             <div>
@@ -57,7 +56,7 @@ const SystemAdmin = () => {
                                 View History
                             </button>
                         </div>
-                        
+
                         <div className="bg-white/70 backdrop-blur-md rounded-[3rem] overflow-hidden shadow-2xl shadow-blue-900/5 border border-white/60">
                             <table className="w-full text-left border-collapse">
                                 <thead>
@@ -102,17 +101,15 @@ const SystemAdmin = () => {
                         </div>
                     </div>
 
-                                                  
                     <div className="col-span-12 lg:col-span-4 space-y-8 text-left">
                         <h2 className="text-3xl font-black font-headline text-primary tracking-tighter uppercase px-2">Active Network</h2>
                         <div className="relative bg-white/70 backdrop-blur-md border border-white/60 rounded-[3rem] h-[550px] overflow-hidden shadow-2xl shadow-blue-900/5 group">
-                            <img 
-                                alt="Global Network" 
-                                className="w-full h-full object-cover grayscale opacity-30 transition-all duration-1000 group-hover:scale-110 group-hover:opacity-40" 
+                            <img
+                                alt="Global Network"
+                                className="w-full h-full object-cover grayscale opacity-30 transition-all duration-1000 group-hover:scale-110 group-hover:opacity-40"
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAHMMW3OJ6_DRVZaPo3Yz26NaF-kItNaxQ89iT3FWpksadjqQzC--EAqzrrgm1W5KQ8Hw9KcLK-TRwGpzinkq0aRy6TyzcgVzjgVsbR9ISMUlTiac-nIiuMr_aZeDC06M4XjtKwt10y6CRYZUrGdox0_mcWbnoukkwkE5zAVY43UcrQ7xbmOvsTLY5w74NRdZHLN1S-W3pbWOIN3XlUw_SSCK-3UufjtB8hzzqZIsfD_FgGonlyNarcHhgqsb7azwtthQ0UKagzAgIb"
                             />
-                            
-                                                   
+
                             <div className="absolute inset-x-8 top-8 z-10">
                                 <div className="bg-primary/90 backdrop-blur-xl p-5 rounded-[2rem] border border-white/20 shadow-2xl">
                                     <div className="flex items-center gap-3 mb-4">
@@ -145,7 +142,7 @@ const SystemAdmin = () => {
                                                     <span className="text-primary">{region.val}%</span>
                                                 </div>
                                                 <div className="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden border border-outline-variant/10 shadow-inner">
-                                                    <motion.div 
+                                                    <motion.div
                                                         initial={{ width: '0%' }}
                                                         animate={{ width: `${region.val}%` }}
                                                         className={`h-full ${region.color} rounded-full`}
@@ -160,20 +157,19 @@ const SystemAdmin = () => {
                     </div>
                 </div>
 
-                                                  
                 <div className="space-y-8 text-left">
                     <div className="flex items-center gap-4 px-4">
                         <span className="material-symbols-outlined text-primary text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>history_edu</span>
                         <h2 className="text-3xl font-black font-headline text-on-surface tracking-tighter uppercase">Authority Log</h2>
                     </div>
-                    
+
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         {[
                             { role: 'Access Audit', time: '14:22:01', note: 'Root access granted to Regional Admin (ID: 442)', meta: 'IP: 192.168.1.44 • Secure Tunnel', color: 'secondary' },
                             { role: 'System Alert', time: '12:05:44', note: 'Database latency detected in South Pacific Node', meta: 'Status: Self-healing protocol initiated', color: 'error', alert: true },
                             { role: 'Network Core', time: '09:15:20', note: 'Site "Central Mercy" successfully migrated to v4.2', meta: 'Duration: 12ms • All checks passed', color: 'tertiary' },
                         ].map((log, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 whileHover={{ y: -5 }}
                                 className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 group text-left relative overflow-hidden"

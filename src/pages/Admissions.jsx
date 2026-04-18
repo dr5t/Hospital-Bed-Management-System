@@ -14,7 +14,7 @@ const Admissions = () => {
     return (
         <DashboardLayout>
             <div className="max-w-5xl mx-auto">
-                                           
+
                 <div className="mb-12 text-left">
                     <nav className="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-6 bg-surface-container-low w-fit px-4 py-1.5 rounded-full border border-outline-variant/10 shadow-sm">
                         <span>Admissions</span>
@@ -25,10 +25,9 @@ const Admissions = () => {
                     <p className="text-on-surface-variant text-lg font-medium">Initiate a new clinical record and assign ward resources.</p>
                 </div>
 
-                               
                 <div className="flex items-center justify-between mb-16 relative px-8">
                     <div className="absolute top-1/2 left-0 w-full h-1 bg-surface-container-highest -z-10 -translate-y-1/2 rounded-full overflow-hidden">
-                        <motion.div 
+                        <motion.div
                             initial={{ width: '0%' }}
                             animate={{ width: `${((step - 1) / (steps.length - 1)) * 100}%` }}
                             className="h-full bg-primary"
@@ -36,9 +35,9 @@ const Admissions = () => {
                     </div>
                     {steps.map((s) => (
                         <div key={s.num} className="flex flex-col items-center gap-4 bg-surface px-4 relative z-10">
-                            <motion.div 
+                            <motion.div
                                 initial={false}
-                                animate={{ 
+                                animate={{
                                     backgroundColor: step >= s.num ? 'var(--primary)' : 'var(--surface-container-low)',
                                     color: step >= s.num ? '#ffffff' : 'var(--on-surface-variant)',
                                     scale: step === s.num ? 1.2 : 1,
@@ -53,13 +52,12 @@ const Admissions = () => {
                     ))}
                 </div>
 
-                                 
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                                                  
+
                     <div className="lg:col-span-2 space-y-10 text-left">
                         <AnimatePresence mode="wait">
                             {step === 1 && (
-                                <motion.div 
+                                <motion.div
                                     key="step1"
                                     initial={{ opacity: 0, x: -20 }}
                                     animate={{ opacity: 1, x: 0 }}
@@ -76,16 +74,16 @@ const Admissions = () => {
                                         <div className="grid grid-cols-2 gap-x-10 gap-y-12">
                                             <div className="col-span-2">
                                                 <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-3 opacity-60">Full Legal Name</label>
-                                                <input 
-                                                    className="w-full bg-[#f3f4f5] border-none rounded-2xl p-5 text-lg font-black tracking-tight focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-outline/30" 
-                                                    placeholder="e.g. Jonathan Aris" 
+                                                <input
+                                                    className="w-full bg-[#f3f4f5] border-none rounded-2xl p-5 text-lg font-black tracking-tight focus:ring-4 focus:ring-primary/10 transition-all placeholder:text-outline/30"
+                                                    placeholder="e.g. Jonathan Aris"
                                                     type="text"
                                                 />
                                             </div>
                                             <div>
                                                 <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-3 opacity-60">Date of Birth</label>
-                                                <input 
-                                                    className="w-full bg-[#f3f4f5] border-none rounded-2xl p-5 text-lg font-bold focus:ring-4 focus:ring-primary/10 transition-all" 
+                                                <input
+                                                    className="w-full bg-[#f3f4f5] border-none rounded-2xl p-5 text-lg font-bold focus:ring-4 focus:ring-primary/10 transition-all"
                                                     type="date"
                                                 />
                                             </div>
@@ -119,11 +117,11 @@ const Admissions = () => {
                                             </div>
                                         </div>
                                     </div>
-                                    
+
                                     <div className="bg-white/50 backdrop-blur-md rounded-[2.5rem] p-10 border border-white/60 text-left">
                                         <h2 className="text-xl font-black text-on-surface mb-6 font-headline tracking-tight">Medical History Summary</h2>
-                                        <textarea 
-                                            className="w-full bg-[#f3f4f5] border-none rounded-[2rem] p-6 text-on-surface font-medium transition-all focus:ring-4 focus:ring-primary/10 h-40 resize-none shadow-inner" 
+                                        <textarea
+                                            className="w-full bg-[#f3f4f5] border-none rounded-[2rem] p-6 text-on-surface font-medium transition-all focus:ring-4 focus:ring-primary/10 h-40 resize-none shadow-inner"
                                             placeholder="Describe chronic conditions, allergies, or immediate symptoms reported..."
                                         />
                                     </div>
@@ -132,7 +130,7 @@ const Admissions = () => {
                         </AnimatePresence>
 
                         <div className="flex justify-between items-center pt-6 px-4">
-                            <button 
+                            <button
                                 onClick={() => setStep(Math.max(1, step - 1))}
                                 className="px-10 py-4 btn-neon-flow text-primary bg-surface-container-low rounded-2xl"
                             >
@@ -140,7 +138,7 @@ const Admissions = () => {
                             </button>
                             <div className="flex gap-4">
                                 <button className="px-10 py-4 btn-neon-flow text-outline bg-surface-container-low rounded-2xl">Save Draft</button>
-                                <button 
+                                <button
                                     onClick={() => setStep(Math.min(3, step + 1))}
                                     className="px-12 py-5 btn-neon-flow horizon-gradient text-white rounded-2xl flex items-center gap-2"
                                 >
@@ -151,7 +149,6 @@ const Admissions = () => {
                         </div>
                     </div>
 
-                                                    
                     <div className="space-y-8 text-left">
                         <div className="bg-primary p-10 rounded-[2.5rem] text-white overflow-hidden relative shadow-2xl group">
                             <div className="absolute top-0 right-0 -mr-12 -mt-12 w-48 h-48 bg-white/10 rounded-full blur-3xl group-hover:scale-110 transition-transform"></div>
@@ -195,8 +192,8 @@ const Admissions = () => {
                         </div>
 
                         <div className="relative rounded-[2.5rem] overflow-hidden aspect-video group shadow-2xl">
-                            <img 
-                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110" 
+                            <img
+                                className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuClhjh2zquNYaBWEKuBuv12i3CsGH_k-MaSy1HfJsQna5Lzvt1HDwDmYnJj6aoWELBdcaUTY4QgQFEsSeRgNFEH9KYJyWu_6NM-Ue8nLuRUiuFO8Xz5MRSOrFApLezxcn-_Frw5ifSXz7PdXQAQHi0h7gECJWN4-8jENeOo9T2jbj9dm-8iPHQB67JmaNROabQlfYeCQcbS2yA1_bV6OvRa1zhMrZtoYADlprHXAPzZJVspfn8FYmwzP9vy__2jZtyQV8TzTNhtN2oM"
                                 alt="Modern Hospital"
                             />

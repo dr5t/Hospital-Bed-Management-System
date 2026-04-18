@@ -13,7 +13,7 @@ const PatientManagement = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto">
-                                      
+
                 <header className="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-8 text-left">
                     <div>
                         <h2 className="text-4xl font-extrabold text-primary tracking-tight mb-3 font-headline">Patient Registry</h2>
@@ -31,7 +31,6 @@ const PatientManagement = () => {
                     </div>
                 </header>
 
-                                        
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
                     <div className="bg-white p-8 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 transition-all hover:scale-[1.02] text-left group">
                         <div className="flex items-start justify-between mb-6">
@@ -68,7 +67,6 @@ const PatientManagement = () => {
                     </div>
                 </div>
 
-                                            
                 <section className="text-left">
                     <div className="flex items-center justify-between mb-8 px-2">
                         <h3 className="text-2xl font-black text-primary font-headline tracking-tight flex items-center gap-3">
@@ -80,7 +78,7 @@ const PatientManagement = () => {
 
                     <div className="space-y-6">
                         {patients.map((patient, i) => (
-                            <motion.div 
+                            <motion.div
                                 key={i}
                                 initial={{ opacity: 0, x: -20 }}
                                 animate={{ opacity: 1, x: 0 }}
@@ -102,7 +100,7 @@ const PatientManagement = () => {
                                             <span className="text-[10px] font-black text-on-surface-variant font-mono uppercase tracking-[0.2em] opacity-50">Resident ID: {patient.id}</span>
                                         </div>
                                     </div>
-                                    
+
                                     <div className="grid grid-cols-2 md:grid-cols-3 gap-10 flex-[2] text-left">
                                         <div className="group/item">
                                             <p className="text-[10px] uppercase tracking-[0.25em] text-outline font-black mb-2 opacity-60">Ward / Bed</p>
@@ -134,10 +132,9 @@ const PatientManagement = () => {
                 </section>
             </div>
 
-                                               
             <div className="fixed bottom-10 right-10 flex flex-col items-end gap-6 z-[120]">
-                                               
-                <motion.div 
+
+                <motion.div
                     initial={{ opacity: 0, scale: 0.9, y: 20 }}
                     animate={{ opacity: 1, scale: 1, y: 0 }}
                     className="bg-white/80 backdrop-blur-2xl px-8 py-5 rounded-[2rem] border border-white relative shadow-2xl flex items-center gap-4 group cursor-help transition-all hover:translate-y-[-4px]"

@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 const ResourceHub = () => {
     return (
         <div className="bg-surface text-on-surface min-h-screen font-body">
-                             
+
             <nav className="fixed top-0 w-full z-50 bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm flex justify-between items-center px-8 h-16">
                 <div className="flex items-center gap-8">
                     <Link to="/" className="text-xl font-bold text-primary dark:text-blue-100 tracking-tighter font-headline">Clinical Horizon</Link>
@@ -33,7 +33,7 @@ const ResourceHub = () => {
             </nav>
 
             <main className="max-w-[1440px] mx-auto pt-28 px-8 pb-20 text-left">
-                                   
+
                 <header className="mb-16">
                     <h1 className="text-5xl font-black font-headline text-primary mb-6 tracking-tighter uppercase">Resource Hub</h1>
                     <p className="text-on-surface-variant max-w-2xl text-lg leading-relaxed font-medium">
@@ -41,7 +41,6 @@ const ResourceHub = () => {
                     </p>
                 </header>
 
-                                           
                 <div className="bg-white/70 backdrop-blur-xl rounded-[2rem] p-3 mb-16 flex items-center gap-4 shadow-2xl shadow-primary/5 border border-white/60">
                     <div className="flex-1 flex items-center px-6 gap-4 border-r border-outline-variant/20">
                         <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>search</span>
@@ -53,7 +52,6 @@ const ResourceHub = () => {
                     </button>
                 </div>
 
-                                     
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
                     {[
                         { title: 'Protocols', icon: 'clinical_notes', count: 142, sub: 'Validated clinical procedures, ER workflows, and medication guidelines.', color: 'primary' },
@@ -77,7 +75,6 @@ const ResourceHub = () => {
                     ))}
                 </div>
 
-                                        
                 <section className="space-y-10">
                     <div className="flex justify-between items-end px-2">
                         <div>
@@ -90,7 +87,7 @@ const ResourceHub = () => {
                     </div>
 
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:h-[550px]">
-                                               
+
                         <div className="lg:col-span-7 bg-white rounded-[3.5rem] overflow-hidden flex flex-col relative group border border-white/60 shadow-2xl shadow-blue-900/5">
                             <div className="h-1/2 w-full overflow-hidden relative">
                                 <img
@@ -128,7 +125,6 @@ const ResourceHub = () => {
                             </div>
                         </div>
 
-                                           
                         <div className="lg:col-span-5 flex flex-col gap-8">
                             <div className="flex-1 bg-white rounded-[3rem] p-10 flex flex-col justify-between border border-white/60 shadow-xl shadow-blue-900/5 group">
                                 <div className="flex justify-between items-start">
@@ -171,7 +167,6 @@ const ResourceHub = () => {
                     </div>
                 </section>
 
-                                          
                 <section className="mt-24">
                     <h2 className="text-2xl font-black font-headline text-on-surface mb-10 uppercase tracking-tight px-2 font-headline">Asset Directories</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">

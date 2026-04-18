@@ -12,7 +12,7 @@ const StatBox = ({ label, value, icon, colorClass, borderClass }) => (
 );
 
 const NotificationItem = ({ priority, category, title, timestamp, message, icon, read, borderClass, iconColorClass }) => (
-    <motion.div 
+    <motion.div
         initial={{ opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         className={`bg-surface-container-lowest rounded-2xl p-6 shadow-sm border-l-4 ${borderClass} flex items-start group hover:bg-white transition-all cursor-pointer ${!read ? 'ring-1 ring-primary/5 shadow-md' : 'opacity-80'}`}
@@ -28,8 +28,8 @@ const NotificationItem = ({ priority, category, title, timestamp, message, icon,
             <p className="text-on-surface-variant font-medium text-sm leading-relaxed max-w-3xl mb-4">{message}</p>
             <div className="flex items-center space-x-3">
                 <span className={`px-3 py-1 text-[9px] font-black uppercase tracking-widest rounded-lg border ${
-                    priority === 'Critical' ? 'bg-error-container/20 text-error border-error/10' : 
-                    priority === 'Medium' ? 'bg-tertiary-fixed/30 text-tertiary border-tertiary/10' : 
+                    priority === 'Critical' ? 'bg-error-container/20 text-error border-error/10' :
+                    priority === 'Medium' ? 'bg-tertiary-fixed/30 text-tertiary border-tertiary/10' :
                     'bg-primary-fixed/30 text-primary border-primary/10'
                 }`}>Priority: {priority}</span>
                 <span className="px-3 py-1 bg-surface-container-high/50 text-on-surface-variant text-[9px] font-black uppercase tracking-widest rounded-lg border border-outline-variant/10">Category: {category}</span>
@@ -55,8 +55,8 @@ const NotificationItem = ({ priority, category, title, timestamp, message, icon,
 const NotificationCenter = () => {
     return (
         <div className="space-y-8 max-w-7xl mx-auto pb-20">
-                                                
-            <motion.div 
+
+            <motion.div
                 initial={{ opacity: 0, scale: 0.98 }}
                 animate={{ opacity: 1, scale: 1 }}
                 className="w-full bg-error-container/30 p-5 flex flex-col md:flex-row items-center justify-between rounded-2xl border-l-4 border-error border-r border-y border-error/10 shadow-lg shadow-error/5 gap-4"
@@ -79,7 +79,6 @@ const NotificationCenter = () => {
                 </div>
             </motion.div>
 
-                                              
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatBox label="Unread Alerts" value="12" icon="mark_email_unread" colorClass="text-primary" />
                 <StatBox label="Critical Priority" value="03" icon="priority_high" colorClass="text-error" borderClass="border-error/5" />
@@ -87,7 +86,6 @@ const NotificationCenter = () => {
                 <StatBox label="Efficiency Rating" value="94%" icon="trending_up" colorClass="text-on-tertiary-fixed-variant" />
             </div>
 
-                                       
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 py-2">
                 <div className="flex space-x-2 p-1.5 bg-surface-container-low rounded-2xl w-fit shadow-inner border border-outline-variant/10">
                     <button className="px-6 py-2 rounded-xl btn-neon-flow horizon-gradient text-white shadow-lg shadow-primary/20 text-[10px]">All Logs</button>
@@ -107,9 +105,8 @@ const NotificationCenter = () => {
                 </div>
             </div>
 
-                                         
             <div className="space-y-6">
-                <NotificationItem 
+                <NotificationItem
                     priority="Critical"
                     category="Capacity"
                     title="Bed Capacity Critical"
@@ -120,7 +117,7 @@ const NotificationCenter = () => {
                     borderClass="border-error"
                     iconColorClass="bg-error-container/40 text-error"
                 />
-                <NotificationItem 
+                <NotificationItem
                     priority="Medium"
                     category="Logistics"
                     title="New Hospital Request: Transfer In"
@@ -131,7 +128,7 @@ const NotificationCenter = () => {
                     borderClass="border-tertiary"
                     iconColorClass="bg-tertiary-fixed/40 text-tertiary"
                 />
-                <NotificationItem 
+                <NotificationItem
                     priority="Low"
                     category="System"
                     title="Weekly Audit Log Compiled"
@@ -142,7 +139,7 @@ const NotificationCenter = () => {
                     borderClass="border-primary"
                     iconColorClass="bg-primary-fixed/40 text-primary"
                 />
-                <NotificationItem 
+                <NotificationItem
                     priority="Low"
                     category="IT"
                     title="Scheduled Maintenance: Patient Vitals Server"
@@ -155,7 +152,6 @@ const NotificationCenter = () => {
                 />
             </div>
 
-                                     
             <div className="flex justify-center py-10">
                 <button className="group flex flex-col items-center space-y-2 text-primary btn-neon-flow p-6 rounded-3xl">
                     <span className="text-[10px] font-black uppercase tracking-[0.3em]">View Older Notifications</span>
@@ -163,7 +159,6 @@ const NotificationCenter = () => {
                 </button>
             </div>
 
-                                      
             <button className="fixed bottom-8 right-10 btn-neon-flow horizon-gradient text-white w-20 h-20 rounded-2xl shadow-2xl flex flex-col items-center justify-center z-[100] group border-4 border-white/20 dark:border-slate-900 shadow-primary/40">
                 <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>add_alert</span>
                 <span className="text-[8px] font-black uppercase tracking-tighter mt-1 relative z-10">BROADCAST</span>

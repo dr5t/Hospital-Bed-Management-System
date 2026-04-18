@@ -4,12 +4,12 @@ import { useNavigate, Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const SidebarLink = ({ icon, label, href, active, onClick }) => (
-  <Link 
+  <Link
     to={href}
     onClick={onClick}
     className={`flex items-center gap-3 px-4 py-3 transition-all ${
-      active 
-      ? 'bg-white dark:bg-slate-800 text-[#004983] dark:text-blue-300 rounded-l-xl shadow-sm translate-x-1' 
+      active
+      ? 'bg-white dark:bg-slate-800 text-[#004983] dark:text-blue-300 rounded-l-xl shadow-sm translate-x-1'
       : 'text-slate-600 dark:text-slate-400 hover:text-[#004983] dark:hover:text-blue-200 hover:translate-x-1'
     }`}
   >
@@ -52,7 +52,7 @@ const DashboardLayout = ({ children }) => {
 
   const getNavCategories = () => {
     const roles = user?.role ? [user.role] : [];
-    
+
     return [
       {
         id: 'command',
@@ -108,7 +108,7 @@ const DashboardLayout = ({ children }) => {
 
   return (
     <div className="flex min-h-screen bg-surface">
-                        
+
       <aside className={`bg-[#f3f4f5] dark:bg-slate-900 border-r border-outline-variant/10 h-screen w-64 fixed left-0 top-0 pt-0 flex flex-col transition-all duration-300 z-[60] ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}`}>
         <div className="p-8 pb-4">
             <div className="flex items-center gap-3 mb-2">
@@ -127,7 +127,7 @@ const DashboardLayout = ({ children }) => {
             <div key={category.id} className="space-y-1">
               <h3 className="px-4 text-[9px] font-black text-slate-400 uppercase tracking-[0.2em] mb-2">{category.label}</h3>
               {category.links.map((link) => (
-                <SidebarLink 
+                <SidebarLink
                   key={link.label}
                   {...link}
                   active={location.pathname === link.href}
@@ -138,7 +138,7 @@ const DashboardLayout = ({ children }) => {
         </nav>
 
         <div className="mt-auto px-4 pb-8 space-y-4">
-            <button 
+            <button
                 onClick={() => navigate('/patients')}
                 className="w-full py-4 btn-neon-flow horizon-gradient text-white rounded-xl shadow-lg shadow-primary/20"
             >
@@ -150,7 +150,7 @@ const DashboardLayout = ({ children }) => {
                     <span className="material-symbols-outlined">help</span>
                     Support
                 </button>
-                <button 
+                <button
                     onClick={handleLogout}
                     className="flex items-center gap-3 px-4 py-2 w-full text-slate-600 hover:text-red-600 transition-all text-sm font-medium hover:translate-x-1"
                 >
@@ -161,20 +161,18 @@ const DashboardLayout = ({ children }) => {
         </div>
       </aside>
 
-                                 
       <div className={`flex-1 flex flex-col min-w-0 transition-all duration-300 ${isSidebarOpen ? 'md:ml-64' : 'ml-0'}`}>
-                         
+
         <header className="nav-gradient-animate backdrop-blur-md sticky top-0 z-50 neon-border animate-neon-pulse shadow-sm">
           <div className="flex justify-between items-center px-8 py-4 w-full">
             <div className="flex items-center gap-4">
-              <button 
+              <button
                 onClick={() => setIsSidebarOpen(!isSidebarOpen)}
                 className="p-2 hover:bg-slate-100 rounded-full transition-colors text-primary"
               >
                 <span className="material-symbols-outlined">{isSidebarOpen ? 'menu_open' : 'menu'}</span>
               </button>
-              
-                                         
+
               <div className="hidden sm:flex items-center gap-2 px-4 border-l border-outline-variant/20 ml-2">
                   <span className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">{currentMeta.parent}</span>
                   <span className="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
@@ -185,9 +183,9 @@ const DashboardLayout = ({ children }) => {
             <div className="flex items-center gap-6">
               <div className="hidden lg:flex items-center bg-[#edeeef] rounded-full px-5 py-2 w-64 group focus-within:ring-2 focus-within:ring-[#004983]/10 transition-all">
                 <span className="material-symbols-outlined text-outline group-focus-within:text-[#004983] text-lg">search</span>
-                <input 
-                    className="bg-transparent border-none focus:ring-0 text-xs w-full font-body ml-3 placeholder:text-outline/70" 
-                    placeholder="Search resources..." 
+                <input
+                    className="bg-transparent border-none focus:ring-0 text-xs w-full font-body ml-3 placeholder:text-outline/70"
+                    placeholder="Search resources..."
                     type="text"
                 />
               </div>
@@ -200,9 +198,9 @@ const DashboardLayout = ({ children }) => {
                          <p className="text-[9px] text-on-surface-variant font-bold uppercase tracking-widest mt-0.5 opacity-70">Facility Admin</p>
                     </div>
                     <div className="relative group cursor-pointer">
-                        <img 
-                            alt="Profile" 
-                            className="w-9 h-9 rounded-full object-cover border border-outline-variant/20 shadow-sm" 
+                        <img
+                            alt="Profile"
+                            className="w-9 h-9 rounded-full object-cover border border-outline-variant/20 shadow-sm"
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_CCMQnndY2fyzB2-0m5pZ-EZXI2_Va3VT7k6PDI__zs27hbLGi0UtMwmFNh8XVDYbO_Kp4LJ3GdwcHCWbzLqvogyspcxF8L0SaFohR-BYSoaRNwsUqFrozN2scXhYadymPsIv0Mvc89HjKY0jZUhPMRYu7rfgDDudTz-HBJHeevqk1sFRfrNg3bxQggJ5fyobF15eWDB5WuXQPerXYUdsjdiWFBXlKcvjVG_VRrKg1zbuqIGXJ08uCLcFxgTBUJJ9yBSk8ncNDSj"
                         />
                     </div>
@@ -212,7 +210,6 @@ const DashboardLayout = ({ children }) => {
           </div>
         </header>
 
-                            
         <main className="flex-1 p-8 min-h-0 bg-surface">
           <AnimatePresence mode="wait">
               <motion.div

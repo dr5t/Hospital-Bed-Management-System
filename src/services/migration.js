@@ -26,7 +26,7 @@ export const migrateToFirebase = async () => {
   const batch = writeBatch(db);
 
   try {
-                           
+
     for (const hospital of INITIAL_HOSPITALS) {
       const hospitalRef = doc(collection(db, "hospitals"));
       batch.set(hospitalRef, {
@@ -35,9 +35,6 @@ export const migrateToFirebase = async () => {
       });
     }
 
-                                           
-                                                                   
-                                                      
     const bedRef = doc(collection(db, "beds"));
     batch.set(bedRef, {
       hospitalId: 'h1_placeholder',

@@ -1,8 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 
-                                                                 
-                                                       
-
 const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
@@ -10,7 +7,7 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-                                             
+
     const storedUser = localStorage.getItem('horizon_user');
     if (storedUser) {
       setUser(JSON.parse(storedUser));
@@ -19,9 +16,9 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-                             
+
     await new Promise(resolve => setTimeout(resolve, 800));
-    
+
     const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
     const matchedUser = storedUsers.find(u => u.email === email && u.password === password);
 
@@ -31,7 +28,7 @@ export const AuthProvider = ({ children }) => {
       localStorage.setItem('horizon_user', JSON.stringify(userData));
       return { success: true, user: userData };
     } else {
-                                                                                
+
       if (email === 'demo@hospital.org') {
           const demoUser = { uid: 'demo123', email, name: 'Demo Doctor', role: 'hospital_admin', hospitalId: 'h1' };
           setUser(demoUser);
@@ -48,11 +45,11 @@ export const AuthProvider = ({ children }) => {
     const newUser = {
       uid: Math.random().toString(36).substr(2, 9),
       email,
-      password,                                                        
+      password,
       name: userData.fullName || userData.name,
       role: userData.role || 'user',
       organization: userData.organization || 'Clinical Horizon',
-      hospitalId: 'h1',                             
+      hospitalId: 'h1',
       createdAt: new Date().toISOString()
     };
 
@@ -60,7 +57,6 @@ export const AuthProvider = ({ children }) => {
     storedUsers.push(newUser);
     localStorage.setItem('horizon_users_db', JSON.stringify(storedUsers));
 
-                                  
     const { password: _, ...finalUser } = newUser;
     setUser(finalUser);
     localStorage.setItem('horizon_user', JSON.stringify(finalUser));

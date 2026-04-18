@@ -6,9 +6,9 @@ const HospitalOverview = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                                              
+
                 <section className="grid grid-cols-1 md:grid-cols-4 gap-8 text-left">
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         className="md:col-span-2 bg-white p-8 rounded-[2.5rem] shadow-xl shadow-blue-900/5 flex flex-col justify-between min-h-[200px] border border-white/60 relative overflow-hidden group"
@@ -24,7 +24,7 @@ const HospitalOverview = () => {
                         </div>
                     </motion.div>
 
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.1 }}
@@ -36,7 +36,7 @@ const HospitalOverview = () => {
                             <span className="text-error font-black text-[10px] mb-2 tracking-widest uppercase flex items-center gap-0.5">↑ 4.2%</span>
                         </div>
                         <div className="w-full bg-surface-container-highest h-2 rounded-full mt-8 overflow-hidden border border-outline-variant/10 shadow-inner">
-                            <motion.div 
+                            <motion.div
                                 initial={{ width: '0%' }}
                                 animate={{ width: '84%' }}
                                 transition={{ duration: 1.5 }}
@@ -47,7 +47,7 @@ const HospitalOverview = () => {
                         </div>
                     </motion.div>
 
-                    <motion.div 
+                    <motion.div
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2 }}
@@ -65,9 +65,8 @@ const HospitalOverview = () => {
                     </motion.div>
                 </section>
 
-                                                              
                 <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-                                                
+
                     <div className="lg:col-span-2 space-y-10 text-left">
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <div className="flex justify-between items-center mb-12">
@@ -80,8 +79,7 @@ const HospitalOverview = () => {
                                     <button className="px-6 py-2.5 rounded-xl btn-neon-flow text-on-surface-variant">Month</button>
                                 </div>
                             </div>
-                            
-                                                     
+
                             <div className="h-72 flex items-end justify-between gap-10 px-4">
                                 {[
                                     { day: 'Mon', h1: '70%', h2: '60%' },
@@ -94,13 +92,13 @@ const HospitalOverview = () => {
                                 ].map((bar, i) => (
                                     <div key={i} className="flex-1 flex flex-col items-center gap-4 group">
                                         <div className={`w-full bg-primary/10 rounded-2xl h-full relative overflow-hidden transition-all group-hover:bg-primary/20 ${bar.dashed ? 'border-2 border-dashed border-primary/20' : ''}`}>
-                                            <motion.div 
+                                            <motion.div
                                                 initial={{ height: '0%' }}
                                                 animate={{ height: bar.h1 }}
                                                 transition={{ duration: 1, delay: i * 0.1 }}
                                                 className="absolute bottom-0 w-full bg-primary/40 rounded-t-xl"
                                             />
-                                            <motion.div 
+                                            <motion.div
                                                 initial={{ height: '0%' }}
                                                 animate={{ height: bar.h2 }}
                                                 transition={{ duration: 1, delay: i * 0.1 + 0.2 }}
@@ -113,7 +111,6 @@ const HospitalOverview = () => {
                             </div>
                         </section>
 
-                                            
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <h3 className="text-2xl font-black font-headline text-primary tracking-tighter uppercase mb-8">Clinical Saturation Heatmap</h3>
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
@@ -133,9 +130,8 @@ const HospitalOverview = () => {
                         </section>
                     </div>
 
-                                                     
                     <div className="space-y-10 text-left">
-                                                 
+
                         <section className="bg-primary p-10 rounded-[3rem] text-white shadow-2xl shadow-primary/30 relative overflow-hidden group">
                             <div className="absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full blur-3xl -mr-16 -mt-16 group-hover:scale-110 transition-transform"></div>
                             <h3 className="text-2xl font-black font-headline tracking-tight uppercase mb-8 relative z-10">Command Hub</h3>
@@ -159,7 +155,6 @@ const HospitalOverview = () => {
                             </div>
                         </section>
 
-                                                       
                         <section className="bg-white p-10 rounded-[3rem] shadow-2xl shadow-blue-900/5 border border-white/60">
                             <h3 className="text-xl font-black font-headline text-primary tracking-tighter uppercase mb-8">Live Telemetry</h3>
                             <div className="space-y-8">
@@ -187,7 +182,6 @@ const HospitalOverview = () => {
                     </div>
                 </div>
 
-                                                  
                 <section className="bg-white rounded-[3rem] overflow-hidden shadow-2xl shadow-blue-900/5 border border-white/60 text-left">
                     <div className="p-10 border-b border-outline-variant/10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                         <div>
@@ -237,7 +231,7 @@ const HospitalOverview = () => {
                                         <td className="px-10 py-8">
                                             <div className="flex items-center gap-4">
                                                 <div className="w-32 bg-surface-container-highest h-2 rounded-full overflow-hidden border border-outline-variant/10 shadow-inner">
-                                                    <motion.div 
+                                                    <motion.div
                                                         initial={{ width: '0%' }}
                                                         animate={{ width: `${row.eff}%` }}
                                                         className={`bg-${row.color === 'error' ? 'error' : 'primary'} h-full shadow-sm`}

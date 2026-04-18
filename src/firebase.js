@@ -2,8 +2,6 @@ import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 
-                                            
-                                                     
 const firebaseConfig = {
   apiKey: "removed_for_privacy",
   authDomain: "removed_for_privacy",

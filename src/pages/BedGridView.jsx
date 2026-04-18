@@ -17,7 +17,7 @@ const BedGridView = () => {
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
-                                                 
+
                 <section className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-4 text-left">
                     <div>
                         <h1 className="text-4xl font-extrabold text-primary tracking-tighter mb-4 font-headline uppercase">Bed Inventory</h1>
@@ -26,8 +26,7 @@ const BedGridView = () => {
                             <p className="text-on-surface-variant font-medium text-sm">Showing <span className="text-primary font-black">142</span> total operational units.</p>
                         </div>
                     </div>
-                    
-                                         
+
                     <div className="flex gap-4">
                         {[
                             { label: 'Available', val: '38', color: 'tertiary' },
@@ -42,7 +41,6 @@ const BedGridView = () => {
                     </div>
                 </section>
 
-                                  
                 <div className="bg-surface-container-low/50 backdrop-blur-md rounded-[2.5rem] p-5 border border-white/60 flex flex-wrap items-center justify-between gap-8 shadow-inner">
                     <div className="flex flex-wrap items-center gap-4">
                         <div className="relative group">
@@ -56,14 +54,14 @@ const BedGridView = () => {
                             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary opacity-60">location_on</span>
                             <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
                         </div>
-                        
+
                         <div className="flex bg-surface-container rounded-2xl p-1.5 shadow-inner">
                             <button className="px-6 py-2 rounded-xl btn-neon-flow bg-white text-primary shadow-lg">All</button>
                             <button className="px-6 py-2 rounded-xl btn-neon-flow text-on-surface-variant">Available</button>
                             <button className="px-6 py-2 rounded-xl btn-neon-flow text-on-surface-variant">Occupied</button>
                         </div>
                     </div>
-                    
+
                     <div className="flex items-center gap-4">
                         <div className="flex items-center bg-surface-container-highest/30 rounded-2xl p-1.5">
                             <button className="p-2.5 btn-neon-flow bg-white rounded-xl text-primary shadow-lg">
@@ -75,15 +73,14 @@ const BedGridView = () => {
                         </div>
                         <button className="h-12 px-8 btn-neon-flow bg-primary text-white rounded-2xl shadow-xl shadow-primary/20">
                             <span className="material-symbols-outlined text-lg">tune</span>
-                            Advanced 
+                            Advanced
                         </button>
                     </div>
                 </div>
 
-                                
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-8">
                     {beds.map((bed, i) => (
-                        <motion.div 
+                        <motion.div
                             key={i}
                             initial={{ opacity: 0, scale: 0.95 }}
                             animate={{ opacity: 1, scale: 1 }}
@@ -92,7 +89,7 @@ const BedGridView = () => {
                         >
                             <div className="absolute top-0 right-0 p-6">
                                 <div className={`px-4 py-1.5 rounded-full text-[9px] font-black uppercase tracking-widest shadow-sm border border-transparent ${
-                                    bed.status === 'Occupied' ? 'bg-error-container text-error' : 
+                                    bed.status === 'Occupied' ? 'bg-error-container text-error' :
                                     bed.status === 'Available' ? 'bg-tertiary-fixed text-on-tertiary-fixed-variant' :
                                     bed.status === 'Cleaning' ? 'bg-secondary-container text-secondary' :
                                     'bg-surface-container-high text-on-surface-variant'
@@ -100,7 +97,7 @@ const BedGridView = () => {
                                     {bed.status}
                                 </div>
                             </div>
-                            
+
                             <div className="mb-8 text-left">
                                 <h3 className="text-4xl font-black font-headline text-primary tracking-tighter leading-none mb-2">{bed.id}</h3>
                                 <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.2em] opacity-50">Floor {bed.floor} • Wing {bed.wing}</p>
@@ -140,7 +137,6 @@ const BedGridView = () => {
                                 </div>
                             )}
 
-                                                  
                             <div className="absolute inset-0 bg-primary/20 backdrop-blur-[2px] opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                 <div className="bg-white px-6 py-3 rounded-2xl shadow-2xl scale-90 group-hover:scale-100 transition-transform">
                                     <p className="text-[10px] font-black text-primary uppercase tracking-[0.2em]">View Details</p>
@@ -148,8 +144,7 @@ const BedGridView = () => {
                             </div>
                         </motion.div>
                     ))}
-                    
-                                               
+
                     <button className="border-4 border-dashed border-slate-200 rounded-[2.5rem] p-8 flex flex-col items-center justify-center gap-4 btn-neon-flow bg-white group hover:border-primary/50 transition-colors">
                         <div className="w-16 h-16 rounded-full bg-slate-100 flex items-center justify-center text-slate-400 group-hover:bg-primary group-hover:text-white transition-all shadow-sm">
                             <span className="material-symbols-outlined text-3xl">add</span>
@@ -159,9 +154,8 @@ const BedGridView = () => {
                 </div>
             </div>
 
-                                          
             <div className="fixed bottom-10 right-10 z-[100] flex flex-col items-end gap-6">
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, x: 20 }}
                     animate={{ opacity: 1, x: 0 }}
                     className="bg-primary/90 backdrop-blur-2xl p-6 rounded-[2.5rem] border border-white/20 shadow-2xl shadow-primary/30 text-left flex items-center gap-6 group hover:translate-y-[-4px] transition-transform cursor-pointer"
@@ -174,7 +168,7 @@ const BedGridView = () => {
                         <p className="text-white text-xl font-black font-headline tracking-tight">4 Critical Transits</p>
                     </div>
                 </motion.div>
-                
+
                 <button className="w-20 h-20 btn-neon-flow bg-primary text-white rounded-full shadow-[0_20px_40px_rgba(0,73,131,0.4)]">
                     <span className="material-symbols-outlined text-4xl font-bold">add_box</span>
                 </button>

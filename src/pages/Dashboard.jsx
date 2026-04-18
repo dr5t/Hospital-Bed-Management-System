@@ -5,7 +5,7 @@ const Dashboard = () => {
   return (
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
-                              
+
         <div className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 text-left">
           <div>
             <h1 className="text-3xl font-extrabold text-on-surface tracking-tight mb-2 font-headline">Hospital Capacity Overview</h1>
@@ -20,7 +20,6 @@ const Dashboard = () => {
           </div>
         </div>
 
-                                               
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
           <div className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left transition-all hover:scale-[1.02] cursor-pointer">
             <div className="flex justify-between items-start mb-6">
@@ -71,7 +70,6 @@ const Dashboard = () => {
           </div>
         </div>
 
-                                                              
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-10">
           <div className="lg:col-span-2 bg-white/70 backdrop-blur-md p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 text-left">
             <div className="flex justify-between items-center mb-10">
@@ -96,8 +94,8 @@ const Dashboard = () => {
                     </span>
                   </div>
                   <div className="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden border border-outline-variant/10 shadow-inner">
-                    <div 
-                      className={`h-full ${ward.color} rounded-full transition-all duration-1000 relative`} 
+                    <div
+                      className={`h-full ${ward.color} rounded-full transition-all duration-1000 relative`}
                       style={{ width: `${(ward.occupied / ward.total) * 100}%` }}
                     >
                         {ward.glow && <div className="absolute inset-0 bg-white/20 blur-[2px]"></div>}
@@ -113,15 +111,15 @@ const Dashboard = () => {
             <div className="relative w-48 h-48 mb-8">
               <svg className="w-full h-full transform -rotate-90 filter drop-shadow-lg">
                 <circle className="text-white/10" cx="96" cy="96" fill="transparent" r="80" stroke="currentColor" strokeWidth="16"></circle>
-                <circle 
-                    className="text-white transition-all duration-[2s] ease-out shadow-white" 
-                    cx="96" 
-                    cy="96" 
-                    fill="transparent" 
-                    r="80" 
-                    stroke="currentColor" 
-                    strokeDasharray="502.65" 
-                    strokeDashoffset={502.65 * (1 - 0.824)} 
+                <circle
+                    className="text-white transition-all duration-[2s] ease-out shadow-white"
+                    cx="96"
+                    cy="96"
+                    fill="transparent"
+                    r="80"
+                    stroke="currentColor"
+                    strokeDasharray="502.65"
+                    strokeDashoffset={502.65 * (1 - 0.824)}
                     strokeWidth="16"
                     strokeLinecap="round"
                 ></circle>
@@ -133,14 +131,13 @@ const Dashboard = () => {
             </div>
             <h3 className="font-black text-xl mb-3 text-white font-headline">System Load: High</h3>
             <p className="text-sm text-on-primary-container leading-relaxed opacity-90 font-medium">
-                Admissions are currently prioritized through central intake triage. 
+                Admissions are currently prioritized through central intake triage.
             </p>
           </div>
         </div>
 
-                                                      
         <div className="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                                   
+
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Recent Admissions</h2>
@@ -185,7 +182,6 @@ const Dashboard = () => {
             </div>
           </div>
 
-                                    
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Pending Discharges</h2>

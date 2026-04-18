@@ -57,7 +57,7 @@ const MaintenanceQueue = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-                                           
+
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Maintenance Queue</h2>
@@ -73,7 +73,6 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-                                          
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <SummaryCard label="Active Turnovers" value="14" colorClass="text-primary" />
                 <SummaryCard label="Pending Repairs" value="06" colorClass="text-tertiary" />
@@ -87,7 +86,6 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-                                            
             <div className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-xl shadow-blue-900/5 border border-outline-variant/10">
                 <div className="p-8 border-b border-outline-variant/10 flex flex-col md:flex-row justify-between items-center gap-6">
                     <div className="flex items-center gap-4">
@@ -99,7 +97,7 @@ const MaintenanceQueue = () => {
                             <p className="text-xs font-medium text-on-surface-variant opacity-70">Real-time status tracking for institutional assets</p>
                         </div>
                     </div>
-                    
+
                     <div className="flex items-center bg-surface-container-low rounded-2xl p-1.5 shadow-inner">
                         <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest horizon-gradient text-white shadow-lg shadow-primary/20">All Active</button>
                         <button className="px-6 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest text-slate-500 hover:bg-white transition-all">Urgent Only</button>
@@ -121,7 +119,7 @@ const MaintenanceQueue = () => {
                         </thead>
                         <tbody className="divide-y divide-outline-variant/5">
                             {queue.map((item, index) => (
-                                <motion.tr 
+                                <motion.tr
                                     key={index}
                                     initial={{ opacity: 0, x: -10 }}
                                     animate={{ opacity: 1, x: 0 }}
@@ -170,7 +168,6 @@ const MaintenanceQueue = () => {
                 </div>
             </div>
 
-                                              
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="bg-surface-container-low p-10 rounded-3xl border border-outline-variant/10 flex flex-col justify-between">
                     <div>
@@ -182,11 +179,11 @@ const MaintenanceQueue = () => {
                     </div>
                     <button className="btn-neon-flow w-full py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-widest">Enable Auto-Queue</button>
                 </div>
-                
+
                 <div className="md:col-span-2 bg-slate-900 rounded-3xl relative overflow-hidden group">
-                    <img 
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn9_350uI2n3r630F75-mX9J6pX-7U0-m8P-Lp9f-_Gj0Jz-_W_1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI" 
-                        alt="Hospital Facilities" 
+                    <img
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAn9_350uI2n3r630F75-mX9J6pX-7U0-m8P-Lp9f-_Gj0Jz-_W_1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI-l-sJ1E-iW_H-xI"
+                        alt="Hospital Facilities"
                         className="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:scale-110 transition-transform duration-700"
                         data-alt="abstract artistic visualization of clean medical surfaces and diagnostic blue lighting in high resolution"
                     />

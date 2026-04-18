@@ -1,6 +1,3 @@
-                                                                 
-                                                                  
-
 const MOCK_HOSPITALS = [
   {
     id: 'h1',
@@ -44,11 +41,11 @@ const MOCK_PATIENTS = [
 ];
 
 export const firebaseService = {
-              
+
   getHospitals: (callback) => {
-                                
+
     setTimeout(() => callback(MOCK_HOSPITALS), 100);
-    return () => {};                     
+    return () => {};
   },
 
   registerHospital: async (hospitalData) => {
@@ -61,7 +58,6 @@ export const firebaseService = {
     return { success: true };
   },
 
-         
   getBeds: (hospitalId, callback) => {
     setTimeout(() => callback(MOCK_BEDS), 100);
     return () => {};
@@ -77,7 +73,6 @@ export const firebaseService = {
     return { success: true };
   },
 
-             
   getPatients: (hospitalId, callback) => {
     setTimeout(() => callback(MOCK_PATIENTS), 100);
     return () => {};

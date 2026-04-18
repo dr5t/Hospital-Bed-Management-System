@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const TransferCard = ({ room, type, name, status, destination, reqTime, priority }) => (
-    <motion.div 
+    <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}
         className="bg-surface-container-lowest rounded-[2rem] p-6 flex items-center gap-6 group hover:translate-x-2 transition-all shadow-sm border border-outline-variant/5"
@@ -44,7 +44,7 @@ const TransferCard = ({ room, type, name, status, destination, reqTime, priority
 const PatientTransfer = () => {
     return (
         <div className="max-w-7xl mx-auto space-y-12 pb-20">
-                                  
+
             <div className="flex items-end justify-between">
                 <div>
                     <span className="text-primary font-bold tracking-[0.3em] text-[10px] uppercase ml-1">Horizon Workflow</span>
@@ -62,9 +62,8 @@ const PatientTransfer = () => {
                 </div>
             </div>
 
-                                   
             <div className="grid grid-cols-12 gap-8">
-                                                  
+
                 <div className="col-span-12 lg:col-span-5 space-y-8">
                     <div className="bg-white dark:bg-slate-900 rounded-[2.5rem] p-10 shadow-sm border border-outline-variant/10">
                         <div className="flex items-center gap-4 mb-10">
@@ -120,7 +119,6 @@ const PatientTransfer = () => {
                         </form>
                     </div>
 
-                                                          
                     <div className="bg-surface-container rounded-[2.5rem] p-8 border border-outline-variant/10">
                         <div className="flex items-center justify-between mb-8">
                             <span className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">Active Tracking: PX-902</span>
@@ -145,7 +143,6 @@ const PatientTransfer = () => {
                     </div>
                 </div>
 
-                                                    
                 <div className="col-span-12 lg:col-span-7 space-y-8">
                     <div className="flex items-center justify-between px-4">
                         <div className="flex items-center gap-4">
@@ -161,19 +158,19 @@ const PatientTransfer = () => {
                     </div>
 
                     <div className="space-y-6">
-                        <TransferCard 
-                            room="12A" type="ICU" name="Elena Rodriguez" 
-                            priority="CRITICAL" destination="Cardiac Rehab" 
+                        <TransferCard
+                            room="12A" type="ICU" name="Elena Rodriguez"
+                            priority="CRITICAL" destination="Cardiac Rehab"
                             reqTime="12m ago" status="pending"
                         />
-                         <TransferCard 
-                            room="04B" type="GEN" name="Samuel Thompson" 
-                            priority="ROUTINE" destination="Ward 2C (Surgical)" 
+                         <TransferCard
+                            room="04B" type="GEN" name="Samuel Thompson"
+                            priority="ROUTINE" destination="Ward 2C (Surgical)"
                             reqTime="45m ago" status="pending"
                         />
-                         <TransferCard 
-                            room="EXT" type="AIR" name="Marcus Vane" 
-                            priority="EXTERNAL" destination="City General Medical" 
+                         <TransferCard
+                            room="EXT" type="AIR" name="Marcus Vane"
+                            priority="EXTERNAL" destination="City General Medical"
                             reqTime="1h ago" status="pending"
                         />
                         <div className="py-20 border-2 border-dashed border-outline-variant/20 rounded-[3rem] flex flex-col items-center justify-center text-center opacity-40 grayscale">
@@ -183,7 +180,6 @@ const PatientTransfer = () => {
                         </div>
                     </div>
 
-                                                  
                     <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 pt-10">
                         {[
                             { label: 'Avg Transit', value: '22m', color: 'text-primary' },

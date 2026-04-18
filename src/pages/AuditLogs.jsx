@@ -58,7 +58,7 @@ const AuditLogs = () => {
 
     return (
         <div className="space-y-8 max-w-7xl mx-auto">
-                                       
+
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
                 <StatCard label="Total Events" value="12,842" colorClass="text-primary" />
                 <StatCard label="Active Admins" value="08" colorClass="text-primary" />
@@ -66,7 +66,6 @@ const AuditLogs = () => {
                 <StatCard label="Storage Status" value="92%" colorClass="text-tertiary" />
             </div>
 
-                                            
             <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
                 <div className="p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-outline-variant/10">
                     <div>
@@ -84,7 +83,7 @@ const AuditLogs = () => {
                         </button>
                     </div>
                 </div>
-                
+
                 <div className="overflow-x-auto">
                     <table className="w-full text-left border-collapse">
                         <thead>
@@ -99,7 +98,7 @@ const AuditLogs = () => {
                         </thead>
                         <tbody className="divide-y divide-outline-variant/10">
                             {logs.map((log, index) => (
-                                <motion.tr 
+                                <motion.tr
                                     key={index}
                                     initial={{ opacity: 0, x: -10 }}
                                     animate={{ opacity: 1, x: 0 }}
@@ -148,8 +147,7 @@ const AuditLogs = () => {
                         </tbody>
                     </table>
                 </div>
-                
-                                  
+
                 <div className="px-6 py-4 flex items-center justify-between border-t border-outline-variant/10">
                     <span className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest">Showing 1 to 4 of 1,284 entries</span>
                     <div className="flex gap-1">
@@ -166,7 +164,6 @@ const AuditLogs = () => {
                 </div>
             </div>
 
-                                    
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 <div className="md:col-span-2 horizon-gradient p-10 rounded-3xl text-white relative overflow-hidden shadow-2xl shadow-primary/20">
                     <div className="relative z-10">
@@ -182,7 +179,7 @@ const AuditLogs = () => {
                         <span className="material-symbols-outlined text-[240px]" style={{ fontVariationSettings: "'FILL' 1" }}>security</span>
                     </div>
                 </div>
-                
+
                 <div className="bg-surface-container-high/40 p-10 rounded-3xl border-2 border-dashed border-outline-variant/30 flex flex-col justify-center items-center text-center group">
                     <div className="w-20 h-20 rounded-2xl bg-tertiary-fixed flex items-center justify-center text-tertiary mb-6 group-hover:scale-110 transition-transform shadow-lg shadow-tertiary/10">
                         <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>auto_awesome</span>
@@ -195,7 +192,7 @@ const AuditLogs = () => {
                 </div>
             </div>
 
-            {/* Bottom Alert */}
+            {}
             <div className="bg-error-container/20 border-l-4 border-error p-5 rounded-r-2xl flex items-center justify-between shadow-sm">
                 <div className="flex items-center gap-4">
                     <div className="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error animate-pulse">

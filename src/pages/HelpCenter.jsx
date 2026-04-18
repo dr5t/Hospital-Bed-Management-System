@@ -2,7 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 
 const HelpCategory = ({ title, description, icon, colorClass, delay }) => (
-    <motion.div 
+    <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay }}
@@ -24,21 +24,21 @@ const HelpCategory = ({ title, description, icon, colorClass, delay }) => (
 const HelpCenter = () => {
     return (
         <div className="space-y-12 max-w-7xl mx-auto pb-20">
-                                       
+
             <div className="relative bg-primary rounded-[2.5rem] p-12 overflow-hidden shadow-2xl shadow-primary/20">
                 <div className="relative z-10 max-w-2xl">
                     <h2 className="font-manrope font-black text-5xl text-white mb-6 tracking-tighter leading-[1.05]">Clinical Knowledge Hub</h2>
                     <p className="text-blue-100/70 font-medium text-lg mb-10 leading-relaxed">Search through institutional protocols, bedside terminal tutorials, and system documentation for Clinical Horizon.</p>
-                    
+
                     <div className="relative group w-full max-w-xl">
                         <span className="material-symbols-outlined absolute left-6 top-1/2 -translate-y-1/2 text-primary text-2xl group-focus-within:scale-110 transition-transform">search</span>
-                        <input 
-                            className="w-full h-16 pl-16 pr-8 bg-white dark:bg-slate-800 border-none rounded-2xl text-sm font-black text-primary placeholder:text-slate-400 focus:ring-4 focus:ring-white/20 transition-all shadow-2xl" 
-                            placeholder="How do I assign a critical care bed?" 
-                            type="text" 
+                        <input
+                            className="w-full h-16 pl-16 pr-8 bg-white dark:bg-slate-800 border-none rounded-2xl text-sm font-black text-primary placeholder:text-slate-400 focus:ring-4 focus:ring-white/20 transition-all shadow-2xl"
+                            placeholder="How do I assign a critical care bed?"
+                            type="text"
                         />
                     </div>
-                    
+
                     <div className="flex items-center gap-6 mt-8">
                         <span className="text-[10px] font-black uppercase tracking-[0.2em] text-blue-200">Popular:</span>
                         <div className="flex gap-3">
@@ -51,51 +51,49 @@ const HelpCenter = () => {
                     </div>
                 </div>
 
-                                                     
                 <div className="absolute right-[-10%] top-[-20%] opacity-10">
                     <span className="material-symbols-outlined text-[400px] text-white rotate-[15deg] select-none" style={{ fontVariationSettings: "'FILL' 1" }}>menu_book</span>
                 </div>
             </div>
 
-                                 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <HelpCategory 
-                    title="Platform Basics" 
+                <HelpCategory
+                    title="Platform Basics"
                     description="New to Clinical Horizon? Start here for a comprehensive overview of the bed management workflow."
                     icon="auto_stories"
                     colorClass="bg-primary-fixed text-on-primary-fixed-variant"
                     delay={0.1}
                 />
-                <HelpCategory 
-                    title="Clinical Workflow" 
+                <HelpCategory
+                    title="Clinical Workflow"
                     description="Detailed guides on patient admissions, transfers, and high-fidelity discharge protocols."
                     icon="stethoscope"
                     colorClass="bg-tertiary-fixed text-on-tertiary-fixed-variant"
                     delay={0.2}
                 />
-                <HelpCategory 
-                    title="Asset Management" 
+                <HelpCategory
+                    title="Asset Management"
                     description="How to manage ward inventories, handle maintenance queues, and audit bed availability."
                     icon="grid_view"
                     colorClass="bg-secondary-container text-on-secondary-container"
                     delay={0.3}
                 />
-                <HelpCategory 
-                    title="Security & Auth" 
+                <HelpCategory
+                    title="Security & Auth"
                     description="Institutional security standards, including MFA setup, credential rotation, and session audits."
                     icon="admin_panel_settings"
                     colorClass="bg-error-container text-error"
                     delay={0.4}
                 />
-                <HelpCategory 
-                    title="Telemetry & Data" 
+                <HelpCategory
+                    title="Telemetry & Data"
                     description="Understanding real-time vitals tracking, predictive occupancy, and statistical reporting."
                     icon="analytics"
                     colorClass="bg-primary/20 text-primary"
                     delay={0.5}
                 />
-                <HelpCategory 
-                    title="Developer Portal" 
+                <HelpCategory
+                    title="Developer Portal"
                     description="API documentation for institutional integrations and custom telemedicine overlays."
                     icon="code_blocks"
                     colorClass="bg-surface-container-highest text-on-surface"
@@ -103,7 +101,6 @@ const HelpCenter = () => {
                 />
             </div>
 
-                                          
             <div className="bg-surface-container rounded-[2.5rem] p-12 border border-outline-variant/10 flex flex-col md:flex-row items-center justify-between gap-12 relative overflow-hidden group">
                 <div className="relative z-10 flex-1">
                     <h3 className="font-manrope font-black text-3xl text-primary mb-4 tracking-tighter">Need Institutional Support?</h3>
@@ -118,7 +115,6 @@ const HelpCenter = () => {
                 </div>
             </div>
 
-                                                                    
             <div className="max-w-3xl mx-auto space-y-4 py-10">
                 <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-center text-on-surface-variant mb-12">Institutional FAQ</h4>
                 {[

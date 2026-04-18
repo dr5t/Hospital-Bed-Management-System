@@ -14,7 +14,7 @@ const EndpointCard = ({ method, path, desc, params }) => (
                 <span className="material-symbols-outlined text-xl">content_copy</span>
             </button>
         </div>
-        
+
         <p className="text-base font-medium text-on-surface-variant leading-relaxed">{desc}</p>
 
         <div className="space-y-4">
@@ -50,7 +50,7 @@ const EndpointCard = ({ method, path, desc, params }) => (
 const APIDocs = () => {
     return (
         <div className="max-w-7xl mx-auto grid grid-cols-12 gap-12 pb-20">
-                                                
+
             <aside className="col-span-12 lg:col-span-4 space-y-10">
                 <div className="bg-white dark:bg-slate-900 rounded-[3rem] p-10 shadow-sm border border-outline-variant/10">
                     <div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center text-primary mb-8">
@@ -87,7 +87,6 @@ const APIDocs = () => {
                 </div>
             </aside>
 
-                                                    
             <main className="col-span-12 lg:col-span-8 space-y-8">
                 <div className="flex bg-surface-container p-2 rounded-[2rem] w-fit border border-outline-variant/10 mb-8">
                     {['Core API', 'Telemetry', 'Assets', 'Billing'].map((tab, i) => (
@@ -97,8 +96,8 @@ const APIDocs = () => {
                     ))}
                 </div>
 
-                <EndpointCard 
-                    method="POST" path="/transfer/initiate" 
+                <EndpointCard
+                    method="POST" path="/transfer/initiate"
                     desc="Commence a new patient transfer request between facility units. Requires clinically verified justification and priority tokens."
                     params={[
                         { name: 'patient_id', type: 'String', desc: 'The unique patient identifier' },
@@ -107,8 +106,8 @@ const APIDocs = () => {
                     ]}
                 />
 
-                <EndpointCard 
-                    method="GET" path="/capacity/stats" 
+                <EndpointCard
+                    method="GET" path="/capacity/stats"
                     desc="Retrieve real-time occupancy statistics for all facility hubs. Returns percentages, available units, and pending arrivals."
                     params={[
                         { name: 'facility_id', type: 'String', desc: 'Filter by specific facility' },
