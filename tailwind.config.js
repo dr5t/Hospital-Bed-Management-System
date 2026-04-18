@@ -1,39 +1,60 @@
 export default {
   content: [
     "./index.html",
-    "./src*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   darkMode: 'class',
   theme: {
     extend: {
       colors: {
-
         primary: {
           DEFAULT: '#004983',
           container: '#d9e2ff',
+          'fixed': '#d3e4ff',
+          'fixed-dim': '#a3c9ff',
         },
         'on-primary': '#ffffff',
+        'on-primary-container': '#001945',
+        'on-primary-fixed': '#001c38',
+        'on-primary-fixed-variant': '#004882',
+        
         secondary: {
           DEFAULT: '#51606f',
           container: '#d4e4f6',
+          'fixed': '#d4e4f6',
+          'fixed-dim': '#b9c8da',
         },
         'on-secondary': '#ffffff',
+        'on-secondary-container': '#0e1c2a',
+        'on-secondary-fixed': '#0d1d2a',
+        'on-secondary-fixed-variant': '#394857',
+        
         tertiary: {
           DEFAULT: '#006874',
           container: '#97f0ff',
-          fixed: '#97f0ff',
+          'fixed': '#97f0ff',
+          'fixed-dim': '#57d5fc',
         },
         'on-tertiary': '#ffffff',
+        'on-tertiary-container': '#001f26',
+        'on-tertiary-fixed': '#001f28',
+        'on-tertiary-fixed-variant': '#004e59',
+        
         error: {
           DEFAULT: '#ba1a1a',
           container: '#ffdad6',
         },
         'on-error': '#ffffff',
+        'on-error-container': '#410002',
+        
         background: '#f8f9fa',
         'on-background': '#191c1e',
         surface: {
           DEFAULT: '#f8f9fa',
+          bright: '#f8f9fa',
+          dim: '#d9dadb',
           variant: '#e1e2ec',
+          tint: '#27609d',
           container: {
             lowest: '#ffffff',
             low: '#f3f4f5',
@@ -47,7 +68,10 @@ export default {
         outline: {
           DEFAULT: '#74777f',
           variant: '#c4c6d0',
-        }
+        },
+        'inverse-surface': '#2e3132',
+        'inverse-on-surface': '#f0f1f2',
+        'inverse-primary': '#a3c9ff',
       },
       fontFamily: {
         headline: ['Manrope', 'sans-serif'],
