@@ -46,10 +46,10 @@ const ResourceHub = () => {
                         <span className="material-symbols-outlined text-primary text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>search</span>
                         <input className="bg-transparent border-none focus:ring-0 w-full text-on-surface text-lg font-headline font-bold placeholder:text-outline/40" placeholder="Search protocols, manuals, or training..." type="text" />
                     </div>
-                    <button className="btn-neon-flow bg-primary text-white px-10 py-5 rounded-[1.5rem] font-black text-[10px] uppercase tracking-widest shadow-xl flex items-center gap-3">
+                    <Link to="/logs" className="btn-neon-flow bg-primary text-white px-10 py-5 rounded-[1.5rem] font-black text-[10px] uppercase tracking-widest shadow-xl flex items-center gap-3">
                         <span className="material-symbols-outlined text-lg">filter_list</span>
                         <span>Advanced Analytics</span>
-                    </button>
+                    </Link>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-20">
@@ -118,7 +118,7 @@ const ResourceHub = () => {
                                         ))}
                                         <div className="w-10 h-10 rounded-full border-[3px] border-white bg-surface-container-high flex items-center justify-center text-[10px] font-black text-primary shadow-sm">+4</div>
                                     </div>
-                                    <button className="btn-neon-flow bg-primary text-white px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-3">
+                                    <button onClick={() => alert("Loading ACLS Review Matrix...")} className="btn-neon-flow bg-primary text-white px-8 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest flex items-center gap-3">
                                         Review Matrix <span className="material-symbols-outlined text-sm">open_in_new</span>
                                     </button>
                                 </div>
@@ -150,7 +150,7 @@ const ResourceHub = () => {
                                         />
                                     </div>
                                 </div>
-                                <button className="btn-neon-flow w-full mt-6 py-4 text-primary font-black text-[10px] uppercase tracking-widest border-2 border-primary/10 rounded-2xl bg-surface-container-low">Resume Validation</button>
+                                <button onClick={() => alert("Validation check triggered successfully!")} className="btn-neon-flow w-full mt-6 py-4 text-primary font-black text-[10px] uppercase tracking-widest border-2 border-primary/10 rounded-2xl bg-surface-container-low">Resume Validation</button>
                             </div>
 
                             <div className="flex-1 horizon-gradient text-white rounded-[3rem] p-10 flex flex-col justify-between relative overflow-hidden group shadow-2xl shadow-primary/20">
@@ -178,7 +178,7 @@ const ResourceHub = () => {
                             { label: 'HR Forms', icon: 'folder_shared' },
                             { label: 'Infection', icon: 'bug_report' },
                         ].map((link, i) => (
-                            <button key={i} className="flex flex-col items-center justify-center p-8 bg-white rounded-[2rem] hover:bg-surface-container-high transition-all border border-white/60 shadow-lg shadow-blue-900/5 group cursor-pointer active:scale-95">
+                            <button key={i} onClick={() => alert(`Opening ${link.label} Directory...`)} className="flex flex-col items-center justify-center p-8 bg-white rounded-[2rem] hover:bg-surface-container-high transition-all border border-white/60 shadow-lg shadow-blue-900/5 group cursor-pointer active:scale-95">
                                 <span className={`material-symbols-outlined text-4xl mb-4 text-primary transition-transform duration-500 group-hover:scale-110 group-hover:rotate-6`} style={{ fontVariationSettings: "'FILL' 1" }}>{link.icon}</span>
                                 <span className="text-[10px] font-black font-headline uppercase tracking-widest opacity-60 group-hover:opacity-100 transition-opacity">{link.label}</span>
                             </button>

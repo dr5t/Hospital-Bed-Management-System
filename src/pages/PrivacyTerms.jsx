@@ -54,13 +54,18 @@ const PrivacyTerms = () => {
                     />
 
                     <Section
-                        title="Institutional Terms of Use"
-                        content="Unauthorized access attempts to the central command hub or administrative modules (Audit Logs, System Roster) will be automatically flagged for institutional security review. Users are responsible for maintaining the confidentiality of their clinical credentials."
+                        title="Patient Consent & Data Ownership (DPDP Act Compliance)"
+                        content="In accordance with the Digital Personal Data Protection (DPDP) Act, explicit patient consent is digitally recorded before processing any personal health data. Patients retain the right to revoke consent at any time. All admissions staff are required to verbally explain data usage rights."
                     />
 
                     <Section
-                        title="Telemetry Sharing"
-                        content="De-identified capacity metrics may be shared with regional healthcare coordination centers during emergency mass-casualty events to ensure optimal patient distribution across the institutional network."
+                        title="Institutional Policies & Code of Conduct"
+                        content="All medical officers, staff personnel, and administrators must adhere to the Clinical Horizon Code of Conduct. Deliberate misreporting of ward capacity or unauthorized retrieval of case studies constitutes a gross violation of employment terms."
+                    />
+
+                    <Section
+                        title="Telemetry Sharing & Cross-Hospital Directives"
+                        content="De-identified capacity metrics may be shared with regional healthcare coordination centers in Uttarakhand (e.g., Doon network integration) during emergency mass-casualty events to ensure optimal patient distribution across the institutional network."
                     />
 
                     <div className="pt-16 border-t border-outline-variant/10 flex flex-col md:flex-row items-center justify-between gap-8">

@@ -41,6 +41,12 @@ export const AuthProvider = ({ children }) => {
           localStorage.setItem('horizon_user', JSON.stringify(adminUser));
           return { success: true, user: adminUser };
       }
+      if (email === 'superadmin@horizon.org' && password === 'superadmin123') {
+          const superAdminUser = { uid: 'super999', email, name: 'Super Admin', role: 'superadmin' };
+          setUser(superAdminUser);
+          localStorage.setItem('horizon_user', JSON.stringify(superAdminUser));
+          return { success: true, user: superAdminUser };
+      }
       return { success: false, message: 'Invalid criteria. Try demo@hospital.org or admin@horizon.org' };
     }
   };

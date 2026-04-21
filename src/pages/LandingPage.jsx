@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, useSpring, useTransform, useMotionValue, useInView } from 'framer-motion';
 
@@ -30,6 +30,9 @@ const StatCounter = ({ value }) => {
 };
 
 const LandingPage = () => {
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [showCaseStudyModal, setShowCaseStudyModal] = useState(false);
+
   return (
     <div className="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
 
@@ -97,10 +100,10 @@ const LandingPage = () => {
                     <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text" />
                   </div>
                 </div>
-                <button className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px]">
+                <Link to="/dashboard" className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px]">
                   <span>Analyze</span>
                   <span className="material-symbols-outlined text-sm">trending_up</span>
-                </button>
+                </Link>
               </div>
             </div>
           </div>
@@ -121,7 +124,7 @@ const LandingPage = () => {
                   </div>
                   <div>
                     <h4 className="font-headline font-bold text-sm">Live Occupancy</h4>
-                    <p className="text-xs text-on-surface-variant">Central Metropolitan</p>
+                    <p className="text-xs text-on-surface-variant">Uttarakhand Region</p>
                   </div>
                 </div>
                 <div className="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
@@ -216,7 +219,7 @@ const LandingPage = () => {
                     Request Facility Demo
                     <span className="material-symbols-outlined">arrow_forward</span>
                   </Link>
-                  <button className="btn-neon-flow border-2 border-white/30 bg-white/5 text-on-primary px-8 py-4 rounded-full">
+                  <button onClick={() => setShowCaseStudyModal(true)} className="btn-neon-flow border-2 border-white/30 bg-white/5 text-on-primary px-8 py-4 rounded-full">
                     View Case Studies
                   </button>
                 </div>
@@ -226,17 +229,18 @@ const LandingPage = () => {
                   <div className="flex items-center gap-4 mb-6">
                     <img
                       className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
-                      alt="Dr. Elena Rodriguez"
+                      alt="Dr. Hardik Arora"
                       src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKGx_flvxkOyWkmzpvrVKeeGw70WUeKV-xn-z46SJXSgFokD2A0ttny7-A7ouQV-ezo_PW1VWfY9WvcvKR8GqGVGADH7EisgGGYBoBDK8qYKx76979a8RLrYRcvvuYFriMw8zb2IxsrKGEyvA4LtQZmMKKZFzgZYND_y41oO9yV6HsOEb3w5DAPdSYxiOco3BTOh5KB8zIQ6TxO8AF5NaYME4Ba1kegyR6oMxADWVKjxFL3X45NO_wXNOmp8lbBnkgl-YFnUucwjaZ"
                     />
                     <div className="text-left">
-                      <p className="text-on-primary font-bold">Dr. Elena Rodriguez</p>
-                      <p className="text-on-primary-container text-xs opacity-80">Chief of Operations, Metro Health</p>
+                      <p className="text-on-primary font-bold">Dr. Hardik Arora</p>
+                      <p className="text-on-primary-container text-xs opacity-80">Chief of Operations, Doon Hospital</p>
                     </div>
                   </div>
-                  <p className="text-on-primary/90 italic font-body leading-relaxed max-w-xs text-left">
+                  <p className="text-on-primary/90 italic font-body leading-relaxed max-w-xs text-left mb-4">
                     "Clinical Horizon transformed our patient flow. We've seen a 30% reduction in ED boarding times in just six months."
                   </p>
+                  <button onClick={() => setShowReviewModal(true)} className="text-white text-xs font-bold underline hover:text-white/80">Add Your Review</button>
                 </div>
               </div>
             </div>
@@ -257,6 +261,57 @@ const LandingPage = () => {
           </div>
         </div>
       </footer>
+
+      {showReviewModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+          <div className="bg-surface rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
+            <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+              <span className="material-symbols-outlined">close</span>
+            </button>
+            <h3 className="text-2xl font-black font-headline text-primary mb-4">Submit a Review</h3>
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Your Name</label>
+                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="e.g. Dr. Ramesh" />
+              </div>
+              <div>
+                <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Facility / Hospital</label>
+                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="e.g. Graphic Era Hospital" />
+              </div>
+              <div>
+                <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Feedback</label>
+                <textarea rows="4" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="Share your experience..."></textarea>
+              </div>
+              <button onClick={() => { alert('Review submitted for approval!'); setShowReviewModal(false); }} className="btn-neon-flow w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs">
+                Submit Feedback
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showCaseStudyModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
+          <div className="bg-surface rounded-3xl p-8 max-w-2xl w-full shadow-2xl relative">
+            <button onClick={() => setShowCaseStudyModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+              <span className="material-symbols-outlined">close</span>
+            </button>
+            <h3 className="text-3xl font-black font-headline text-primary mb-2">Case Study: Trauma Workflow Optimization</h3>
+            <p className="text-on-surface-variant text-sm mb-6">Location: Doon Hospital, Dehradun</p>
+            <div className="space-y-4 text-on-surface text-sm leading-relaxed max-h-[60vh] overflow-y-auto pr-2">
+              <p><strong>Challenge:</strong> Emergency department overcrowding and inefficient bed allocation led to increased wait times for critical patients.</p>
+              <p><strong>Solution:</strong> Implemented Clinical Horizon's real-time bed tracking and AI-driven predictive occupancy analytics across 5 separate wards.</p>
+              <p><strong>Result:</strong> 
+                <ul className="list-disc pl-5 mt-2 space-y-1">
+                  <li>30% reduction in ED boarding times.</li>
+                  <li>15% increase in optimal bed utilization.</li>
+                  <li>Improved staff coordination using automated alerts.</li>
+                </ul>
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

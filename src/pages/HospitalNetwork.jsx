@@ -130,10 +130,10 @@ const HospitalNetwork = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
                             {[
-                                { name: 'St. Jude Medical Center', type: 'Primary Level 1 Trauma', load: 94, beds: '128 / 136', dist: '12.4 miles • North District', tags: ['Cardiology', 'Neurology'], color: 'error' },
-                                { name: "Children's Horizon Care", type: 'Specialty Pediatric', load: 62, beds: '54 / 88', dist: '4.2 miles • City Center', tags: ['Pediatrics', 'NICU'], color: 'tertiary', border: true },
-                                { name: 'Eastwood General Hospital', type: 'General Community', load: 81, beds: '97 / 120', dist: '22.1 miles • East Corridor', tags: ['Geriatrics', 'Rehab'], color: 'primary' },
-                                { name: 'Lakeside Recovery Center', type: 'Post-Acute Care', load: 45, beds: '18 / 40', dist: '31.8 miles • Lake Region', tags: ['Physical Therapy'], color: 'primary' },
+                                { name: 'Doon Medical College Hospital', type: 'Primary Level 1 Trauma', load: 94, beds: '128 / 136', dist: '1.2 km • City Center', tags: ['Cardiology', 'Neurology'], color: 'error' },
+                                { name: "Graphic Era Hospital", type: 'Multi-Specialty', load: 62, beds: '54 / 88', dist: '4.5 km • Clement Town', tags: ['Pediatrics', 'Surgery'], color: 'tertiary', border: true },
+                                { name: 'Synergy Institute of Medical Sciences', type: 'General Community', load: 81, beds: '97 / 120', dist: '7.8 km • Canal Road', tags: ['Orthopedics', 'Rehab'], color: 'primary' },
+                                { name: 'Max Super Speciality Hospital', type: 'Advanced Care', load: 45, beds: '18 / 40', dist: '10.2 km • Malsi', tags: ['Oncology', 'Neurology'], color: 'primary' },
                             ].map((hospital, i) => (
                                 <motion.div
                                     key={i}
@@ -175,13 +175,13 @@ const HospitalNetwork = () => {
                                 </motion.div>
                             ))}
 
-                            <div className="bg-primary/5 rounded-[2.5rem] border-4 border-dashed border-primary/20 p-10 flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-primary/10 transition-all duration-500">
+                            <Link to="/admin" className="bg-primary/5 rounded-[2.5rem] border-4 border-dashed border-primary/20 p-10 flex flex-col items-center justify-center text-center group cursor-pointer hover:bg-primary/10 transition-all duration-500">
                                 <div className="w-16 h-16 rounded-3xl bg-primary/10 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform group-hover:rotate-12">
                                     <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>add_business</span>
                                 </div>
                                 <h3 className="font-black font-headline text-xl text-primary mb-3 uppercase tracking-tight">Onboard Facility</h3>
                                 <p className="text-[10px] font-bold text-on-surface-variant/60 px-6 uppercase tracking-widest leading-loose">Add specialized clinics or private hospitals to the Clinical Horizon monitoring grid.</p>
-                            </div>
+                            </Link>
                         </div>
                     </div>
                 </div>
