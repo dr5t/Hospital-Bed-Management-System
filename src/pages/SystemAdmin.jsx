@@ -92,7 +92,12 @@ const SystemAdmin = () => {
                                                 </span>
                                             </td>
                                             <td className="px-8 py-7 text-right">
-                                                 <button className="btn-neon-flow text-primary px-6 py-2 rounded-xl text-[10px]">Review Hub</button>
+                                                <div className="flex justify-end gap-2">
+                                                    <button className="btn-neon-flow bg-primary text-white px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest shadow-md">Approve</button>
+                                                    <button className="btn-neon-flow bg-error-container text-error px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Deny</button>
+                                                    <button className="btn-neon-flow bg-surface-container-high border border-outline-variant/30 text-primary px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Update</button>
+                                                    <button className="btn-neon-flow text-outline-variant hover:text-error px-3 py-2 rounded-xl text-[10px] flex items-center justify-center"><span className="material-symbols-outlined text-[16px]">delete</span></button>
+                                                </div>
                                             </td>
                                         </tr>
                                     ))}
@@ -154,6 +159,74 @@ const SystemAdmin = () => {
                                 </div>
                             </div>
                         </div>
+                    </div>
+                </div>
+
+                <div className="space-y-8 text-left">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4 px-4">
+                        <div>
+                            <h2 className="text-3xl font-black font-headline text-primary tracking-tighter uppercase flex items-center gap-3">
+                                <span className="material-symbols-outlined text-3xl" style={{ fontVariationSettings: "'FILL' 1" }}>badge</span>
+                                Staff & Employee Management
+                            </h2>
+                            <p className="text-on-surface-variant font-medium text-sm mt-1">Manage network access, roles, and institutional assignments.</p>
+                        </div>
+                        <div className="flex gap-4">
+                            <button className="px-5 py-3 btn-neon-flow bg-tertiary-container/30 border border-tertiary/20 text-tertiary rounded-2xl font-black text-[11px] uppercase tracking-widest flex items-center gap-2">
+                                <span className="material-symbols-outlined text-sm">key</span>
+                                Generate Credentials
+                            </button>
+                            <button className="px-6 py-3 btn-neon-flow bg-primary text-white rounded-2xl shadow-xl shadow-primary/20 font-black text-[11px] uppercase tracking-widest flex items-center gap-2">
+                                <span className="material-symbols-outlined text-sm">person_add</span>
+                                Add Employee
+                            </button>
+                        </div>
+                    </div>
+
+                    <div className="bg-white/70 backdrop-blur-md rounded-[3rem] overflow-hidden shadow-2xl shadow-blue-900/5 border border-white/60">
+                        <table className="w-full text-left border-collapse">
+                            <thead>
+                                <tr className="bg-surface-container-low/50 text-outline text-[10px] font-black uppercase tracking-[0.25em]">
+                                    <th className="px-8 py-6">Staff Member</th>
+                                    <th className="px-8 py-6">Facility Base</th>
+                                    <th className="px-8 py-6">Clearance Level</th>
+                                    <th className="px-8 py-6 text-right">Administrative Action</th>
+                                </tr>
+                            </thead>
+                            <tbody className="divide-y divide-surface-container/50">
+                                {[
+                                    { name: 'Dr. Sarah Jenkins', title: 'Chief of Surgery', base: 'St. Jude Medical', role: 'Hospital Admin', color: 'primary' },
+                                    { name: 'Michael Chen', title: 'Network Engineer', base: 'Core Systems', role: 'System Admin', color: 'error' },
+                                    { name: 'Emily Rostova', title: 'Ward Supervisor', base: 'East Bay Trauma Hub', role: 'User', color: 'tertiary' },
+                                ].map((emp, i) => (
+                                    <tr key={i} className="hover:bg-white transition-colors group cursor-pointer">
+                                        <td className="px-8 py-7">
+                                            <div className="flex items-center gap-4">
+                                                <div className={`w-10 h-10 rounded-full bg-${emp.color}-container flex items-center justify-center text-${emp.color} font-black text-sm uppercase`}>
+                                                    {emp.name.charAt(0)}
+                                                </div>
+                                                <div>
+                                                    <p className="font-black text-on-surface font-headline tracking-tight text-base leading-none">{emp.name}</p>
+                                                    <p className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest mt-1.5 opacity-60">{emp.title}</p>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td className="px-8 py-7 text-xs font-black uppercase tracking-widest text-on-surface-variant">{emp.base}</td>
+                                        <td className="px-8 py-7">
+                                            <span className={`px-4 py-1.5 rounded-full bg-${emp.color}-container/40 text-${emp.color} text-[9px] font-black uppercase tracking-widest border border-transparent`}>
+                                                {emp.role}
+                                            </span>
+                                        </td>
+                                        <td className="px-8 py-7 text-right">
+                                            <div className="flex justify-end gap-2">
+                                                <button className="btn-neon-flow bg-surface-container-high border border-outline-variant/30 text-primary px-4 py-2 rounded-xl text-[10px] font-black uppercase tracking-widest">Edit</button>
+                                                <button className="btn-neon-flow text-outline-variant hover:text-error px-3 py-2 rounded-xl text-[10px] flex items-center justify-center"><span className="material-symbols-outlined text-[16px]">delete</span></button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                ))}
+                            </tbody>
+                        </table>
                     </div>
                 </div>
 
