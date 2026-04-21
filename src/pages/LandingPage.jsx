@@ -165,20 +165,9 @@ const LandingPage = () => {
                 </motion.div>
               </div>
             </motion.div>
-          </motion.div>
 
-          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full group-hover:opacity-80 transition-opacity duration-700"></div>
-            <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
-              <img
-                className="w-full h-full object-cover"
-                alt="high-tech hospital hallway"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
-              />
-            </div>
-
-            {/* Floating Live Occupancy Box - Moved OUTSIDE of overflow-hidden */}
-            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="absolute bottom-6 left-6 md:bottom-12 md:left-12 z-10 glass-panel p-6 rounded-[1.5rem] border border-white/20 shadow-2xl max-w-xs text-left bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors cursor-default">
+            {/* Live Occupancy moved below the search bar */}
+            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="mt-4 relative z-10 glass-panel p-6 rounded-[1.5rem] border border-white/20 shadow-xl max-w-sm text-left bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors cursor-default">
               <div className="flex items-center gap-4 mb-4">
                 <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed shadow-sm">
                   <span className="material-symbols-outlined uppercase animate-pulse">insights</span>
@@ -195,6 +184,18 @@ const LandingPage = () => {
               </div>
               <p className="mt-3 text-right text-[10px] uppercase font-black tracking-widest text-primary">82% Capacity</p>
             </motion.div>
+
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative group">
+            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full group-hover:opacity-80 transition-opacity duration-700"></div>
+            <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
+              <img
+                className="w-full h-full object-cover"
+                alt="high-tech hospital hallway"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
+              />
+            </div>
           </motion.div>
         </section>
 
