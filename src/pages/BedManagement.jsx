@@ -149,12 +149,8 @@ const BedManagement = () => {
                            <div className="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform"></div>
                            <h4 className="text-[10px] font-black font-headline text-on-primary-container mb-6 uppercase tracking-[0.25em] opacity-80">Shift Authority</h4>
                            <div className="flex items-center gap-4 relative z-10">
-                                <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-white/20 shadow-xl group-hover:border-white/40 transition-all">
-                                    <img
-                                        className="w-full h-full object-cover"
-                                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAsqMe98ncAivHRrVz85dytzbavV5lcpiJyzLKRxH_whl0K8kUeagNgdVtEoNF75DynTAalCb783MV151SfMxgu1H30IFyglxqupVlxVPKjPxaQ9VIB0JUlDRQ-Gbu8pewZDKWlkQrLcaoDpSFruKDRDYl4voL6ntC8K6mMH4mH3bHuVDOpG8aSINvVtvWE6YQHWBUS00SMfrrejb9ZcdGMyOiA72o6rdVWkVCGpdEaGIf95YS7f6KzKQ2ZXyt2M3_Xv1UFTqURQoLB"
-                                        alt="Dr Julian"
-                                    />
+                                <div className="w-14 h-14 bg-white/20 rounded-2xl border-2 border-white/20 flex items-center justify-center text-white shadow-xl group-hover:border-white/40 transition-all">
+                                    <span className="material-symbols-outlined text-[28px]">local_hospital</span>
                                 </div>
                                 <div>
                                     <p className="text-sm font-black font-headline leading-tight">Dr. Julian Vance</p>
