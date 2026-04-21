@@ -30,19 +30,19 @@ export const AuthProvider = ({ children }) => {
     } else {
 
       if (email === 'demo@hospital.org') {
-          const demoUser = { uid: 'demo123', email, name: 'Demo Doctor', role: 'hospital_admin', hospitalId: 'h1' };
+          const demoUser = { uid: 'demo123', email, name: 'Dr. Himanshu Upadhyay', role: 'hospital_admin', hospitalId: 'h1' };
           setUser(demoUser);
           localStorage.setItem('horizon_user', JSON.stringify(demoUser));
           return { success: true, user: demoUser };
       }
       if (email === 'admin@horizon.org') {
-          const adminUser = { uid: 'admin999', email, name: 'System Admin', role: 'admin' };
+          const adminUser = { uid: 'admin999', email, name: 'Hardik Arora', role: 'admin' };
           setUser(adminUser);
           localStorage.setItem('horizon_user', JSON.stringify(adminUser));
           return { success: true, user: adminUser };
       }
       if (email === 'superadmin@horizon.org' && password === 'superadmin123') {
-          const superAdminUser = { uid: 'super999', email, name: 'Super Admin', role: 'superadmin' };
+          const superAdminUser = { uid: 'super999', email, name: 'Dr. Hardik Arora (Super Admin)', role: 'superadmin' };
           setUser(superAdminUser);
           localStorage.setItem('horizon_user', JSON.stringify(superAdminUser));
           return { success: true, user: superAdminUser };
