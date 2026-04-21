@@ -58,7 +58,7 @@ const StaffRoster = () => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
-                    <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Managing ICU Ward - North Wing - Oct 24, 2023</p>
+                    <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Managing ICU Ward - North Wing - April 22, 2026</p>
                 </div>
                 <button className="px-8 py-3.5 btn-neon-flow horizon-gradient text-white rounded-2xl">
                     <span className="material-symbols-outlined text-xl">person_add</span>

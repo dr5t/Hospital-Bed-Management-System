@@ -28,7 +28,7 @@ const PrivacyTerms = () => {
                         <span className="text-[10px] font-black uppercase tracking-[0.3em] text-primary">Institutional Policy Control</span>
                     </motion.div>
                     <h1 className="font-manrope font-black text-6xl text-primary tracking-tighter leading-tight">Privacy & Terms of Institutional Use</h1>
-                    <p className="text-on-surface-variant font-medium text-lg opacity-60">Last Updated: Oct 24, 2023 • System Version 4.2.0-ST</p>
+                    <p className="text-on-surface-variant font-medium text-lg opacity-60">Last Updated: April 22, 2026 • System Version 4.2.0-ST</p>
                 </div>
 
                 <motion.div

@@ -61,7 +61,7 @@ const MaintenanceQueue = () => {
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                 <div>
                     <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Maintenance Queue</h2>
-                    <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Facility Logistics Hub • Oct 24, 2023</p>
+                    <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Facility Logistics Hub • April 22, 2026</p>
                 </div>
                 <div className="flex gap-4">
                     <button className="bg-surface-container-high px-6 py-3.5 rounded-2xl text-xs font-black uppercase tracking-widest border border-outline-variant/10 hover:bg-slate-200 transition-all active:scale-95 shadow-sm">
