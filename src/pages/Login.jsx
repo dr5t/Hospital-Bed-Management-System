@@ -107,6 +107,14 @@ const Login = () => {
                         </div>
 
                         <form onSubmit={handleSubmit} className="space-y-8 relative z-10">
+                            {error && (
+                                <motion.div initial={{ opacity: 0, y: -10 }} animate={{ opacity: 1, y: 0 }} className="p-4 bg-error/10 border border-error/20 rounded-2xl flex items-center gap-3 text-error relative overflow-hidden">
+                                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-error"></div>
+                                    <span className="material-symbols-outlined shrink-0">error</span>
+                                    <p className="text-xs font-bold leading-relaxed">{error}</p>
+                                </motion.div>
+                            )}
+
                             <div className="text-left">
                                 <label className="block text-[10px] font-black uppercase tracking-[0.25em] text-on-surface-variant mb-3 ml-1" htmlFor="username">Identity Access</label>
                                 <div className="relative group">
@@ -116,6 +124,8 @@ const Login = () => {
                                         id="username"
                                         placeholder="Employee ID or Email"
                                         type="text"
+                                        value={email}
+                                        onChange={(e) => setEmail(e.target.value)}
                                         required
                                     />
                                 </div>
@@ -133,6 +143,8 @@ const Login = () => {
                                         id="password"
                                         placeholder="••••••••"
                                         type="password"
+                                        value={password}
+                                        onChange={(e) => setPassword(e.target.value)}
                                         required
                                     />
                                 </div>
