@@ -29,6 +29,16 @@ const Login = () => {
     return (
         <div className="bg-surface font-body text-on-surface antialiased min-h-screen relative overflow-hidden flex items-center justify-center">
 
+            {/* Floating Navigation Controls */}
+            <div className="absolute top-6 left-6 md:top-8 md:left-8 z-50 flex items-center gap-4">
+                <button onClick={() => navigate(-1)} title="Go Back" className="w-12 h-12 rounded-full bg-white/60 hover:bg-white shadow-sm border border-outline-variant/20 flex items-center justify-center text-slate-600 hover:text-primary transition-colors glass-panel active:scale-95">
+                    <span className="material-symbols-outlined">arrow_back</span>
+                </button>
+                <button onClick={() => navigate('/')} title="Go to Home Hub" className="w-12 h-12 rounded-full bg-white/60 hover:bg-white shadow-sm border border-outline-variant/20 flex items-center justify-center text-slate-600 hover:text-primary transition-colors glass-panel active:scale-95">
+                    <span className="material-symbols-outlined">home</span>
+                </button>
+            </div>
+
             <div className="fixed inset-0 z-0 pointer-events-none">
                 <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-[120px]"></div>
                 <div className="absolute bottom-[-5%] right-[-5%] w-[30%] h-[30%] bg-tertiary/5 rounded-full blur-[100px]"></div>
