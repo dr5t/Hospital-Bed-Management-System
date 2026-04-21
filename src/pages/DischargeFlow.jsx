@@ -86,7 +86,7 @@ const DischargeFlow = () => {
                                     <>
                                         <div className="space-y-2">
                                             <label className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest ml-1">Final Care Summary</label>
-                                            <textarea className="w-full bg-surface-container-low border-none rounded-2xl p-6 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all min-h-[160px]" placeholder="Outline patient's final recovery milestones and discharge readiness..."></textarea>
+                                            <textarea className="w-full bg-surface-container-low border-none rounded-2xl p-6 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all min-h-[160px]" placeholder="Outline patient's final recovery kmtones and discharge readiness..."></textarea>
                                         </div>
                                         <div className="grid grid-cols-2 gap-6">
                                             <div className="p-6 bg-surface-container-low/50 rounded-2xl border border-dashed border-outline-variant/20">

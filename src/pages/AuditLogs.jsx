@@ -27,7 +27,7 @@ const AuditLogs = () => {
             user: "Admin (Root)",
             userId: "CF-0001",
             action: "Facility Approval",
-            entity: "St. Jude Medical Center",
+            entity: "AIIMS New Delhi",
             location: "Status: ACTIVE",
             ip: "10.0.42.19",
             type: "primary"

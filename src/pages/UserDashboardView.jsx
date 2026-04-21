@@ -67,8 +67,8 @@ const UserDashboardView = () => {
 
                         <div className="space-y-6">
                             {[
-                                { name: 'St. Jude Medical', dist: '2.4 miles • West Hollywood', type: 'FAST TRACK', stats: [ { label: 'ICU', val: '04' }, { label: 'General', val: '12' }, { label: 'Surgery', val: '02' } ], active: true },
-                                { name: 'Cedars-Sinai Specialty', dist: '4.8 miles • Beverly Grove', type: null, stats: [ { label: 'ICU', val: '00', critical: true }, { label: 'General', val: '08' }, { label: 'Surgery', val: '05' } ], active: false },
+                                { name: 'AIIMS New Delhi', dist: '3.8 km • South Extension', type: 'FAST TRACK', stats: [ { label: 'ICU', val: '04' }, { label: 'General', val: '12' }, { label: 'Surgery', val: '02' } ], active: true },
+                                { name: 'Medanta The Medicity', dist: '7.7 km • Gurugram', type: null, stats: [ { label: 'ICU', val: '00', critical: true }, { label: 'General', val: '08' }, { label: 'Surgery', val: '05' } ], active: false },
                             ].map((hospital, i) => (
                                 <motion.div
                                     key={i}
@@ -129,14 +129,14 @@ const UserDashboardView = () => {
                                     <div className="bg-primary text-white p-4 rounded-full shadow-2xl scale-110 animate-bounce cursor-pointer pointer-events-auto">
                                         <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
                                     </div>
-                                    <div className="mt-4 bg-white px-6 py-2.5 rounded-full shadow-2xl font-black text-[10px] text-primary uppercase tracking-widest border border-primary/10">ST. JUDE</div>
+                                    <div className="mt-4 bg-white px-6 py-2.5 rounded-full shadow-2xl font-black text-[10px] text-primary uppercase tracking-widest border border-primary/10">AIIMS NEW DELHI</div>
                                 </div>
 
                                 <div className="absolute top-[65%] left-[30%] flex flex-col items-center">
                                     <div className="bg-tertiary text-white p-3 rounded-full shadow-2xl cursor-pointer pointer-events-auto opacity-70">
                                         <span className="material-symbols-outlined text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>local_hospital</span>
                                     </div>
-                                    <div className="mt-4 bg-white/90 backdrop-blur-md px-6 py-2.5 rounded-full shadow-2xl font-black text-[10px] text-tertiary uppercase tracking-widest border border-white/40">CEDARS-SINAI</div>
+                                    <div className="mt-4 bg-white/90 backdrop-blur-md px-6 py-2.5 rounded-full shadow-2xl font-black text-[10px] text-tertiary uppercase tracking-widest border border-white/40">MEDANTA</div>
                                 </div>
                             </div>
 

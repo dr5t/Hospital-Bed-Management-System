@@ -13,16 +13,16 @@ const Approvals = () => {
                         <span className="material-symbols-outlined text-xs">chevron_right</span>
                         <span>Pending Approvals</span>
                         <span className="material-symbols-outlined text-xs">chevron_right</span>
-                        <span className="text-primary">St. Jude Medical Center</span>
+                        <span className="text-primary">AIIMS New Delhi</span>
                     </div>
 
                     <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6">
                         <div>
-                            <h2 className="text-5xl font-black tracking-tight text-primary mb-4 font-headline uppercase leading-tight">St. Jude Medical Center</h2>
+                            <h2 className="text-5xl font-black tracking-tight text-primary mb-4 font-headline uppercase leading-tight">AIIMS New Delhi</h2>
                             <div className="flex flex-wrap items-center gap-6">
                                 <div className="flex items-center gap-2 text-on-surface-variant font-bold text-sm">
                                     <span className="material-symbols-outlined text-primary text-xl" style={{ fontVariationSettings: "'FILL' 1" }}>location_on</span>
-                                    <span>789 Healthcare Way, Los Angeles, CA 90001</span>
+                                    <span>789 Healthcare Way, New Delhi, CA 90001</span>
                                 </div>
                                 <span className="px-4 py-1.5 bg-error-container text-error text-[10px] font-black rounded-full tracking-widest uppercase border border-error/10 shadow-sm">Pending Review</span>
                             </div>

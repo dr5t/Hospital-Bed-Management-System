@@ -69,9 +69,9 @@ const SystemAdmin = () => {
                                 </thead>
                                 <tbody className="divide-y divide-surface-container/50">
                                     {[
-                                        { name: 'St. Jude Medical Center', id: '#MED-882-X', region: 'North Atlantic', type: 'General Acute', submitted: '2h ago', color: 'primary' },
+                                        { name: 'AIIMS New Delhi', id: '#MED-882-X', region: 'North India', type: 'General Acute', submitted: '2h ago', color: 'primary' },
                                         { name: 'Willow Creek Rehab', id: '#REH-114-B', region: 'Pacific South', type: 'Specialty', submitted: '5h ago', color: 'secondary' },
-                                        { name: 'East Bay Trauma Hub', id: '#TRM-990-A', region: 'East Coast', type: 'Level 1 Trauma', submitted: '1d ago', color: 'tertiary' },
+                                        { name: 'East Bay Trauma Hub', id: '#TRM-990-A', region: 'East India', type: 'Level 1 Trauma', submitted: '1d ago', color: 'tertiary' },
                                     ].map((req, i) => (
                                         <tr key={i} className="hover:bg-white transition-colors group cursor-pointer">
                                             <td className="px-8 py-7">
@@ -195,7 +195,7 @@ const SystemAdmin = () => {
                             </thead>
                             <tbody className="divide-y divide-surface-container/50">
                                 {[
-                                    { name: 'Dr. Hardik Arora', title: 'Chief of Surgery', base: 'St. Jude Medical', role: 'Hospital Admin', color: 'primary' },
+                                    { name: 'Dr. Hardik Arora', title: 'Chief of Surgery', base: 'AIIMS New Delhi', role: 'Hospital Admin', color: 'primary' },
                                     { name: 'Hardik Upadhyay', title: 'Network Engineer', base: 'Core Systems', role: 'System Admin', color: 'error' },
                                     { name: 'Emily Rostova', title: 'Ward Supervisor', base: 'East Bay Trauma Hub', role: 'User', color: 'tertiary' },
                                 ].map((emp, i) => (
