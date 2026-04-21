@@ -223,11 +223,9 @@ const DashboardLayout = ({ children }) => {
                          <p className="text-[9px] text-on-surface-variant font-bold uppercase tracking-widest mt-0.5 opacity-70">Facility Admin</p>
                     </div>
                     <div className="relative group cursor-pointer">
-                        <img
-                            alt="Profile"
-                            className="w-9 h-9 rounded-full object-cover border border-outline-variant/20 shadow-sm"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_CCMQnndY2fyzB2-0m5pZ-EZXI2_Va3VT7k6PDI__zs27hbLGi0UtMwmFNh8XVDYbO_Kp4LJ3GdwcHCWbzLqvogyspcxF8L0SaFohR-BYSoaRNwsUqFrozN2scXhYadymPsIv0Mvc89HjKY0jZUhPMRYu7rfgDDudTz-HBJHeevqk1sFRfrNg3bxQggJ5fyobF15eWDB5WuXQPerXYUdsjdiWFBXlKcvjVG_VRrKg1zbuqIGXJ08uCLcFxgTBUJJ9yBSk8ncNDSj"
-                        />
+                        <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm group-hover:bg-primary/20 transition-colors">
+                            <span className="material-symbols-outlined text-[20px]">person</span>
+                        </div>
                     </div>
                 </div>
               </div>
