@@ -185,9 +185,9 @@ const Dashboard = () => {
                     </thead>
                     <tbody className="divide-y divide-surface-container text-sm">
                       {[
-                        { name: 'Elena Rodriguez', ward: 'ER - Bed 04', time: '13:42 PM', status: 'Critical', color: 'text-error bg-error-container/20 border-error/10' },
-                        { name: 'Marcus Chen', ward: 'Cardio - Bed 12', time: '13:15 PM', status: 'Stable', color: 'text-primary bg-primary-container/10 border-primary/10' },
-                        { name: 'Sarah Jenkins', ward: 'ICU - Bed 02', time: '12:50 PM', status: 'Critical', color: 'text-error bg-error-container/20 border-error/10' },
+                        { name: 'Hardik Arora', ward: 'ER - Bed 04', time: '13:42 PM', status: 'Critical', color: 'text-error bg-error-container/20 border-error/10' },
+                        { name: 'Himanshu Upadhyay', ward: 'Cardio - Bed 12', time: '13:15 PM', status: 'Stable', color: 'text-primary bg-primary-container/10 border-primary/10' },
+                        { name: 'Hardik Arora', ward: 'ICU - Bed 02', time: '12:50 PM', status: 'Critical', color: 'text-error bg-error-container/20 border-error/10' },
                       ].map((row, i) => (
                         <motion.tr whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} key={i} className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl">
                           <td className="px-8 py-6 rounded-tl-xl rounded-bl-xl">
@@ -233,9 +233,9 @@ const Dashboard = () => {
                     </thead>
                     <tbody className="divide-y divide-surface-container text-sm">
                       {[
-                        { name: 'James Wilson', ward: 'Gen Med - 102', eta: '14:30 PM', task: 'Cleaning Req.', color: 'text-tertiary bg-tertiary-fixed border-tertiary/10' },
-                        { name: 'Aria Varma', ward: 'Gen Med - 215', eta: '15:00 PM', task: 'Med Review', color: 'text-secondary bg-secondary-container border-secondary/10' },
-                        { name: 'Robert Taylor', ward: 'Surg - Bed 44', eta: '16:15 PM', task: 'Paperwork', color: 'text-secondary bg-secondary-container border-secondary/10' },
+                        { name: 'Himanshu Upadhyay', ward: 'Gen Med - 102', eta: '14:30 PM', task: 'Cleaning Req.', color: 'text-tertiary bg-tertiary-fixed border-tertiary/10' },
+                        { name: 'Hardik Arora', ward: 'Gen Med - 215', eta: '15:00 PM', task: 'Med Review', color: 'text-secondary bg-secondary-container border-secondary/10' },
+                        { name: 'Himanshu Upadhyay', ward: 'Surg - Bed 44', eta: '16:15 PM', task: 'Paperwork', color: 'text-secondary bg-secondary-container border-secondary/10' },
                       ].map((row, i) => (
                         <motion.tr whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} key={i} className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl">
                           <td className="px-8 py-6 rounded-tl-xl rounded-bl-xl">

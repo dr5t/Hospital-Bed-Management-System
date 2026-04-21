@@ -9,6 +9,7 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
 
     const handleSubmit = async (e) => {
@@ -139,14 +140,21 @@ const Login = () => {
                                 <div className="relative group">
                                     <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-2xl">lock</span>
                                     <input
-                                        className="w-full pl-14 pr-6 py-5 bg-[#f3f4f5]/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all font-bold text-sm text-on-surface placeholder:text-outline/40 placeholder:font-medium"
+                                        className="w-full pl-14 pr-14 py-5 bg-[#f3f4f5]/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all font-bold text-sm text-on-surface placeholder:text-outline/40 placeholder:font-medium"
                                         id="password"
                                         placeholder="••••••••"
-                                        type="password"
+                                        type={showPassword ? "text" : "password"}
                                         value={password}
                                         onChange={(e) => setPassword(e.target.value)}
                                         required
                                     />
+                                    <button 
+                                        type="button" 
+                                        onClick={() => setShowPassword(!showPassword)}
+                                        className="absolute right-5 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors"
+                                    >
+                                        <span className="material-symbols-outlined text-xl">{showPassword ? "visibility_off" : "visibility"}</span>
+                                    </button>
                                 </div>
                             </div>
 

@@ -8,6 +8,7 @@ const Register = () => {
     const { register } = useAuth();
     const [loading, setLoading] = useState(false);
     const [role, setRole] = useState('user');
+    const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '', medicalCenter: '', email: '', password: '', confirmPassword: '',
         hospitalName: '', registrationNumber: '', hospitalAddress: ''
@@ -174,14 +175,17 @@ const Register = () => {
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Secure Password</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">lock</span>
-                                        <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="••••••••" type="password" name="password" value={formData.password} onChange={handleInputChange} required />
+                                        <input className="w-full pl-14 pr-12 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="••••••••" type={showPassword ? "text" : "password"} name="password" value={formData.password} onChange={handleInputChange} required />
+                                        <button type="button" onClick={() => setShowPassword(!showPassword)} className="absolute right-4 top-1/2 -translate-y-1/2 text-outline hover:text-primary transition-colors">
+                                            <span className="material-symbols-outlined text-xl">{showPassword ? "visibility_off" : "visibility"}</span>
+                                        </button>
                                     </div>
                                 </div>
                                 <div className="space-y-2">
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Confirm Access</label>
                                     <div className="group relative">
                                         <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">enhanced_encryption</span>
-                                        <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="••••••••" type="password" name="confirmPassword" value={formData.confirmPassword} onChange={handleInputChange} required />
+                                        <input className="w-full pl-14 pr-12 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="••••••••" type={showPassword ? "text" : "password"} name="confirmPassword" value={formData.confirmPassword} onChange={handleInputChange} required />
                                     </div>
                                 </div>
                             </div>
