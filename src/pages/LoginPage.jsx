@@ -12,10 +12,20 @@ const LoginPage = () => {
     const handleSubmit = async (e) => {
         e.preventDefault();
         try {
-            await login(email, password);
-            navigate('/dashboard');
+            const res = await login(email, password);
+            if (res.success) {
+                if (res.user.role === 'admin' || res.user.role === 'superadmin') {
+                    navigate('/admin');
+                } else if (res.user.role === 'user') {
+                    navigate('/nearby');
+                } else {
+                    navigate('/dashboard');
+                }
+            } else {
+                setError(res.message || 'Invalid credentials.');
+            }
         } catch (err) {
-            setError('Invalid credentials. Hint: use demo@hospital.org / hospital123');
+            setError('System error. Please try again.');
         }
     };
 

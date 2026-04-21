@@ -35,7 +35,13 @@ export const AuthProvider = ({ children }) => {
           localStorage.setItem('horizon_user', JSON.stringify(demoUser));
           return { success: true, user: demoUser };
       }
-      return { success: false, message: 'Invalid credentials. Try demo@hospital.org' };
+      if (email === 'admin@horizon.org') {
+          const adminUser = { uid: 'admin999', email, name: 'System Admin', role: 'admin' };
+          setUser(adminUser);
+          localStorage.setItem('horizon_user', JSON.stringify(adminUser));
+          return { success: true, user: adminUser };
+      }
+      return { success: false, message: 'Invalid criteria. Try demo@hospital.org or admin@horizon.org' };
     }
   };
 
