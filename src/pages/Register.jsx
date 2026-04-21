@@ -193,7 +193,7 @@ const Register = () => {
                                     required
                                 />
                                 <span className="text-[11px] font-bold text-on-surface-variant leading-relaxed opacity-80">
-                                    By joining, I agree to the <Link className="text-primary hover:underline" to="#">Compliance Protocols</Link> and <Link className="text-primary hover:underline" to="#">Institutional Terms</Link> of Clinical Horizon.
+                                    By joining, I agree to the <Link className="text-primary hover:underline" to="/privacy">Compliance Protocols</Link> and <Link className="text-primary hover:underline" to="/privacy">Institutional Terms</Link> of Clinical Horizon.
                                 </span>
                             </div>
 
@@ -233,7 +233,7 @@ const Register = () => {
                     </p>
                     <div className="flex gap-10">
                         {['Privacy Policy', 'Terms of Service', 'Security'].map((item) => (
-                            <Link key={item} className="text-[10px] font-black text-outline uppercase tracking-[0.2em] hover:text-primary transition-colors" to="#">{item}</Link>
+                            <Link key={item} className="text-[10px] font-black text-outline uppercase tracking-[0.2em] hover:text-primary transition-colors" to="/privacy">{item}</Link>
                         ))}
                     </div>
                 </div>

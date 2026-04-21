@@ -167,7 +167,7 @@ const Login = () => {
                     <footer className="mt-12 text-center px-4 opacity-50">
                         <div className="flex flex-wrap justify-center gap-6 mb-4">
                             {['Privacy Policy', 'Terms of Service', 'Security Compliance'].map((item) => (
-                                <Link key={item} className="text-[10px] font-black text-primary uppercase tracking-[0.15em] hover:opacity-100 transition-opacity" to="#">{item}</Link>
+                                <Link key={item} className="text-[10px] font-black text-primary uppercase tracking-[0.15em] hover:opacity-100 transition-opacity" to="/privacy">{item}</Link>
                             ))}
                         </div>
                         <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.2em]">© 2026 Clinical Horizon Bed Management Systems</p>
