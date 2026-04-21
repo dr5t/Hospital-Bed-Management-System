@@ -107,10 +107,11 @@ const StaffChat = () => {
                         <span className="px-6 py-1.5 bg-surface-container-high rounded-full text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em]">Institutional Log Started Today</span>
                     </div>
 
-                    <div className="flex-1 flex flex-col items-center justify-center text-outline-variant opacity-40 mt-10">
+                    <div className="flex-1 flex flex-col items-center justify-center text-outline-variant opacity-40 py-20">
                         <span className="material-symbols-outlined text-6xl mb-2">forum</span>
                         <p className="text-sm font-bold uppercase tracking-widest">No active messages</p>
                     </div>
+                </div>
 
                 <div className="p-10 bg-surface-container/20 border-t border-outline-variant/10">
                     <div className="flex items-center gap-6 bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-sm ring-1 ring-outline-variant/20 focus-within:ring-4 focus-within:ring-primary/10 transition-all">
