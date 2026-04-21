@@ -41,30 +41,32 @@ const LandingPage = () => {
           <div className="flex items-center gap-8">
             <span className="text-3xl font-black tracking-tighter text-gradient text-neon font-headline">Clinical Horizon</span>
             <div className="hidden md:flex gap-6 items-center">
-              <Link to="/login" className="nav-link-flow text-primary border-b-2 border-primary font-headline text-lg hover:border-tertiary" href="#">Dashboard</Link>
-              <Link to="/hospital-network" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest">Hospital Network</Link>
-              <Link to="/resources" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest">Resources</Link>
+              <Link to="/login" className="nav-link-flow text-primary border-b-2 border-primary font-headline text-lg hover:border-tertiary transition-colors">Dashboard</Link>
+              <Link to="/hospital-network" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest hover:text-primary transition-colors">Hospital Network</Link>
+              <Link to="/resources" className="nav-link-flow text-on-surface-variant/60 font-headline text-sm uppercase tracking-widest hover:text-primary transition-colors">Resources</Link>
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <div className="hidden lg:flex bg-slate-100/50 rounded-full px-4 py-2 items-center gap-2">
+            <motion.div whileHover={{ scale: 1.05 }} className="hidden lg:flex bg-slate-100/50 hover:bg-slate-100 transition-colors rounded-full px-4 py-2 items-center gap-2 cursor-pointer">
               <span className="material-symbols-outlined text-slate-500 text-sm">search</span>
               <input
                 className="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface"
                 placeholder="Search facilities..."
                 type="text"
               />
-            </div>
+            </motion.div>
             <div className="flex gap-2">
-              <button className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90 text-slate-600">
+              <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
                 <span className="material-symbols-outlined">dark_mode</span>
-              </button>
-              <button className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90 text-slate-600">
+              </motion.button>
+              <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
                 <span className="material-symbols-outlined">notifications</span>
-              </button>
-              <Link to="/login" className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 active:scale-90 text-slate-600">
-                <span className="material-symbols-outlined">account_circle</span>
-              </Link>
+              </motion.button>
+              <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
+                  <Link to="/login" className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600 block">
+                    <span className="material-symbols-outlined">account_circle</span>
+                  </Link>
+              </motion.div>
             </div>
           </div>
         </nav>
@@ -72,9 +74,9 @@ const LandingPage = () => {
 
       <main className="min-h-screen">
 
-        <section className="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-          <div className="space-y-8 text-left">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold tracking-widest uppercase">
+        <section className="max-w-[1440px] mx-auto px-8 py-12 md:py-20 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center mt-12">
+          <motion.div initial={{ opacity: 0, x: -50 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }} className="space-y-8 text-left">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-primary-fixed text-on-primary-fixed-variant text-xs font-bold tracking-widest uppercase shadow-sm">
               System Version 4.0 Live
             </div>
             <h1 className="text-6xl lg:text-7xl font-extrabold font-headline leading-[1.1] tracking-tight text-on-surface">
@@ -84,43 +86,45 @@ const LandingPage = () => {
               Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
             </p>
 
-            <div className="glass-panel p-6 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl bg-white/80">
+            <motion.div whileHover={{ y: -5 }} className="glass-panel p-6 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl bg-white/80 transition-shadow hover:shadow-primary/20">
               <div className="flex flex-col md:flex-row gap-4">
-                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
+                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full focus-within:ring-2 focus-within:ring-primary/30 transition-all">
                   <span className="material-symbols-outlined text-primary">local_hospital</span>
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Facility</span>
                     <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text" />
                   </div>
                 </div>
-                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full">
+                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full focus-within:ring-2 focus-within:ring-primary/30 transition-all">
                   <span className="material-symbols-outlined text-primary">bed</span>
                   <div className="flex flex-col text-left">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Department</span>
                     <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text" />
                   </div>
                 </div>
-                <Link to="/dashboard" className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px]">
-                  <span>Analyze</span>
-                  <span className="material-symbols-outlined text-sm">trending_up</span>
-                </Link>
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Link to="/dashboard" className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px] shadow-lg shadow-primary/30">
+                      <span>Analyze</span>
+                      <span className="material-symbols-outlined text-sm">trending_up</span>
+                    </Link>
+                </motion.div>
               </div>
-            </div>
-          </div>
+            </motion.div>
+          </motion.div>
 
-          <div className="relative group">
-            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full"></div>
-            <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="relative group">
+            <div className="absolute -inset-4 bg-gradient-to-tr from-primary/10 to-tertiary/10 blur-3xl opacity-50 rounded-full group-hover:opacity-80 transition-opacity duration-700"></div>
+            <div className="relative rounded-full overflow-hidden aspect-square border-[12px] border-surface-container shadow-2xl transition-transform duration-700 group-hover:scale-[1.02]">
               <img
                 className="w-full h-full object-cover"
                 alt="high-tech hospital hallway"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
               />
 
-              <div className="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs text-left bg-white/60">
+              <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs text-left bg-white/60 hover:bg-white/80 transition-colors cursor-default">
                 <div className="flex items-center gap-4 mb-4">
-                  <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed">
-                    <span className="material-symbols-outlined">insights</span>
+                  <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed shadow-sm">
+                    <span className="material-symbols-outlined uppercase animate-pulse">insights</span>
                   </div>
                   <div>
                     <h4 className="font-headline font-bold text-sm">Live Occupancy</h4>
@@ -128,12 +132,12 @@ const LandingPage = () => {
                   </div>
                 </div>
                 <div className="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
-                  <div className="h-full bg-primary w-[82%]"></div>
+                  <motion.div initial={{ width: 0 }} animate={{ width: "82%" }} transition={{ duration: 1.5, delay: 0.8 }} className="h-full bg-primary w-[82%]"></motion.div>
                 </div>
                 <p className="mt-2 text-right text-xs font-bold text-primary">82% Capacity</p>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </section>
 
         <section className="bg-surface-container-low py-24 overflow-hidden">
@@ -149,9 +153,10 @@ const LandingPage = () => {
                   key={i}
                   initial={{ opacity: 0, y: 30 }}
                   whileInView={{ opacity: 1, y: 0 }}
+                  whileHover={{ scale: 1.05 }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ delay: i * 0.1, duration: 0.8 }}
-                  className="flex flex-col items-center text-center space-y-6 group"
+                  className="flex flex-col items-center text-center space-y-6 group cursor-default"
                 >
                   <div className="relative w-40 h-40 flex items-center justify-center">
 
@@ -163,7 +168,7 @@ const LandingPage = () => {
                         fill="transparent"
                         stroke="currentColor"
                         strokeWidth="8"
-                        className="text-surface-container-highest opacity-30"
+                        className="text-surface-container-highest opacity-30 group-hover:opacity-50 transition-opacity"
                       />
 
                       <motion.circle
@@ -184,7 +189,7 @@ const LandingPage = () => {
                     </svg>
 
                     <div className="flex flex-col items-center z-10">
-                      <div className="flex items-baseline">
+                      <div className="flex items-baseline group-hover:scale-110 transition-transform duration-300">
                         <StatCounter value={stat.val} />
                         <span className="text-xl font-black text-on-surface ml-0.5">{stat.suffix}</span>
                       </div>
@@ -202,7 +207,7 @@ const LandingPage = () => {
         </section>
 
         <section className="py-24 px-8">
-          <div className="max-w-7xl mx-auto rounded-[3rem] bg-primary relative overflow-hidden group shadow-2xl">
+          <motion.div initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.8 }} className="max-w-7xl mx-auto rounded-[3rem] bg-primary relative overflow-hidden group shadow-2xl">
             <div className="absolute inset-0 opacity-10 mix-blend-overlay">
               <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white to-transparent"></div>
             </div>
@@ -215,17 +220,21 @@ const LandingPage = () => {
                   Join the leading healthcare institutions using Clinical Horizon to reduce wait times and improve patient outcomes through intelligent logistics.
                 </p>
                 <div className="flex flex-wrap gap-4 pt-4">
-                  <Link to="/register" className="btn-neon-flow bg-white text-primary px-8 py-4 rounded-full flex items-center gap-2 shadow-2xl">
-                    Request Facility Demo
-                    <span className="material-symbols-outlined">arrow_forward</span>
-                  </Link>
-                  <button onClick={() => setShowCaseStudyModal(true)} className="btn-neon-flow border-2 border-white/30 bg-white/5 text-on-primary px-8 py-4 rounded-full">
-                    View Case Studies
-                  </button>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <Link to="/register" className="btn-neon-flow bg-white text-primary px-8 py-4 rounded-full flex items-center gap-2 shadow-2xl hover:bg-surface-container-lowest transition-colors">
+                        Request Facility Demo
+                        <span className="material-symbols-outlined">arrow_forward</span>
+                      </Link>
+                  </motion.div>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                      <button onClick={() => setShowCaseStudyModal(true)} className="btn-neon-flow border-2 border-white/30 bg-white/5 hover:bg-white/10 text-on-primary px-8 py-4 rounded-full transition-colors">
+                        View Case Studies
+                      </button>
+                  </motion.div>
                 </div>
               </div>
-              <div className="w-full md:w-auto">
-                <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/20">
+              <motion.div whileHover={{ y: -10 }} className="w-full md:w-auto">
+                <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/20 shadow-xl">
                   <div className="flex items-center gap-4 mb-6">
                     <img
                       className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
@@ -240,11 +249,11 @@ const LandingPage = () => {
                   <p className="text-on-primary/90 italic font-body leading-relaxed max-w-xs text-left mb-4">
                     "Clinical Horizon transformed our patient flow. We've seen a 30% reduction in ED boarding times in just six months."
                   </p>
-                  <button onClick={() => setShowReviewModal(true)} className="text-white text-xs font-bold underline hover:text-white/80">Add Your Review</button>
+                  <button onClick={() => setShowReviewModal(true)} className="text-white text-xs font-bold underline hover:text-white/80 transition-colors">Add Your Review</button>
                 </div>
-              </div>
+              </motion.div>
             </div>
-          </div>
+          </motion.div>
         </section>
       </main>
 
@@ -264,36 +273,36 @@ const LandingPage = () => {
 
       {showReviewModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-          <div className="bg-surface rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
-            <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-surface rounded-3xl p-8 max-w-md w-full shadow-2xl relative">
+            <button onClick={() => setShowReviewModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
               <span className="material-symbols-outlined">close</span>
             </button>
             <h3 className="text-2xl font-black font-headline text-primary mb-4">Submit a Review</h3>
             <div className="space-y-4">
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Your Name</label>
-                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="e.g. Dr. Ramesh" />
+                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 transition-colors" placeholder="e.g. Dr. Ramesh" />
               </div>
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Facility / Hospital</label>
-                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="e.g. Graphic Era Hospital" />
+                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 transition-colors" placeholder="e.g. Graphic Era Hospital" />
               </div>
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Feedback</label>
-                <textarea rows="4" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40" placeholder="Share your experience..."></textarea>
+                <textarea rows="4" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 transition-colors" placeholder="Share your experience..."></textarea>
               </div>
-              <button onClick={() => { alert('Review submitted for approval!'); setShowReviewModal(false); }} className="btn-neon-flow w-full bg-primary text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs">
+              <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => { alert('Review submitted for approval!'); setShowReviewModal(false); }} className="btn-neon-flow w-full bg-primary hover:bg-primary/90 text-white py-4 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors">
                 Submit Feedback
-              </button>
+              </motion.button>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
 
       {showCaseStudyModal && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 backdrop-blur-sm p-4">
-          <div className="bg-surface rounded-3xl p-8 max-w-2xl w-full shadow-2xl relative">
-            <button onClick={() => setShowCaseStudyModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full">
+          <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="bg-surface rounded-3xl p-8 max-w-2xl w-full shadow-2xl relative">
+            <button onClick={() => setShowCaseStudyModal(false)} className="absolute top-4 right-4 p-2 text-on-surface-variant hover:bg-surface-container rounded-full transition-colors">
               <span className="material-symbols-outlined">close</span>
             </button>
             <h3 className="text-3xl font-black font-headline text-primary mb-2">Case Study: Trauma Workflow Optimization</h3>
@@ -309,7 +318,7 @@ const LandingPage = () => {
                 </ul>
               </p>
             </div>
-          </div>
+          </motion.div>
         </div>
       )}
     </div>
