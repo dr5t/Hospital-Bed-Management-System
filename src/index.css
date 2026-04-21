@@ -78,13 +78,33 @@
   }
 
   .dark {
-    --primary: #adc6ff;
-    --on-primary: #002e69;
-    --background: #111418;
-    --surface: #111418;
+    --primary: #004983; /* Retain readable primary button color */
+    --on-primary: #ffffff;
+    --primary-container: #002e69;
+    --on-primary-container: #d9e2ff;
+    
+    --secondary: #51606f; 
+    --on-secondary: #ffffff;
+    --secondary-container: #2c3845;
+    
+    --tertiary: #006874;
+    --on-tertiary: #ffffff;
+    --tertiary-container: #003f47;
+
+    --background: #000000;
+    --surface: #000000;
     --on-surface: #e2e2e6;
-    --surface-container: #1d2024;
-    --surface-container-low: #15181c;
+    
+    --surface-variant: #1a1c1e;
+    --on-surface-variant: #c4c6d0;
+    
+    --surface-container-lowest: #000000;
+    --surface-container-low: #0a0c0e;
+    --surface-container: #111418;
+    --surface-container-high: #1d2024;
+    --surface-container-highest: #282b30;
+    
+    --outline: #8e9099;
     --outline-variant: #44474f;
   }
 
@@ -186,6 +206,10 @@
     background: linear-gradient(-45deg, rgba(255,255,255,0.8), rgba(217,226,255,0.8), rgba(255,255,255,0.8));
     background-size: 400% 400%;
     animation: gradientMove 15s ease infinite;
+  }
+
+  .dark .nav-gradient-animate {
+    background: linear-gradient(-45deg, rgba(0,0,0,0.8), rgba(10,20,30,0.8), rgba(0,0,0,0.8));
   }
 
   @keyframes gradientMove {
