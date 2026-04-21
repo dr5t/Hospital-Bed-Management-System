@@ -175,23 +175,26 @@ const LandingPage = () => {
                 alt="high-tech hospital hallway"
                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZxfepKPuK-5zqmTSVLHeDe3RzHOp8Wp4onQ-Y8Ss9F6i1RG6Ury-5HfUJFwb7ghuRwspdCumj1p1hP1t-742fLQGQNqeU4Hg9lP2gM9ibSmxMfQzFTmGlGyKu5O6hhJgMDJzFVojleBMqWxWkR2IV8Q9RChNKqvxoUsO43L5RwEQ22GxEhDtXHUR4iqM96IeFpb5PZ74cSGKpDDiZYEs8twI3aJin0B7BAZDv94QtbgxDx41XsoeyYepkrB-mRdBmzAgxdYbrN7N_"
               />
-
-              <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="absolute bottom-12 left-12 glass-panel p-6 rounded-xl border border-white/20 shadow-xl max-w-xs text-left bg-white/60 hover:bg-white/80 transition-colors cursor-default">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed shadow-sm">
-                    <span className="material-symbols-outlined uppercase animate-pulse">insights</span>
-                  </div>
-                  <div>
-                    <h4 className="font-headline font-bold text-sm">Live Occupancy</h4>
-                    <p className="text-xs text-on-surface-variant">Uttarakhand Region</p>
-                  </div>
-                </div>
-                <div className="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
-                  <motion.div initial={{ width: 0 }} animate={{ width: "82%" }} transition={{ duration: 1.5, delay: 0.8 }} className="h-full bg-primary w-[82%]"></motion.div>
-                </div>
-                <p className="mt-2 text-right text-xs font-bold text-primary">82% Capacity</p>
-              </motion.div>
             </div>
+
+            {/* Floating Live Occupancy Box - Moved OUTSIDE of overflow-hidden */}
+            <motion.div initial={{ y: 20, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.5 }} className="absolute bottom-6 left-6 md:bottom-12 md:left-12 z-10 glass-panel p-6 rounded-[1.5rem] border border-white/20 shadow-2xl max-w-xs text-left bg-white/70 backdrop-blur-xl hover:bg-white/90 transition-colors cursor-default">
+              <div className="flex items-center gap-4 mb-4">
+                <div className="p-3 bg-tertiary-fixed rounded-xl text-on-tertiary-fixed shadow-sm">
+                  <span className="material-symbols-outlined uppercase animate-pulse">insights</span>
+                </div>
+                <div>
+                  <h4 className="font-headline font-black text-sm">Live Occupancy</h4>
+                  <p className="text-[10px] uppercase tracking-widest text-on-surface-variant font-bold mt-0.5">Uttarakhand Region</p>
+                </div>
+              </div>
+              <div className="h-2.5 w-full bg-surface-container-highest rounded-full overflow-hidden shadow-inner">
+                <motion.div initial={{ width: 0 }} animate={{ width: "82%" }} transition={{ duration: 1.5, delay: 0.8 }} className="h-full bg-primary w-[82%] relative">
+                   <div className="absolute inset-0 bg-white/20 blur-[1px]"></div>
+                </motion.div>
+              </div>
+              <p className="mt-3 text-right text-[10px] uppercase font-black tracking-widest text-primary">82% Capacity</p>
+            </motion.div>
           </motion.div>
         </section>
 
