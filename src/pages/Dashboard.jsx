@@ -3,7 +3,10 @@ import DashboardLayout from '../components/DashboardLayout';
 import SkeletonLoader from '../components/SkeletonLoader';
 import { motion } from 'framer-motion';
 
+import { useNavigate } from 'react-router-dom';
+
 const Dashboard = () => {
+  const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
@@ -89,7 +92,7 @@ const Dashboard = () => {
           <div className="lg:col-span-2 bg-white/70 backdrop-blur-md p-10 rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 text-left">
             <div className="flex justify-between items-center mb-10">
               <h2 className="text-2xl font-black tracking-tight font-headline text-primary">Ward Occupancy Breakdown</h2>
-              <button className="btn-neon-flow p-3 rounded-xl text-primary text-[10px] font-black uppercase tracking-widest bg-surface-container-low hover:bg-surface-container-high transition-colors">View All Wards</button>
+              <button onClick={() => navigate('/bed-manage')} className="btn-neon-flow p-3 rounded-xl text-primary text-[10px] font-black uppercase tracking-widest bg-surface-container-low hover:bg-surface-container-high transition-colors">View All Wards</button>
             </div>
             {isLoading ? (
                 <SkeletonLoader className="h-64" />
@@ -168,7 +171,7 @@ const Dashboard = () => {
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Recent Admissions</h2>
-              <button className="material-symbols-outlined text-outline hover:text-primary transition-colors hover:rotate-180 duration-500">history</button>
+              <button onClick={() => navigate('/admissions-history')} className="material-symbols-outlined text-outline hover:text-primary transition-colors hover:rotate-180 duration-500">history</button>
             </div>
             <div className="overflow-x-auto p-4">
               {isLoading ? (
@@ -216,7 +219,7 @@ const Dashboard = () => {
           <div className="bg-white/70 backdrop-blur-md rounded-[2.5rem] shadow-xl shadow-blue-900/5 border border-white/60 overflow-hidden text-left">
             <div className="p-8 border-b border-surface-container flex justify-between items-center">
               <h2 className="text-xl font-black font-headline text-primary uppercase tracking-tight">Pending Discharges</h2>
-              <button className="material-symbols-outlined text-outline hover:text-primary transition-colors hover:translate-x-1 duration-300">exit_to_app</button>
+              <button onClick={() => navigate('/discharge')} className="material-symbols-outlined text-outline hover:text-primary transition-colors hover:-translate-x-1 duration-300">exit_to_app</button>
             </div>
             <div className="overflow-x-auto p-4">
               {isLoading ? (
