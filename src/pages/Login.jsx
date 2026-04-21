@@ -1,18 +1,28 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
     const navigate = useNavigate();
+    const { login } = useAuth();
     const [loading, setLoading] = useState(false);
+    const [email, setEmail] = useState('');
+    const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setLoading(true);
+        setError('');
 
-        setTimeout(() => {
+        const res = await login(email, password);
+        if (res.success) {
             navigate('/dashboard');
-        }, 1500);
+        } else {
+            setError(res.message || 'Authentication failed. Please verify credentials.');
+            setLoading(false);
+        }
     };
 
     return (
