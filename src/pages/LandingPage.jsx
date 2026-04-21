@@ -33,6 +33,14 @@ const LandingPage = () => {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showCaseStudyModal, setShowCaseStudyModal] = useState(false);
 
+  const facilitiesList = ['Doon Medical College Hospital', 'Graphic Era Hospital', 'Synergy Institute of Medical Sciences', 'Max Super Speciality Hospital'];
+  const departmentsList = ['ICU / Emergency', 'Cardiology', 'Neurology', 'Pediatrics', 'Surgery', 'Orthopedics'];
+  
+  const [facQuery, setFacQuery] = useState('');
+  const [depQuery, setDepQuery] = useState('');
+  const [facOpen, setFacOpen] = useState(false);
+  const [depOpen, setDepOpen] = useState(false);
+
   return (
     <div className="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
 
@@ -86,26 +94,73 @@ const LandingPage = () => {
               Optimize facility workflows with real-time bed tracking, predictive occupancy analytics, and seamless patient flow orchestration.
             </p>
 
-            <motion.div whileHover={{ y: -5 }} className="glass-panel p-6 rounded-[2.5rem] shadow-2xl shadow-primary/10 border border-white/40 max-w-2xl bg-white/80 transition-shadow hover:shadow-primary/20">
-              <div className="flex flex-col md:flex-row gap-4">
-                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full focus-within:ring-2 focus-within:ring-primary/30 transition-all">
+            <motion.div whileHover={{ y: -5 }} className="glass-panel p-2 rounded-full shadow-2xl shadow-primary/20 border border-white/60 max-w-3xl bg-white/90 transition-shadow">
+              <div className="flex flex-col md:flex-row relative">
+                {/* Facility Input Group */}
+                <div className="flex-1 flex items-center gap-3 px-6 py-2 border-b md:border-b-0 md:border-r border-outline-variant/20 relative group">
                   <span className="material-symbols-outlined text-primary">local_hospital</span>
-                  <div className="flex flex-col text-left">
+                  <div className="flex flex-col text-left w-full">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Facility</span>
-                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="Select Hospital" type="text" />
+                    <input 
+                      value={facQuery}
+                      onChange={(e) => { setFacQuery(e.target.value); setFacOpen(true); }}
+                      onFocus={() => setFacOpen(true)}
+                      onBlur={() => setTimeout(() => setFacOpen(false), 200)}
+                      className="bg-transparent border-none p-0 focus:ring-0 text-on-surface font-bold placeholder:text-outline/50 placeholder:font-normal text-sm w-full" 
+                      placeholder="Search Hospital Name" 
+                      type="text" 
+                    />
                   </div>
+                  {facOpen && facQuery && (
+                    <div className="absolute top-[120%] left-0 w-full bg-white rounded-2xl shadow-xl border border-outline-variant/10 overflow-hidden z-50 p-2">
+                        {facilitiesList.filter(f => f.toLowerCase().includes(facQuery.toLowerCase())).length > 0 ? (
+                            facilitiesList.filter(f => f.toLowerCase().includes(facQuery.toLowerCase())).map((f, i) => (
+                                <div key={i} onClick={() => {setFacQuery(f); setFacOpen(false);}} className="px-4 py-3 hover:bg-surface-container-high rounded-xl cursor-pointer text-sm font-bold transition-colors">
+                                    {f}
+                                </div>
+                            ))
+                        ) : (
+                            <div className="px-4 py-3 text-sm text-outline font-medium italic">No result found.</div>
+                        )}
+                    </div>
+                  )}
                 </div>
-                <div className="flex-1 flex items-center gap-3 px-4 py-3 bg-surface-container-high rounded-full focus-within:ring-2 focus-within:ring-primary/30 transition-all">
+
+                {/* Department Input Group */}
+                <div className="flex-1 flex items-center gap-3 px-6 py-2 relative group">
                   <span className="material-symbols-outlined text-primary">bed</span>
-                  <div className="flex flex-col text-left">
+                  <div className="flex flex-col text-left w-full">
                     <span className="text-[10px] font-bold text-outline uppercase tracking-tighter">Department</span>
-                    <input className="bg-transparent border-none p-0 focus:ring-0 text-on-surface placeholder:text-outline text-sm" placeholder="ICU / Emergency" type="text" />
+                    <input 
+                      value={depQuery}
+                      onChange={(e) => { setDepQuery(e.target.value); setDepOpen(true); }}
+                      onFocus={() => setDepOpen(true)}
+                      onBlur={() => setTimeout(() => setDepOpen(false), 200)}
+                      className="bg-transparent border-none p-0 focus:ring-0 text-on-surface font-bold placeholder:text-outline/50 placeholder:font-normal text-sm w-full" 
+                      placeholder="e.g. ICU / Cardiology" 
+                      type="text" 
+                    />
                   </div>
+                  {depOpen && depQuery && (
+                    <div className="absolute top-[120%] left-0 w-full bg-white rounded-2xl shadow-xl border border-outline-variant/10 overflow-hidden z-50 p-2">
+                        {departmentsList.filter(d => d.toLowerCase().includes(depQuery.toLowerCase())).length > 0 ? (
+                            departmentsList.filter(d => d.toLowerCase().includes(depQuery.toLowerCase())).map((d, i) => (
+                                <div key={i} onClick={() => {setDepQuery(d); setDepOpen(false);}} className="px-4 py-3 hover:bg-surface-container-high rounded-xl cursor-pointer text-sm font-bold transition-colors">
+                                    {d}
+                                </div>
+                            ))
+                        ) : (
+                            <div className="px-4 py-3 text-sm text-outline font-medium italic">No result found.</div>
+                        )}
+                    </div>
+                  )}
                 </div>
-                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Link to="/dashboard" className="btn-neon-flow bg-primary text-white px-8 py-3 rounded-full flex items-center justify-center gap-2 min-w-[140px] shadow-lg shadow-primary/30">
-                      <span>Analyze</span>
-                      <span className="material-symbols-outlined text-sm">trending_up</span>
+
+                {/* Unified Button */}
+                <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="w-full md:w-auto p-1">
+                    <Link to="/dashboard" className="btn-neon-flow bg-primary text-white h-full px-8 py-3 rounded-full flex items-center justify-center gap-2 shadow-lg shadow-primary/30 w-full md:w-max group hover:bg-tertiary transition-colors">
+                      <span className="font-bold tracking-widest uppercase text-xs">Analyze</span>
+                      <span className="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">trending_up</span>
                     </Link>
                 </motion.div>
               </div>
@@ -264,9 +319,9 @@ const LandingPage = () => {
             <p className="text-xs text-slate-500 font-medium">© 2026 Clinical Horizon Bed Management Systems. All Rights Reserved.</p>
           </div>
           <div className="flex gap-8">
-            <a className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" href="#">Privacy Policy</a>
-            <a className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" href="#">Terms of Service</a>
-            <a className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" href="#">Security Compliance</a>
+            <Link className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" to="/privacy">Privacy Policy</Link>
+            <Link className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" to="/privacy">Terms of Service</Link>
+            <Link className="text-xs text-slate-500 hover:text-primary transition-colors font-medium" to="/privacy">Security Compliance</Link>
           </div>
         </div>
       </footer>
