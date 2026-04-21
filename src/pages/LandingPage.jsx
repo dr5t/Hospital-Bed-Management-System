@@ -32,6 +32,10 @@ const StatCounter = ({ value }) => {
 const LandingPage = () => {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showCaseStudyModal, setShowCaseStudyModal] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+  const [activeTab, setActiveTab] = useState('facility');
+  const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
 
   const facilitiesList = ['Doon Medical College Hospital', 'Graphic Era Hospital', 'Synergy Institute of Medical Sciences', 'Max Super Speciality Hospital'];
   const departmentsList = ['ICU / Emergency', 'Cardiology', 'Neurology', 'Pediatrics', 'Surgery', 'Orthopedics'];
@@ -40,6 +44,16 @@ const LandingPage = () => {
   const [depQuery, setDepQuery] = useState('');
   const [facOpen, setFacOpen] = useState(false);
   const [depOpen, setDepOpen] = useState(false);
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDarkMode]);
 
   return (
     <div className="bg-surface font-body text-on-surface antialiased overflow-x-hidden">
@@ -61,13 +75,14 @@ const LandingPage = () => {
                 className="bg-transparent border-none focus:ring-0 text-sm w-48 text-on-surface"
                 placeholder="Search facilities..."
                 type="text"
+                onKeyDown={(e) => { if(e.key === 'Enter') navigate('/nearby') }}
               />
             </motion.div>
             <div className="flex gap-2">
-              <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
-                <span className="material-symbols-outlined">dark_mode</span>
+              <motion.button onClick={() => setIsDarkMode(!isDarkMode)} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
+                <span className="material-symbols-outlined">{isDarkMode ? 'light_mode' : 'dark_mode'}</span>
               </motion.button>
-              <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
+              <motion.button onClick={() => navigate('/notifications')} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 rounded-full hover:bg-white/50 transition-all duration-300 text-slate-600">
                 <span className="material-symbols-outlined">notifications</span>
               </motion.button>
               <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
