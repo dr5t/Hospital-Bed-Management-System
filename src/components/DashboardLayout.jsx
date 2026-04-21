@@ -176,6 +176,14 @@ const DashboardLayout = ({ children }) => {
                 <span className="material-symbols-outlined">{isSidebarOpen ? 'menu_open' : 'menu'}</span>
               </button>
 
+              <button onClick={() => navigate(-1)} title="Go Back" className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-500 hidden sm:block">
+                <span className="material-symbols-outlined">arrow_back</span>
+              </button>
+
+              <button onClick={() => navigate('/dashboard')} title="Home Dashboard" className="p-2 hover:bg-slate-100 rounded-full transition-colors text-slate-500 hidden sm:block">
+                <span className="material-symbols-outlined">home</span>
+              </button>
+
               <div className="hidden sm:flex items-center gap-2 px-4 border-l border-outline-variant/20 ml-2">
                   <span className="text-[10px] font-bold text-outline-variant uppercase tracking-widest">{currentMeta.parent}</span>
                   <span className="material-symbols-outlined text-outline-variant text-sm">chevron_right</span>
@@ -194,7 +202,8 @@ const DashboardLayout = ({ children }) => {
               </div>
 
               <div className="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
-                <button onClick={() => navigate('/notifications')} className="material-symbols-outlined text-outline hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
+                <button onClick={() => navigate('/notifications')} title="Notifications" className="material-symbols-outlined text-outline hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
+                <button onClick={handleLogout} title="Secure Logout" className="material-symbols-outlined text-outline hover:bg-red-50 hover:text-red-500 p-2 rounded-full transition-colors">logout</button>
                 <div className="flex items-center gap-4 ml-4">
                     <div className="text-right hidden sm:block">
                          <p className="font-headline font-bold text-[#191c1d] text-xs leading-tight">{user?.name || 'Medical Staff'}</p>
