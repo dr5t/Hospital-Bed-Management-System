@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 import { motion, useSpring, useTransform, useMotionValue, useInView } from 'framer-motion';
 
 const StatCounter = ({ value }) => {
