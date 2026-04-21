@@ -124,7 +124,7 @@ const ResourceHub = () => {
                                             <span className="bg-error-container text-error text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter border border-error/10">Urgent Update</span>
                                             <span className="bg-primary/10 text-primary text-[10px] font-black px-4 py-1.5 rounded-full uppercase tracking-tighter">ICU Protocol</span>
                                         </div>
-                                        <h4 className="text-3xl font-black font-headline mb-4 tracking-tight leading-tight uppercase">Cardiac Life Support (ACLS) - 2024 Revision</h4>
+                                        <h4 className="text-3xl font-black font-headline mb-4 tracking-tight leading-tight uppercase">Cardiac Life Support (ACLS) - 2026 Revision</h4>
                                         <p className="text-on-surface-variant text-[11px] font-bold uppercase tracking-widest leading-loose opacity-60 line-clamp-2">New guidelines regarding drug administration sequences during resuscitation efforts. Mandatory review for all Ward A nursing staff.</p>
                                     </div>
                                     <div className="flex items-center justify-between mt-8">
