@@ -40,7 +40,7 @@ const KBArticle = () => {
                     <div className="relative z-10">
                         <div className="flex items-center gap-4 mb-6">
                             <span className="px-3 py-1 bg-primary/10 text-primary text-[9px] font-black rounded-lg tracking-widest uppercase">Protocol Guide</span>
-                            <span className="text-[9px] font-bold text-outline-variant uppercase tracking-widest">Update: Oct 12, 2023</span>
+                            <span className="text-[9px] font-bold text-outline-variant uppercase tracking-widest">Update: April 22, 2026</span>
                         </div>
 
                         <h1 className="text-5xl lg:text-6xl font-black font-headline tracking-tighter text-on-surface leading-[0.95] mb-10 max-w-4xl">
