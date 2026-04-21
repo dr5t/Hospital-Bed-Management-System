@@ -161,7 +161,7 @@ const HospitalOverview = () => {
                                 {[
                                     { title: 'Patient Intake', sub: 'Ward ICU-A • ID: #99281', time: '2 mins ago', icon: 'login', color: 'tertiary' },
                                     { title: 'Emergency Clearance', sub: 'Cardiac Wing • ID: #44012', time: '14 mins ago', icon: 'logout', color: 'error' },
-                                    { title: 'Shift Rotation', sub: 'Dr. Aris Thorne • L4', time: '45 mins ago', icon: 'assignment', color: 'primary' },
+                                    { title: 'Shift Rotation', sub: 'Dr. Hardik Arora • L4', time: '45 mins ago', icon: 'assignment', color: 'primary' },
                                 ].map((item, i) => (
                                     <div key={i} className="flex gap-5 items-start relative group cursor-pointer transition-all hover:translate-x-1">
                                         <div className={`bg-${item.color}/10 p-3 rounded-2xl text-${item.color} shadow-sm group-hover:scale-110 transition-transform`}>

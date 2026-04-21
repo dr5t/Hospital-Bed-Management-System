@@ -51,7 +51,7 @@ const KBArticle = () => {
                             <div className="flex items-center gap-3">
                                 <div className="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-black text-xs text-primary">SC</div>
                                 <div>
-                                    <p className="text-[10px] font-black uppercase tracking-widest">Sarah Chen</p>
+                                    <p className="text-[10px] font-black uppercase tracking-widest">Hardik Upadhyay</p>
                                     <p className="text-[9px] font-bold text-on-surface-variant opacity-60">Operations Lead</p>
                                 </div>
                             </div>

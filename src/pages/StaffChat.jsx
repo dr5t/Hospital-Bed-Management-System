@@ -107,33 +107,10 @@ const StaffChat = () => {
                         <span className="px-6 py-1.5 bg-surface-container-high rounded-full text-[9px] font-black text-on-surface-variant uppercase tracking-[0.3em]">Institutional Log Started Today</span>
                     </div>
 
-                    <ChatBubble
-                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist"
-                        time="10:42 AM" isSelf={false}
-                        message="Patient PX-902 is showing signs of moderate respiratory distress. Initiating rapid transfer to ICU A for high-fidelity monitoring. Logistics team, please confirm bed 12A status."
-                        avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7TCFS0auIRNbXfnCY2CatBuruXdCKk6QCDWgUHT5ihSucqHIdi2EEnAq4wNefZKSj4WTzy5OV_yz-u0mIij9BtnIULD5RysuGAeqHKARySsrk2BxG_8VFYcPCEr9Qoop1wP9W-XU_4kXdCd7D7oq7Gn92Yiw23-SDy63eLdZkQnzOAXBRLwvgzcu0LZlvZg8HRbppCaKF9bbSc7WLGVMhLoNjzT__R-zOuhPc3ec5qkkCrhZyzN-JaKsSR3lnF8wF6DgAW-tdsGp"
-                    />
-
-                    <ChatBubble
-                        sender="Sarah Chen" role="Logistics Lead"
-                        time="10:45 AM" isSelf={false}
-                        message="Copy that, Dr. Tiwaram. Bed 12A is ready and fully telemetry-synced. Transport team Alpha is currently at Ward 4B for pickup."
-                        avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuAn-pP9N39b9pW-4TfF_P0-I4p0hYmP_Wf6m7t5r5v_f9Q5a7p-Yn1b2v3w4x5y6z0"
-                    />
-
-                    <ChatBubble
-                        sender="Me" role="System Admin"
-                        time="10:50 AM" isSelf={true}
-                        message="Verification successful. Bed 12A has been reassigned in the central matrix. Real-time telemetry connection established for PX-902. Monitoring from Command Hub."
-                    />
-
-                    <ChatBubble
-                        sender="Dr. Marcus Tiwaram" role="Lead Intensivist"
-                        time="10:52 AM" isSelf={false}
-                        message="Excellent. Transport has arrived. Transfer sequence starting now. ETA to ICU A is 8 minutes."
-                        avatar="https://lh3.googleusercontent.com/aida-public/AB6AXuBf7TCFS0auIRNbXfnCY2CatBuruXdCKk6QCDWgUHT5ihSucqHIdi2EEnAq4wNefZKSj4WTzy5OV_yz-u0mIij9BtnIULD5RysuGAeqHKARySsrk2BxG_8VFYcPCEr9Qoop1wP9W-XU_4kXdCd7D7oq7Gn92Yiw23-SDy63eLdZkQnzOAXBRLwvgzcu0LZlvZg8HRbppCaKF9bbSc7WLGVMhLoNjzT__R-zOuhPc3ec5qkkCrhZyzN-JaKsSR3lnF8wF6DgAW-tdsGp"
-                    />
-                </div>
+                    <div className="flex-1 flex flex-col items-center justify-center text-outline-variant opacity-40 mt-10">
+                        <span className="material-symbols-outlined text-6xl mb-2">forum</span>
+                        <p className="text-sm font-bold uppercase tracking-widest">No active messages</p>
+                    </div>
 
                 <div className="p-10 bg-surface-container/20 border-t border-outline-variant/10">
                     <div className="flex items-center gap-6 bg-white dark:bg-slate-800 rounded-2xl p-2 shadow-sm ring-1 ring-outline-variant/20 focus-within:ring-4 focus-within:ring-primary/10 transition-all">

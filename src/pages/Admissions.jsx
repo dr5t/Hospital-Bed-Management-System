@@ -174,7 +174,7 @@ const Admissions = () => {
                             <h4 className="text-[10px] font-black uppercase tracking-[0.3em] text-primary mb-8 opacity-60">Staff on Duty</h4>
                             <div className="flex flex-col gap-8">
                                 {[
-                                    { name: 'Nurse Elena Vance', role: 'Triage Specialist', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAYIzhux752-RNa5_QKkqwO09Ews11e9FIRGYIfaeCDj_bn8X4tTorDzv3S_FOY_r8cuz1CsLZOntb3udGURnb5ZwrKbPrY_jH-D4ldPnPPC19HzS08CJ_q8uuR_yzoAZpkG5c2-F2_7Ie08p0e1xOEhS2sAl7oJLwtQvBz4v_2eILyGSKABTDFfN1LFo0lkCNEA-gHoyUVw4OzzVNMPMyTOLGaA4dTY_ZAz80-zLMJVTSbU38cpEl6OGSGCNW001jnigFO3eEzocY5' },
+                                    { name: 'Nurse Himanshu Upadhyay', role: 'Triage Specialist', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAYIzhux752-RNa5_QKkqwO09Ews11e9FIRGYIfaeCDj_bn8X4tTorDzv3S_FOY_r8cuz1CsLZOntb3udGURnb5ZwrKbPrY_jH-D4ldPnPPC19HzS08CJ_q8uuR_yzoAZpkG5c2-F2_7Ie08p0e1xOEhS2sAl7oJLwtQvBz4v_2eILyGSKABTDFfN1LFo0lkCNEA-gHoyUVw4OzzVNMPMyTOLGaA4dTY_ZAz80-zLMJVTSbU38cpEl6OGSGCNW001jnigFO3eEzocY5' },
                                     { name: 'Dr. Julian Reed', role: 'Attending Physician', img: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBtfBmOY5xD9rYcHxvbP839zxitowB_4TBLpfZHeP22YxPdTRPAu1qb7kyMmSs3ypkukPW5kNDL3m7Hv5Qu8k6tXQPduRXCAZOWnzBA59oJAfiXC3mk9xQ_P9rXWBDPJW3Nry6P3DCITL3K5gcZKHPUiLOHmVD9VkPHHuOArpDavVV-GbGT2L9KxUQO55ZvmFAAif3T2fW_-T4fohYulFJaYsUP5A0ix6O_yYF1fzGaMYBCNGo-G9SkS078RzVGSh3b7G5fSgLxUBEH' },
                                 ].map((staff, i) => (
                                     <div key={i} className="flex items-center gap-4 group cursor-pointer transition-all hover:translate-x-1">

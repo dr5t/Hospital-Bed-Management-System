@@ -114,10 +114,10 @@ const VisitorManagement = () => {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-outline-variant/5">
-                            <VisitorRow name="Marcus Thompson" type="ESSENTIAL" relation="Spouse" patient="Elena Rodriguez" timeIn="10:30 AM" status="ACTIVE" />
-                            <VisitorRow name="Sarah Vane" type="PRIMARY" relation="Daughter" patient="Marcus Vane" timeIn="09:15 AM" status="ACTIVE" />
-                            <VisitorRow name="Rev. John Doe" type="CLERGY" relation="Support" patient="Samuel Thompson" timeIn="08:45 AM" timeOut="10:00 AM" status="LOGGED" />
-                            <VisitorRow name="Dr. James Smith" type="EXTERNAL" relation="Consulting" patient="Institutional" timeIn="07:30 AM" status="ACTIVE" />
+                            <VisitorRow name="Himanshu Thompson" type="ESSENTIAL" relation="Spouse" patient="Hardik Arora" timeIn="10:30 AM" status="ACTIVE" />
+                            <VisitorRow name="Hardik Vane" type="PRIMARY" relation="Daughter" patient="Himanshu Vane" timeIn="09:15 AM" status="ACTIVE" />
+                            <VisitorRow name="Rev. John Doe" type="CLERGY" relation="Support" patient="Himanshu Upadhyay" timeIn="08:45 AM" timeOut="10:00 AM" status="LOGGED" />
+                            <VisitorRow name="Dr. Himanshu Smith" type="EXTERNAL" relation="Consulting" patient="Institutional" timeIn="07:30 AM" status="ACTIVE" />
                         </tbody>
                     </table>
                 </div>

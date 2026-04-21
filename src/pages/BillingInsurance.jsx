@@ -87,10 +87,10 @@ const BillingInsurance = () => {
                                 </tr>
                             </thead>
                             <tbody className="divide-y divide-outline-variant/5">
-                                <TransactionRow desc="Institutional Room Charge - ICU" date="Oct 12, 2023" amount="$2,450.00" status="VERIFIED" patient="Elena Rodriguez" />
-                                <TransactionRow desc="Cardiac Diagnostic Suite" date="Oct 12, 2023" amount="$890.00" status="PENDING" patient="Samuel Thompson" />
-                                <TransactionRow desc="Surgery Center - Tier 2" date="Oct 11, 2023" amount="$12,300.00" status="DENIED" patient="Marcus Vane" />
-                                <TransactionRow desc="Pharmacy Institutional - Batch A" date="Oct 11, 2023" amount="$450.20" status="VERIFIED" patient="Lila Thorne" />
+                                <TransactionRow desc="Institutional Room Charge - ICU" date="Oct 12, 2023" amount="$2,450.00" status="VERIFIED" patient="Hardik Arora" />
+                                <TransactionRow desc="Cardiac Diagnostic Suite" date="Oct 12, 2023" amount="$890.00" status="PENDING" patient="Himanshu Upadhyay" />
+                                <TransactionRow desc="Surgery Center - Tier 2" date="Oct 11, 2023" amount="$12,300.00" status="DENIED" patient="Himanshu Vane" />
+                                <TransactionRow desc="Pharmacy Institutional - Batch A" date="Oct 11, 2023" amount="$450.20" status="VERIFIED" patient="Hardik Arora" />
                             </tbody>
                         </table>
                     </div>

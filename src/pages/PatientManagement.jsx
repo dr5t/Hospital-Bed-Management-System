@@ -5,7 +5,7 @@ import { motion } from 'framer-motion';
 const PatientManagement = () => {
     const patients = [
         { name: 'Arthur Morgan', id: 'PX-99281', status: 'Critical', ward: 'Ward 4B - Bed 12', diagnosis: 'Acute Respiratory Distress', time: '08:42 AM (4h ago)', initials: 'AM', statusColor: 'bg-error-container text-error' },
-        { name: 'Sarah Jenkins', id: 'PX-99275', status: 'Stable', ward: 'Ward 4B - Bed 05', diagnosis: 'Post-Op Recovery (Cardiac)', time: 'Yesterday, 10:15 PM', initials: 'SJ', statusColor: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+        { name: 'Hardik Arora', id: 'PX-99275', status: 'Stable', ward: 'Ward 4B - Bed 05', diagnosis: 'Post-Op Recovery (Cardiac)', time: 'Yesterday, 10:15 PM', initials: 'SJ', statusColor: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
         { name: 'David Ross', id: 'PX-99302', status: 'Observation', ward: 'ER Transit - Bed A2', diagnosis: 'Suspected Concussion', time: '02:10 PM (Just now)', initials: 'DR', statusColor: 'bg-secondary-container text-on-secondary-container' },
         { name: 'Linda Lawson', id: 'PX-99212', status: 'Critical', ward: 'ICU - Bed 02', diagnosis: 'Septic Shock', time: '12:30 PM (2h ago)', initials: 'LL', statusColor: 'bg-error-container text-error' },
     ];

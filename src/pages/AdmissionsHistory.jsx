@@ -209,10 +209,10 @@ const AdmissionsHistory = () => {
                         </thead>
                         <tbody className="divide-y divide-outline-variant/5">
                             {[
-                                { name: 'Elena Rodriguez', ward: 'ICU-A', adm: 'Oct 12, 10:45', dis: 'In Session', status: 'VERIFIED', color: 'text-tertiary' },
-                                { name: 'Samuel Thompson', ward: 'GEN-4B', adm: 'Oct 10, 09:15', dis: 'Oct 12, 14:20', status: 'PENDING', color: 'text-primary' },
-                                { name: 'Marcus Vane', ward: 'Surg-2C', adm: 'Oct 11, 23:40', dis: 'Oct 12, 16:30', status: 'VERIFIED', color: 'text-tertiary' },
-                                { name: 'Lila Thorne', ward: 'Card-3B', adm: 'Oct 09, 14:00', dis: 'In Session', status: 'FAILED', color: 'text-error' },
+                                { name: 'Hardik Arora', ward: 'ICU-A', adm: 'Oct 12, 10:45', dis: 'In Session', status: 'VERIFIED', color: 'text-tertiary' },
+                                { name: 'Himanshu Upadhyay', ward: 'GEN-4B', adm: 'Oct 10, 09:15', dis: 'Oct 12, 14:20', status: 'PENDING', color: 'text-primary' },
+                                { name: 'Himanshu Vane', ward: 'Surg-2C', adm: 'Oct 11, 23:40', dis: 'Oct 12, 16:30', status: 'VERIFIED', color: 'text-tertiary' },
+                                { name: 'Hardik Arora', ward: 'Card-3B', adm: 'Oct 09, 14:00', dis: 'In Session', status: 'FAILED', color: 'text-error' },
                             ].map((row, i) => (
                                 <tr key={i} className="group hover:bg-surface-container/30 transition-all">
                                     <td className="py-6 px-4">

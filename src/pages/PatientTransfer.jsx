@@ -159,17 +159,17 @@ const PatientTransfer = () => {
 
                     <div className="space-y-6">
                         <TransferCard
-                            room="12A" type="ICU" name="Elena Rodriguez"
+                            room="12A" type="ICU" name="Hardik Arora"
                             priority="CRITICAL" destination="Cardiac Rehab"
                             reqTime="12m ago" status="pending"
                         />
                          <TransferCard
-                            room="04B" type="GEN" name="Samuel Thompson"
+                            room="04B" type="GEN" name="Himanshu Upadhyay"
                             priority="ROUTINE" destination="Ward 2C (Surgical)"
                             reqTime="45m ago" status="pending"
                         />
                          <TransferCard
-                            room="EXT" type="AIR" name="Marcus Vane"
+                            room="EXT" type="AIR" name="Himanshu Vane"
                             priority="EXTERNAL" destination="City General Medical"
                             reqTime="1h ago" status="pending"
                         />

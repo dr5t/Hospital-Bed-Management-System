@@ -195,8 +195,8 @@ const SystemAdmin = () => {
                             </thead>
                             <tbody className="divide-y divide-surface-container/50">
                                 {[
-                                    { name: 'Dr. Sarah Jenkins', title: 'Chief of Surgery', base: 'St. Jude Medical', role: 'Hospital Admin', color: 'primary' },
-                                    { name: 'Michael Chen', title: 'Network Engineer', base: 'Core Systems', role: 'System Admin', color: 'error' },
+                                    { name: 'Dr. Hardik Arora', title: 'Chief of Surgery', base: 'St. Jude Medical', role: 'Hospital Admin', color: 'primary' },
+                                    { name: 'Hardik Upadhyay', title: 'Network Engineer', base: 'Core Systems', role: 'System Admin', color: 'error' },
                                     { name: 'Emily Rostova', title: 'Ward Supervisor', base: 'East Bay Trauma Hub', role: 'User', color: 'tertiary' },
                                 ].map((emp, i) => (
                                     <tr key={i} className="hover:bg-white transition-colors group cursor-pointer">

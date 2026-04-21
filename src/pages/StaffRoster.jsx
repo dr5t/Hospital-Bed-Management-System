@@ -25,7 +25,7 @@ const StaffRoster = () => {
             avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuByWSxMquNqEI7j8PygjUYdidF9hJKqc6zbx-uMRp7yCyhjBfq0zCfv3kD5E8iT8yDXRhX8FvV2JmUtl0_yEKW2WlRRmd9JXDwFuGkvSaDcGqXqwNI7g5z95HKkbNICZN_Awcn-N1EuetZQsaFUnGHar20fdXMCl8Yuynic6yyXXLYgvyMjMC4jkQlFnGULrhsiV3kqiLQuWmeHjENeumLtrpkpry86bsjhqOvrUE6JxyK2UsPuMsbzeQfi7ADmS_TMXJv916a75kTK"
         },
         {
-            name: "Sarah Jenkins",
+            name: "Hardik Arora",
             role: "Sr. Nurse / ICU",
             shift: "Critical Care",
             detail: "On-Call",
@@ -35,7 +35,7 @@ const StaffRoster = () => {
             avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuCp7GBvWMXCd_fjHL_vKQhFG5q3wP679TGbMMGMtNmOF0x0s_99RA3BnVX8qEfaEfVhxeM2H3PTQshfl2diS9VXHwoOPB1n6t1BkcqIJ1NT3RdmeKxJsAuUFg5O5cbKiMuRfS-ZrhpIHnlnURLW7sYOB8Oap6yf7vVZAyYp2mzx-xV4yaKzNBf-If26_eDAbGsGo2PUrq9T1zjhKIL2TvMCEEliXyK2lRCoDERTyMUrcgn_Ol04wlM3qc0FIG9VWmimsmw29V-0dk87"
         },
         {
-            name: "Dr. Marcus Thorne",
+            name: "Dr. Himanshu Thorne",
             role: "Consultant",
             shift: "Emergency Lead",
             detail: "Review",

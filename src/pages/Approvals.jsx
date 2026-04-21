@@ -52,7 +52,7 @@ const Approvals = () => {
                                     { label: 'Founding Date', val: 'May 14, 1982' },
                                     { label: 'License ID', val: 'CAL-90210-MED-X' },
                                     { label: 'Accreditation Status', val: 'Joint Commission Platinum', icon: 'verified' },
-                                    { label: 'Primary Contact', val: 'Dr. Sarah Jenkins', sub: 'Chief Medical Officer • s.jenkins@stjude.med' },
+                                    { label: 'Primary Contact', val: 'Dr. Hardik Arora', sub: 'Chief Medical Officer • s.jenkins@stjude.med' },
                                 ].map((item, i) => (
                                     <div key={i}>
                                         <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.25em] mb-2 opacity-60">{item.label}</p>

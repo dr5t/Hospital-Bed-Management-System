@@ -4,14 +4,14 @@ import { motion } from 'framer-motion';
 
 const BedGridView = () => {
     const beds = [
-        { id: 'GM-302', status: 'Occupied', floor: '3', wing: 'B', patient: 'Robert J. Wilson', initials: 'RJ', time: '14h 22m', color: 'error' },
+        { id: 'GM-302', status: 'Occupied', floor: '3', wing: 'B', patient: 'Himanshu J. Wilson', initials: 'RJ', time: '14h 22m', color: 'error' },
         { id: 'GM-304', status: 'Available', floor: '3', wing: 'B', color: 'tertiary' },
         { id: 'GM-305', status: 'Cleaning', floor: '3', wing: 'B', progress: 65, color: 'secondary' },
-        { id: 'GM-308', status: 'Occupied', floor: '3', wing: 'A', patient: 'Elena Lopez', initials: 'EL', time: '2d 04h', color: 'error' },
+        { id: 'GM-308', status: 'Occupied', floor: '3', wing: 'A', patient: 'Hardik Arora', initials: 'EL', time: '2d 04h', color: 'error' },
         { id: 'GM-309', status: 'Maintenance', floor: '3', wing: 'A', issue: 'Hardware Issue: Pump Fail', color: 'outline', maintenance: true },
         { id: 'GM-312', status: 'Occupied', floor: '3', wing: 'C', patient: 'Mark T. Simmons', initials: 'MT', time: '05h 10m', color: 'error' },
         { id: 'GM-314', status: 'Available', floor: '3', wing: 'C', color: 'tertiary' },
-        { id: 'GM-401', status: 'Occupied', floor: '4', wing: 'A', patient: 'Sarah Connor', initials: 'SC', time: '12h 45m', color: 'error' },
+        { id: 'GM-401', status: 'Occupied', floor: '4', wing: 'A', patient: 'Hardik Connor', initials: 'SC', time: '12h 45m', color: 'error' },
     ];
 
     return (
