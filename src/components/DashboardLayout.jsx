@@ -23,6 +23,17 @@ const DashboardLayout = ({ children }) => {
   const navigate = useNavigate();
   const location = useLocation();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
+  const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
+
+  useEffect(() => {
+    if (isDarkMode) {
+      document.documentElement.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [isDarkMode]);
 
   const handleLogout = () => {
     logout();
@@ -196,12 +207,14 @@ const DashboardLayout = ({ children }) => {
                 <span className="material-symbols-outlined text-outline group-focus-within:text-[#004983] text-lg">search</span>
                 <input
                     className="bg-transparent border-none focus:ring-0 text-xs w-full font-body ml-3 placeholder:text-outline/70"
-                    placeholder="Search resources..."
+                    placeholder="Search facilities..."
                     type="text"
+                    onKeyDown={(e) => { if(e.key === 'Enter') navigate('/nearby') }}
                 />
               </div>
 
               <div className="flex items-center gap-3 pl-6 border-l border-outline-variant/30">
+                <button onClick={() => setIsDarkMode(!isDarkMode)} title="Toggle Dark Mode" className="material-symbols-outlined text-outline hover:bg-slate-100 p-2 rounded-full transition-colors">{isDarkMode ? 'light_mode' : 'dark_mode'}</button>
                 <button onClick={() => navigate('/notifications')} title="Notifications" className="material-symbols-outlined text-outline hover:bg-slate-100 p-2 rounded-full transition-colors">notifications</button>
                 <button onClick={handleLogout} title="Secure Logout" className="material-symbols-outlined text-outline hover:bg-red-50 hover:text-red-500 p-2 rounded-full transition-colors">logout</button>
                 <div className="flex items-center gap-4 ml-4">
