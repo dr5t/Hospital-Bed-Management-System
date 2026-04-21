@@ -153,12 +153,8 @@ const Approvals = () => {
                             <div className="mt-12 pt-10 border-t border-outline-variant/10">
                                 <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.3em] mb-6 opacity-60">Assigned Auditor</p>
                                 <div className="flex items-center gap-5">
-                                    <div className="w-14 h-14 rounded-2xl overflow-hidden border-2 border-primary-fixed shadow-lg">
-                                        <img
-                                            className="w-full h-full object-cover"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuC-QIqwvNeU5Q3NRpQ_9cPzPnxoghIVVF2Y7PNYnauspnQI6yDu1isYEE0LQB6shbUHjSElVaB29e8kQoebcN-U93sI8N0j34P71XHythq5HcAy4Qf60DllLxRgX-XkP7pY94v04_6Qvsoz7YAmGYfRy-D3jZ1dHvECpu6Jdhro5bRuI9Z4F1Gr0eHfD_okn54U4kEJeuFNssMvFlY1RD5pIcjFsul-Bd9L-67HS4nkJnHkXbh1qZfiCy_jkqurePkEKvu5ylVRhRHD"
-                                            alt="Admin Maria"
-                                        />
+                                    <div className="w-14 h-14 bg-primary/10 rounded-2xl border-2 border-primary-fixed flex items-center justify-center text-primary shadow-lg">
+                                        <span className="material-symbols-outlined text-[28px]">shield_person</span>
                                     </div>
                                     <div className="flex flex-col">
                                         <p className="text-base font-black font-headline tracking-tight text-on-surface">Admin Maria Voss</p>
