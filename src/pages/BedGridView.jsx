@@ -44,12 +44,12 @@ const BedGridView = () => {
                 <div className="bg-surface-container-low/50 backdrop-blur-md rounded-[2.5rem] p-5 border border-white/60 flex flex-wrap items-center justify-between gap-8 shadow-inner">
                     <div className="flex flex-wrap items-center gap-4">
                         <div className="relative group">
-                            <select className="appearance-none bg-white border-none pl-12 pr-12 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant focus:ring-4 focus:ring-primary/10 cursor-pointer shadow-sm min-w-[220px]">
+                            <select defaultValue="General Medicine" className="appearance-none bg-white border-none pl-12 pr-12 py-3.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant focus:ring-4 focus:ring-primary/10 cursor-pointer shadow-sm min-w-[220px]">
                                 <option>All Wards</option>
                                 <option>Emergency (ER)</option>
                                 <option>Intensive Care (ICU)</option>
                                 <option>Surgery Ward</option>
-                                <option selected>General Medicine</option>
+                                <option>General Medicine</option>
                             </select>
                             <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-primary opacity-60">location_on</span>
                             <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline pointer-events-none">expand_more</span>
