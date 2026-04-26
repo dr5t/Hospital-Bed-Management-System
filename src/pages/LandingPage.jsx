@@ -308,11 +308,11 @@ const LandingPage = () => {
               <motion.div whileHover={{ y: -10 }} className="w-full md:w-auto">
                 <div className="bg-white/10 backdrop-blur-md rounded-[2.5rem] p-8 border border-white/20 shadow-xl">
                   <div className="flex items-center gap-4 mb-6">
-                    <img
-                      className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
-                      alt="Dr. Hardik Arora"
-                      src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKGx_flvxkOyWkmzpvrVKeeGw70WUeKV-xn-z46SJXSgFokD2A0ttny7-A7ouQV-ezo_PW1VWfY9WvcvKR8GqGVGADH7EisgGGYBoBDK8qYKx76979a8RLrYRcvvuYFriMw8zb2IxsrKGEyvA4LtQZmMKKZFzgZYND_y41oO9yV6HsOEb3w5DAPdSYxiOco3BTOh5KB8zIQ6TxO8AF5NaYME4Ba1kegyR6oMxADWVKjxFL3X45NO_wXNOmp8lbBnkgl-YFnUucwjaZ"
-                    />
+                      <img
+                        className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
+                        alt="Dr. Hardik Arora"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0XB_KeGmvxehVJIw5ikupbNfYooO0BL73n32N94pBZRPUxTYSsXv0ZFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA"
+                      />
                     <div className="text-left">
                       <p className="text-on-primary font-bold">Dr. Hardik Arora</p>
                       <p className="text-on-primary-container text-xs opacity-80">Chief of Operations, Doon Hospital</p>
