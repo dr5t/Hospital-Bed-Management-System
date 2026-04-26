@@ -5,8 +5,10 @@ import { useAuth } from '../context/AuthContext';
 
 const Register = () => {
     const navigate = useNavigate();
-    const { register } = useAuth();
+    const { register, user } = useAuth();
     const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
+    const [success, setSuccess] = useState(false);
     const [role, setRole] = useState('user');
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
@@ -14,25 +16,39 @@ const Register = () => {
         hospitalName: '', registrationNumber: '', hospitalAddress: ''
     });
 
+    useEffect(() => {
+        if (user) {
+            navigate('/dashboard');
+        }
+    }, [user, navigate]);
+
     const handleInputChange = (e) => {
         setFormData({ ...formData, [e.target.name]: e.target.value });
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        if (formData.password !== formData.confirmPassword) {
+            setError('Passwords do not match');
+            return;
+        }
+
         setLoading(true);
+        setError('');
 
         const userData = { 
             role, 
             name: formData.fullName, 
             ...formData 
         };
-        await register(formData.email, formData.password, userData);
+        const res = await register(formData.email, formData.password, userData);
 
-        if (role === 'user') {
-            navigate('/nearby');
+        if (res.success) {
+            setSuccess(true);
+            setLoading(false);
         } else {
-            navigate('/dashboard');
+            setError(res.message);
+            setLoading(false);
         }
     };
 
