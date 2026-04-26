@@ -1,8 +1,10 @@
 import React from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
 
 const UserDashboardView = () => {
+    const navigate = useNavigate();
     return (
         <DashboardLayout>
             <div className="max-w-7xl mx-auto space-y-10">
@@ -37,7 +39,10 @@ const UserDashboardView = () => {
                                 type="text"
                             />
                         </div>
-                        <button className="btn-neon-flow bg-primary text-white px-10 py-4 rounded-[1.75rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 flex items-center gap-3">
+                        <button 
+                            onClick={() => navigate('/nearby')}
+                            className="btn-neon-flow bg-primary text-white px-10 py-4 rounded-[1.75rem] font-black text-[11px] uppercase tracking-[0.2em] shadow-xl shadow-primary/20 flex items-center gap-3"
+                        >
                             <span>Locate Units</span>
                             <span className="material-symbols-outlined text-lg" style={{ fontVariationSettings: "'FILL' 1" }}>near_me</span>
                         </button>
@@ -102,7 +107,10 @@ const UserDashboardView = () => {
                                         ))}
                                     </div>
 
-                                    <button className={`btn-neon-flow w-full py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl ${hospital.active ? 'bg-primary text-white shadow-primary/20' : 'bg-white text-primary border-2 border-primary/10'}`}>
+                                    <button 
+                                        onClick={() => navigate(hospital.active ? '/admissions' : '/hospital-overview')}
+                                        className={`btn-neon-flow w-full py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl ${hospital.active ? 'bg-primary text-white shadow-primary/20' : 'bg-white text-primary border-2 border-primary/10'}`}
+                                    >
                                         {hospital.active ? 'Request Admission' : 'View Full Matrix'}
                                         <span className="material-symbols-outlined text-lg">{hospital.active ? 'clinical_notes' : 'arrow_forward'}</span>
                                     </button>
@@ -141,10 +149,10 @@ const UserDashboardView = () => {
                             </div>
 
                             <div className="absolute bottom-10 right-10 flex flex-col gap-4">
-                                <button className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
+                                <button onClick={() => alert('Zoom In')} className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined text-2xl font-black">add</span>
                                 </button>
-                                <button className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
+                                <button onClick={() => alert('Zoom Out')} className="btn-neon-flow w-14 h-14 bg-white rounded-full shadow-2xl flex items-center justify-center text-primary">
                                     <span className="material-symbols-outlined text-2xl font-black">remove</span>
                                 </button>
                             </div>

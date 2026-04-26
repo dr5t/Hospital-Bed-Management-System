@@ -148,7 +148,7 @@ const DashboardLayout = ({ children }) => {
 
         <div className="mt-auto px-4 pb-8 space-y-4">
             <button
-                onClick={() => navigate('/patients')}
+                onClick={() => navigate('/admissions')}
                 className="w-full py-4 btn-neon-flow horizon-gradient text-white rounded-xl shadow-lg shadow-primary/20"
             >
                 <span className="material-symbols-outlined text-xl">person_add</span>
@@ -220,7 +220,7 @@ const DashboardLayout = ({ children }) => {
                          <p className="font-headline font-bold text-[#191c1d] text-xs leading-tight">{user?.name || 'Medical Staff'}</p>
                          <p className="text-[9px] text-on-surface-variant font-bold uppercase tracking-widest mt-0.5 opacity-70">Facility Admin</p>
                     </div>
-                    <div className="relative group cursor-pointer">
+                    <div onClick={() => navigate('/settings')} className="relative group cursor-pointer">
                         <div className="w-9 h-9 rounded-full bg-primary/10 border border-primary/20 flex items-center justify-center text-primary shadow-sm group-hover:bg-primary/20 transition-colors">
                             <span className="material-symbols-outlined text-[20px]">person</span>
                         </div>

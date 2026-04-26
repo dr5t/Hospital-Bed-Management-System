@@ -37,7 +37,12 @@ const Dashboard = () => {
             Array.from({ length: 4 }).map((_, i) => <SkeletonLoader key={i} className="h-[150px]" />)
           ) : (
             <>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer">
+              <motion.div 
+                onClick={() => navigate('/bed-manage')}
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer"
+              >
                 <div className="flex justify-between items-start mb-6">
                   <span className="p-3 bg-secondary-container text-on-secondary-container rounded-2xl shadow-sm">
                     <span className="material-symbols-outlined text-xl">grid_view</span>
@@ -48,7 +53,12 @@ const Dashboard = () => {
                 <p className="text-xs font-bold text-on-surface-variant uppercase tracking-widest opacity-70">Active Hospital Beds</p>
               </motion.div>
 
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer">
+              <motion.div 
+                onClick={() => navigate('/patients')}
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer"
+              >
                 <div className="flex justify-between items-start mb-6">
                   <span className="p-3 bg-error-container text-on-error-container rounded-2xl shadow-sm">
                     <span className="material-symbols-outlined text-xl">person</span>
@@ -62,7 +72,12 @@ const Dashboard = () => {
                 </div>
               </motion.div>
 
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white p-7 rounded-[2rem] shadow-2xl shadow-tertiary/10 border-b-4 border-tertiary text-left cursor-pointer relative overflow-hidden group">
+              <motion.div 
+                onClick={() => navigate('/admissions')}
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                className="bg-white p-7 rounded-[2rem] shadow-2xl shadow-tertiary/10 border-b-4 border-tertiary text-left cursor-pointer relative overflow-hidden group"
+              >
                 <div className="absolute top-0 right-0 w-32 h-32 bg-tertiary/5 rounded-full blur-3xl -mr-16 -mt-16 group-hover:scale-110 transition-transform"></div>
                 <div className="flex justify-between items-start mb-6 relative z-10">
                   <span className="p-3 bg-tertiary-fixed text-on-tertiary-fixed-variant rounded-2xl shadow-sm">
@@ -74,7 +89,12 @@ const Dashboard = () => {
                 <p className="text-xs font-bold text-tertiary uppercase tracking-widest relative z-10">Ready for Admissions</p>
               </motion.div>
 
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer">
+              <motion.div 
+                onClick={() => navigate('/maintenance')}
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                className="bg-white p-7 rounded-[2rem] shadow-xl shadow-blue-900/5 border border-white/40 text-left cursor-pointer"
+              >
                 <div className="flex justify-between items-start mb-6">
                   <span className="p-3 bg-secondary-fixed text-on-secondary-fixed-variant rounded-2xl shadow-sm">
                     <span className="material-symbols-outlined text-xl">build</span>
@@ -128,7 +148,11 @@ const Dashboard = () => {
             )}
           </div>
 
-          <motion.div whileHover={{ scale: 1.02 }} className="bg-primary p-10 rounded-[2.5rem] shadow-2xl shadow-primary/20 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer">
+          <motion.div 
+            onClick={() => navigate('/hospital-overview')}
+            whileHover={{ scale: 1.02 }} 
+            className="bg-primary p-10 rounded-[2.5rem] shadow-2xl shadow-primary/20 flex flex-col items-center justify-center text-center relative overflow-hidden group cursor-pointer"
+          >
             <div className="absolute inset-0 bg-gradient-to-tr from-black/20 to-transparent"></div>
             {isLoading ? (
                 <SkeletonLoader type="circle" className="w-48 h-48 mb-8" />
@@ -192,7 +216,12 @@ const Dashboard = () => {
                         { name: 'Himanshu Upadhyay', ward: 'Cardio - Bed 12', time: '13:15 PM', status: 'Stable', color: 'text-primary bg-primary-container/10 border-primary/10' },
                         { name: 'Hardik Arora', ward: 'ICU - Bed 02', time: '12:50 PM', status: 'Critical', color: 'text-error bg-error-container/20 border-error/10' },
                       ].map((row, i) => (
-                        <motion.tr whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} key={i} className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl">
+                        <motion.tr 
+                          onClick={() => navigate('/patients')}
+                          whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} 
+                          key={i} 
+                          className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl"
+                        >
                           <td className="px-8 py-6 rounded-tl-xl rounded-bl-xl">
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-black text-outline border border-outline-variant/10 group-hover:border-primary/20 group-hover:text-primary transition-all">
@@ -240,7 +269,12 @@ const Dashboard = () => {
                         { name: 'Hardik Arora', ward: 'Gen Med - 215', eta: '15:00 PM', task: 'Med Review', color: 'text-secondary bg-secondary-container border-secondary/10' },
                         { name: 'Himanshu Upadhyay', ward: 'Surg - Bed 44', eta: '16:15 PM', task: 'Paperwork', color: 'text-secondary bg-secondary-container border-secondary/10' },
                       ].map((row, i) => (
-                        <motion.tr whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} key={i} className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl">
+                        <motion.tr 
+                          onClick={() => navigate('/discharge')}
+                          whileHover={{ scale: 1.01, backgroundColor: 'rgba(255,255,255,0.8)' }} 
+                          key={i} 
+                          className="hover:bg-white/50 transition-colors group cursor-pointer font-medium rounded-xl"
+                        >
                           <td className="px-8 py-6 rounded-tl-xl rounded-bl-xl">
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-[10px] font-black text-outline border border-outline-variant/10 group-hover:border-primary/20 group-hover:text-primary transition-all">

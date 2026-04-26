@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import SkeletonLoader from '../components/SkeletonLoader';
 
 const HospitalNetwork = () => {
     const [isLoading, setIsLoading] = useState(true);
+    const navigate = useNavigate();
 
     useEffect(() => {
         const timer = setTimeout(() => setIsLoading(false), 1500);
@@ -24,13 +25,23 @@ const HospitalNetwork = () => {
                     </div>
                 </div>
                 <div className="flex items-center gap-4">
-                    <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+                    <motion.button 
+                        onClick={() => navigate('/notifications')}
+                        whileHover={{ scale: 1.1 }} 
+                        whileTap={{ scale: 0.9 }} 
+                        className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors"
+                    >
                         <span className="material-symbols-outlined">notifications</span>
                     </motion.button>
-                    <motion.button whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }} className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors">
+                    <motion.button 
+                        onClick={() => navigate('/settings')}
+                        whileHover={{ scale: 1.1 }} 
+                        whileTap={{ scale: 0.9 }} 
+                        className="p-2 text-slate-500 hover:bg-slate-200/50 rounded-full transition-colors"
+                    >
                         <span className="material-symbols-outlined">settings</span>
                     </motion.button>
-                    <div className="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-primary/20">
+                    <div onClick={() => navigate('/settings')} className="w-8 h-8 rounded-full overflow-hidden ml-2 ring-2 ring-primary/20 cursor-pointer hover:ring-primary transition-all">
                         <img alt="Profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0XB_KeGmvxehVJIw5ikupbNfYooO0BL73n32N94pBZRPUxTYSsXv0ZFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA"/>
                     </div>
                 </div>
@@ -164,6 +175,7 @@ const HospitalNetwork = () => {
                                             animate={{ opacity: 1, y: 0 }}
                                             whileHover={{ y: -10, scale: 1.02 }}
                                             transition={{ delay: i * 0.1, duration: 0.3 }}
+                                            onClick={() => navigate('/hospital-overview')}
                                             className={`bg-white rounded-[2.5rem] p-10 group shadow-lg hover:shadow-2xl hover:shadow-primary/20 transition-all border border-white/60 relative overflow-hidden cursor-pointer ${hospital.border ? 'border-l-[12px] border-l-tertiary' : ''}`}
                                         >
                                             <div className="flex justify-between items-start mb-10">
@@ -215,7 +227,12 @@ const HospitalNetwork = () => {
                 </div>
             </div>
 
-            <motion.button whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }} className="btn-neon-flow fixed bottom-10 right-10 horizon-gradient text-white px-8 py-5 rounded-[2rem] shadow-2xl flex items-center gap-4 z-50">
+            <motion.button 
+                onClick={() => navigate('/transfer')}
+                whileHover={{ scale: 1.05 }} 
+                whileTap={{ scale: 0.95 }} 
+                className="btn-neon-flow fixed bottom-10 right-10 horizon-gradient text-white px-8 py-5 rounded-[2rem] shadow-2xl flex items-center gap-4 z-50"
+            >
                 <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>emergency_share</span>
                 <span className="font-black text-xs uppercase tracking-[0.2em]">Initiate Redirection</span>
             </motion.button>
