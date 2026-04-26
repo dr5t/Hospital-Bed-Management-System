@@ -1,4 +1,15 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
+import { auth, db } from '../firebase';
+import { 
+  signInWithEmailAndPassword, 
+  createUserWithEmailAndPassword, 
+  signOut, 
+  onAuthStateChanged, 
+  sendEmailVerification,
+  signInWithPopup,
+  GoogleAuthProvider
+} from 'firebase/auth';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
 
 const AuthContext = createContext();
 
@@ -7,83 +18,111 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      if (firebaseUser) {
+        // If user is logged in, fetch their profile from Firestore
+        const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
+        if (userDoc.exists()) {
+          setUser({ ...firebaseUser, ...userDoc.data() });
+        } else {
+          // If Firestore doc doesn't exist (e.g. first Google login), create a basic one
+          const basicProfile = {
+            uid: firebaseUser.uid,
+            email: firebaseUser.email,
+            name: firebaseUser.displayName || 'User',
+            role: 'user',
+            createdAt: new Date().toISOString()
+          };
+          await setDoc(doc(db, 'users', firebaseUser.uid), basicProfile);
+          setUser({ ...firebaseUser, ...basicProfile });
+        }
+      } else {
+        setUser(null);
+      }
+      setLoading(false);
+    });
 
-    const storedUser = localStorage.getItem('horizon_user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-    setLoading(false);
+    return () => unsubscribe();
   }, []);
 
   const login = async (email, password) => {
+    try {
+      const userCredential = await signInWithEmailAndPassword(auth, email, password);
+      const firebaseUser = userCredential.user;
 
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
-    const matchedUser = storedUsers.find(u => u.email === email && u.password === password);
-
-    if (matchedUser) {
-      const { password: _, ...userData } = matchedUser;
-      setUser(userData);
-      localStorage.setItem('horizon_user', JSON.stringify(userData));
-      return { success: true, user: userData };
-    } else {
-
-      if (email === 'demo@hospital.org') {
-          const demoUser = { uid: 'demo123', email, name: 'Dr. Himanshu Upadhyay', role: 'hospital_admin', hospitalId: 'h1' };
-          setUser(demoUser);
-          localStorage.setItem('horizon_user', JSON.stringify(demoUser));
-          return { success: true, user: demoUser };
+      if (!firebaseUser.emailVerified) {
+        return { success: false, message: 'VERIFICATION_REQUIRED', user: firebaseUser };
       }
-      if (email === 'admin@horizon.org') {
-          const adminUser = { uid: 'admin999', email, name: 'Hardik Arora', role: 'admin' };
-          setUser(adminUser);
-          localStorage.setItem('horizon_user', JSON.stringify(adminUser));
-          return { success: true, user: adminUser };
+
+      return { success: true, user: firebaseUser };
+    } catch (error) {
+      let message = 'Login failed';
+      if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+        message = 'Invalid email or password';
       }
-      if (email === 'superadmin@horizon.org' && password === 'superadmin123') {
-          const superAdminUser = { uid: 'super999', email, name: 'Dr. Hardik Arora (Super Admin)', role: 'superadmin' };
-          setUser(superAdminUser);
-          localStorage.setItem('horizon_user', JSON.stringify(superAdminUser));
-          return { success: true, user: superAdminUser };
-      }
-      return { success: false, message: 'Invalid criteria. Try demo@hospital.org or admin@horizon.org' };
+      return { success: false, message };
+    }
+  };
+
+  const loginWithGoogle = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      return { success: true, user: result.user };
+    } catch (error) {
+      return { success: false, message: error.message };
     }
   };
 
   const register = async (email, password, userData) => {
-    await new Promise(resolve => setTimeout(resolve, 1000));
+    try {
+      const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+      const firebaseUser = userCredential.user;
 
-    const newUser = {
-      uid: Math.random().toString(36).substr(2, 9),
-      email,
-      password,
-      name: userData.fullName || userData.name,
-      role: userData.role || 'user',
-      organization: userData.organization || 'Clinical Horizon',
-      hospitalId: 'h1',
-      createdAt: new Date().toISOString()
-    };
+      // Create user profile in Firestore
+      const userProfile = {
+        uid: firebaseUser.uid,
+        email: email,
+        name: userData.name || 'User',
+        role: userData.role || 'user',
+        organization: userData.hospitalName || 'Clinical Horizon',
+        hospitalId: 'h1',
+        createdAt: new Date().toISOString()
+      };
 
-    const storedUsers = JSON.parse(localStorage.getItem('horizon_users_db') || '[]');
-    storedUsers.push(newUser);
-    localStorage.setItem('horizon_users_db', JSON.stringify(storedUsers));
+      await setDoc(doc(db, 'users', firebaseUser.uid), userProfile);
+      
+      // Send verification email
+      await sendEmailVerification(firebaseUser);
 
-    const { password: _, ...finalUser } = newUser;
-    setUser(finalUser);
-    localStorage.setItem('horizon_user', JSON.stringify(finalUser));
-
-    return { success: true };
+      return { success: true, verificationSent: true };
+    } catch (error) {
+      let message = 'Registration failed';
+      if (error.code === 'auth/email-already-in-use') message = 'Email already registered';
+      if (error.code === 'auth/weak-password') message = 'Password is too weak';
+      return { success: false, message };
+    }
   };
 
   const logout = async () => {
-    localStorage.removeItem('horizon_user');
-    setUser(null);
-    return { success: true };
+    try {
+      await signOut(auth);
+      return { success: true };
+    } catch (error) {
+      return { success: false, message: error.message };
+    }
+  };
+
+  const resendVerification = async () => {
+    if (auth.currentUser) {
+      await sendEmailVerification(auth.currentUser);
+      return { success: true };
+    }
+    return { success: false, message: 'No user signed in' };
   };
 
   return (
-    <AuthContext.Provider value={{ user, login, logout, register, loading }}>
+    <AuthContext.Provider value={{ user, login, logout, register, loginWithGoogle, resendVerification, loading }}>
       {!loading && children}
     </AuthContext.Provider>
   );
