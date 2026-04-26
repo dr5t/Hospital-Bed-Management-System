@@ -35,6 +35,7 @@ const KBArticle = lazy(() => import('./pages/KBArticle'));
 const APIDocs = lazy(() => import('./pages/APIDocs'));
 const HospitalNetwork = lazy(() => import('./pages/HospitalNetwork'));
 const ResourceHub = lazy(() => import('./pages/ResourceHub'));
+const PatientBedSelection = lazy(() => import('./pages/PatientBedSelection'));
 
 const InstitutionalLoader = () => (
     <div className="fixed inset-0 z-[200] flex flex-col items-center justify-center bg-background/80 backdrop-blur-xl transition-all">
@@ -150,6 +151,14 @@ function App() {
                 path="/nearby"
                 element={
                   <UserDashboardView />
+                }
+              />
+              <Route
+                path="/bed-selection"
+                element={
+                  <ProtectedRoute allowedRoles={['user', 'hospital_admin', 'superadmin']}>
+                    <PatientBedSelection />
+                  </ProtectedRoute>
                 }
               />
               <Route

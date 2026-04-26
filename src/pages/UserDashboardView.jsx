@@ -116,7 +116,7 @@ const UserDashboardView = () => {
                                             <span className="material-symbols-outlined text-lg">clinical_notes</span>
                                         </button>
                                         <button 
-                                            onClick={() => alert('Viewing specialized bed inventory for ' + hospital.name + '. Pricing starts from ₹1500/day.')}
+                                            onClick={() => navigate('/bed-selection', { state: { hospital: { ...hospital, id: `h${i+1}` } } })}
                                             className="btn-neon-flow flex-1 py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl bg-white text-primary border-2 border-primary/10"
                                         >
                                             Browse Beds

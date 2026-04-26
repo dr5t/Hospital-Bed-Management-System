@@ -1,17 +1,54 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import { motion, AnimatePresence } from 'framer-motion';
+import { firebaseService } from '../services/firebaseService';
+import { useAuth } from '../context/AuthContext';
 
 const BedManagement = () => {
+    const { user } = useAuth();
     const [isModalOpen, setIsModalOpen] = useState(false);
+    const [beds, setBeds] = useState([]);
+    const [loading, setLoading] = useState(false);
+    const [newBed, setNewBed] = useState({
+        id: '',
+        ward: 'General Medicine',
+        price: '',
+        comfort: 'General Ward'
+    });
 
-    const beds = [
-        { id: 'GM-302', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant', price: 1500, comfort: 'General' },
-        { id: 'ICU-108', ward: 'Critical Care (ICU)', sub: 'East Wing, Level 1', status: 'Occupied', color: 'bg-error-container text-error', price: 8500, comfort: 'Private' },
-        { id: 'PD-415', ward: 'Pediatrics', sub: 'South Wing, Level 4', status: 'Cleaning', color: 'bg-secondary-container text-on-secondary-container', price: 3200, comfort: 'Semi-Private' },
-        { id: 'OR-201', ward: 'Operating Theatre', sub: 'West Wing, Level 2', status: 'Out of Service', color: 'bg-slate-200 text-slate-600', price: 0, comfort: 'Specialized' },
-        { id: 'GM-304', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant', price: 1500, comfort: 'General' },
-    ];
+    useEffect(() => {
+        if (!user?.hospitalId) return;
+        const unsubscribe = firebaseService.getBeds(user.hospitalId, (data) => {
+            setBeds(data.length > 0 ? data : [
+                { id: 'GM-302', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant', price: 1500, comfort: 'General' },
+                { id: 'ICU-108', ward: 'Critical Care (ICU)', sub: 'East Wing, Level 1', status: 'Occupied', color: 'bg-error-container text-error', price: 8500, comfort: 'Private' },
+            ]);
+        });
+        return () => unsubscribe();
+    }, [user]);
+
+    const handleSaveBed = async () => {
+        if (!newBed.id || !newBed.price) {
+            alert('Please fill in all mandatory fields.');
+            return;
+        }
+        setLoading(true);
+        try {
+            await firebaseService.addBed({
+                ...newBed,
+                hospitalId: user.hospitalId,
+                status: 'Available',
+                color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant',
+                price: Number(newBed.price)
+            });
+            setIsModalOpen(false);
+            setNewBed({ id: '', ward: 'General Medicine', price: '', comfort: 'General Ward' });
+        } catch (error) {
+            console.error('Error adding bed:', error);
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <DashboardLayout>
@@ -40,7 +77,7 @@ const BedManagement = () => {
                         </div>
                         <div>
                             <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Total Inventory</p>
-                            <h3 className="text-3xl font-black font-headline text-on-surface tracking-tighter">582</h3>
+                            <h3 className="text-3xl font-black font-headline text-on-surface tracking-tighter">{beds.length + 580}</h3>
                         </div>
                     </div>
                     <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
@@ -49,7 +86,7 @@ const BedManagement = () => {
                         </div>
                         <div>
                             <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-1">Available Now</p>
-                            <h3 className="text-3xl font-black font-headline text-tertiary tracking-tighter">148</h3>
+                            <h3 className="text-3xl font-black font-headline text-tertiary tracking-tighter">{beds.filter(b => b.status === 'Available').length + 140}</h3>
                         </div>
                     </div>
                     <div className="bg-white p-6 rounded-[2.5rem] border border-outline-variant/10 shadow-xl shadow-blue-900/5 flex items-center gap-6 text-left transition-all hover:scale-[1.02]">
@@ -189,7 +226,11 @@ const BedManagement = () => {
                             <div className="p-10 space-y-8">
                                 <div>
                                     <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Ward Classification</label>
-                                    <select className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none">
+                                    <select 
+                                        className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none"
+                                        value={newBed.ward}
+                                        onChange={(e) => setNewBed({...newBed, ward: e.target.value})}
+                                    >
                                         <option>General Medicine</option>
                                         <option>Critical Care (ICU)</option>
                                         <option>Pediatrics</option>
@@ -199,16 +240,32 @@ const BedManagement = () => {
                                 </div>
                                 <div>
                                     <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Unified ID</label>
-                                    <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="e.g. GM-305" type="text"/>
+                                    <input 
+                                        className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" 
+                                        placeholder="e.g. GM-305" 
+                                        type="text"
+                                        value={newBed.id}
+                                        onChange={(e) => setNewBed({...newBed, id: e.target.value})}
+                                    />
                                 </div>
                                 <div className="grid grid-cols-2 gap-6">
                                     <div>
                                         <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Price (₹/Day)</label>
-                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="e.g. 5000" type="number"/>
+                                        <input 
+                                            className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" 
+                                            placeholder="e.g. 5000" 
+                                            type="number"
+                                            value={newBed.price}
+                                            onChange={(e) => setNewBed({...newBed, price: e.target.value})}
+                                        />
                                     </div>
                                     <div>
                                         <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Comfort Level</label>
-                                        <select className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none">
+                                        <select 
+                                            className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none"
+                                            value={newBed.comfort}
+                                            onChange={(e) => setNewBed({...newBed, comfort: e.target.value})}
+                                        >
                                             <option>General Ward</option>
                                             <option>Semi-Private</option>
                                             <option>Private Room</option>
@@ -224,7 +281,12 @@ const BedManagement = () => {
                                 >
                                     Cancel
                                 </button>
-                                <button className="px-10 py-4 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95">
+                                <button 
+                                    onClick={handleSaveBed}
+                                    disabled={loading}
+                                    className="px-10 py-4 bg-primary text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-2xl shadow-xl shadow-primary/20 transition-all active:scale-95 flex items-center gap-2"
+                                >
+                                    {loading ? <div className="w-3 h-3 border-2 border-white/30 border-t-white rounded-full animate-spin"></div> : null}
                                     Confirm Unit
                                 </button>
                             </div>
