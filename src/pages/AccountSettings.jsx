@@ -1,8 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { useAuth } from '../context/AuthContext';
 
 const SettingGroup = ({ title, children }) => (
-    <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-sm border border-outline-variant/10">
+    <div className="bg-white dark:bg-slate-900 rounded-3xl p-8 shadow-sm border border-outline-variant/10 text-left">
         <h3 className="font-manrope font-black text-xl text-primary mb-8 tracking-tight flex items-center gap-3">
             <span className="w-1.5 h-6 bg-primary rounded-full"></span>
             {title}
@@ -14,7 +15,7 @@ const SettingGroup = ({ title, children }) => (
 );
 
 const SettingRow = ({ label, description, children, icon }) => (
-    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-outline-variant/5 last:border-0 last:pb-0">
+    <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-outline-variant/5 last:border-0 last:pb-0 text-left">
         <div className="flex items-start gap-4 flex-1">
             <div className="w-10 h-10 rounded-xl bg-surface-container flex items-center justify-center text-primary shrink-0">
                 <span className="material-symbols-outlined">{icon}</span>
@@ -31,15 +32,17 @@ const SettingRow = ({ label, description, children, icon }) => (
 );
 
 const AccountSettings = () => {
+    const { user } = useAuth();
+
     return (
         <div className="max-w-5xl mx-auto space-y-10 pb-20">
 
-            <div className="flex flex-col md:flex-row justify-between items-center gap-8 bg-surface-container rounded-3xl p-10 border border-outline-variant/10 shadow-sm relative overflow-hidden">
+            <div className="flex flex-col md:flex-row justify-between items-center gap-8 bg-surface-container rounded-3xl p-10 border border-outline-variant/10 shadow-sm relative overflow-hidden text-left">
                 <div className="flex items-center gap-8 relative z-10">
                     <div className="relative group cursor-pointer hover:scale-105 transition-transform duration-500">
                         <img
                             className="w-24 h-24 rounded-[2rem] object-cover ring-4 ring-white shadow-2xl"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_CCMQnndY2fyzB2-0m5pZ-EZXI2_Va3VT7k6PDI__zs27hbLGi0UtMwmFNh8XVDYbO_Kp4LJ3GdwcHCWbzLqvogyspcxF8L0SaFohR-BYSoaRNwsUqFrozN2scXhYadymPsIv0Mvc89HjKY0jZUhPMRYu7rfgDDudTz-HBJHeevqk1sFRfrNg3bxQggJ5fyobF15eWDB5WuXQPerXYUdsjdiWFBXlKcvjVG_VRrKg1zbuqIGXJ08uCLcFxgTBUJJ9yBSk8ncNDSj"
+                            src={user?.photoURL || "https://lh3.googleusercontent.com/aida-public/AB6AXuBQ_CCMQnndY2fyzB2-0m5pZ-EZXI2_Va3VT7k6PDI__zs27hbLGi0UtMwmFNh8XVDYbO_Kp4LJ3GdwcHCWbzLqvogyspcxF8L0SaFohR-BYSoaRNwsUqFrozN2scXhYadymPsIv0Mvc89HjKY0jZUhPMRYu7rfgDDudTz-HBJHeevqk1sFRfrNg3bxQggJ5fyobF15eWDB5WuXQPerXYUdsjdiWFBXlKcvjVG_VRrKg1zbuqIGXJ08uCLcFxgTBUJJ9yBSk8ncNDSj"}
                             alt="Profile"
                         />
                         <div className="absolute inset-0 bg-primary/20 rounded-[2rem] opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity backdrop-blur-[2px]">
@@ -49,8 +52,10 @@ const AccountSettings = () => {
                     <div>
                         <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Clinical Account Hub</h2>
                         <div className="flex items-center gap-4 mt-2">
-                            <span className="px-4 py-1.5 bg-tertiary-fixed text-tertiary text-[10px] font-black uppercase tracking-[0.2em] rounded-lg shadow-sm">Super Admin Status</span>
-                            <span className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">ID: CF-0001842</span>
+                            <span className="px-4 py-1.5 bg-tertiary-fixed text-tertiary text-[10px] font-black uppercase tracking-[0.2em] rounded-lg shadow-sm">
+                                {user?.role?.replace('_', ' ') || 'Medical Staff'} Status
+                            </span>
+                            <span className="text-on-surface-variant text-[10px] font-bold uppercase tracking-widest opacity-60">ID: {user?.uid?.slice(-7).toUpperCase()}</span>
                         </div>
                     </div>
                 </div>
@@ -65,11 +70,11 @@ const AccountSettings = () => {
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                     <div className="space-y-2">
                         <label className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] ml-1">Full Legal Name</label>
-                        <input className="w-full bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all focus:bg-white" type="text" defaultValue="Dr. Shauryam Tiwaram" />
+                        <input className="w-full bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all focus:bg-white" type="text" defaultValue={user?.name || ''} />
                     </div>
                     <div className="space-y-2">
                         <label className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] ml-1">Professional Email</label>
-                        <input className="w-full bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all focus:bg-white" type="email" defaultValue="st@clinicalhorizon.gov" />
+                        <input className="w-full bg-surface-container-low border-none rounded-2xl p-5 text-sm font-medium focus:ring-2 focus:ring-primary/20 transition-all focus:bg-white" type="email" defaultValue={user?.email || ''} />
                     </div>
                 </div>
                 <SettingRow

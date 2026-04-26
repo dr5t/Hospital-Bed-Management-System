@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import DashboardLayout from '../components/DashboardLayout';
 import SkeletonLoader from '../components/SkeletonLoader';
 import { motion } from 'framer-motion';
-
+import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
 const Dashboard = () => {
+  const { user } = useAuth();
   const navigate = useNavigate();
   const [isLoading, setIsLoading] = useState(true);
 
@@ -18,10 +19,42 @@ const Dashboard = () => {
     <DashboardLayout>
       <div className="max-w-7xl mx-auto">
 
+        {/* Institutional Priority Banner for Admitted Users */}
+        {user?.role === 'user' && !isLoading && (
+            <motion.div
+                initial={{ opacity: 0, y: -20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mb-10 bg-[#004983] text-white p-8 rounded-[3rem] shadow-2xl shadow-primary/20 flex flex-col md:flex-row items-center justify-between gap-8 border border-white/20 relative overflow-hidden group"
+            >
+                <div className="flex items-center gap-6 relative z-10">
+                    <div className="w-16 h-16 bg-white/20 rounded-[1.5rem] flex items-center justify-center backdrop-blur-md border border-white/30">
+                        <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>clinical_notes</span>
+                    </div>
+                    <div className="text-left">
+                        <h2 className="text-2xl font-black font-headline tracking-tight">Active Clinical Enrollment</h2>
+                        <p className="text-sm font-medium opacity-80 mt-1 uppercase tracking-widest">Unit GM-302 • Uttaranchal University</p>
+                    </div>
+                </div>
+                <div className="flex gap-4 relative z-10">
+                    <div className="bg-white/10 px-6 py-4 rounded-2xl backdrop-blur-md border border-white/20">
+                        <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Status</p>
+                        <p className="text-sm font-black mt-1">IN-PATIENT</p>
+                    </div>
+                    <div className="bg-white/10 px-6 py-4 rounded-2xl backdrop-blur-md border border-white/20">
+                        <p className="text-[10px] font-black uppercase tracking-widest opacity-60">Daily Rate</p>
+                        <p className="text-sm font-black mt-1">₹1,500</p>
+                    </div>
+                </div>
+                <span className="material-symbols-outlined absolute -right-4 -bottom-4 text-[120px] opacity-5 rotate-[-15deg]">emergency</span>
+            </motion.div>
+        )}
+
         <div className="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4 text-left">
           <div>
-            <h1 className="text-3xl font-extrabold text-on-surface tracking-tight mb-2 font-headline">Hospital Capacity Overview</h1>
-            <p className="text-on-surface-variant font-medium">Real-time bed availability across Clinical Horizon Central.</p>
+            <h1 className="text-3xl font-extrabold text-on-surface tracking-tight mb-2 font-headline">{user?.role === 'user' ? 'Personal Health Matrix' : 'Hospital Capacity Overview'}</h1>
+            <p className="text-on-surface-variant font-medium">
+              {user?.role === 'user' ? 'Monitor your active admissions and institutional search history.' : 'Real-time bed availability across Clinical Horizon Central.'}
+            </p>
           </div>
           <div className="flex items-center gap-2 text-xs font-bold text-on-surface-variant bg-surface-container px-4 py-2 rounded-full border border-outline-variant/10 shadow-sm">
             <span className="relative flex h-2 w-2">
