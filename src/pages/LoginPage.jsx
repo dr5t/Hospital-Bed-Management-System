@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
+    const [error, setError] = useState('');
     const [showResend, setShowResend] = useState(false);
     const { login, loginWithGoogle, resendVerification } = useAuth();
     const navigate = useNavigate();
