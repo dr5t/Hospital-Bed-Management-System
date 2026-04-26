@@ -62,8 +62,6 @@ const DashboardLayout = ({ children }) => {
   const currentMeta = menuMapping[location.pathname] || { label: 'Dashboard', parent: 'System' };
 
   const getNavCategories = () => {
-    const roles = user?.role ? [user.role] : [];
-
     return [
       {
         id: 'command',
