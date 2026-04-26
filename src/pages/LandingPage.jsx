@@ -1,6 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useAuth } from '../context/AuthContext';
 import { motion, useSpring, useTransform, useMotionValue, useInView } from 'framer-motion';
 
 const StatCounter = ({ value }) => {
@@ -33,9 +32,7 @@ const StatCounter = ({ value }) => {
 const LandingPage = () => {
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showCaseStudyModal, setShowCaseStudyModal] = useState(false);
-  const { user } = useAuth();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState('facility');
   const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
 
   const facilitiesList = ['Doon Medical College Hospital', 'Graphic Era Hospital', 'Synergy Institute of Medical Sciences', 'Max Super Speciality Hospital'];

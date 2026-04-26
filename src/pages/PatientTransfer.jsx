@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 
-const TransferCard = ({ room, type, name, status, destination, reqTime, priority }) => (
+const TransferCard = ({ room, type, name, destination, reqTime, priority }) => (
     <motion.div
         initial={{ opacity: 0, x: -20 }}
         animate={{ opacity: 1, x: 0 }}

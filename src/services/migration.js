@@ -1,5 +1,5 @@
 import { db } from "../firebase";
-import { collection, doc, setDoc, writeBatch } from "firebase/firestore";
+import { collection, doc, writeBatch } from "firebase/firestore";
 
 const INITIAL_HOSPITALS = [
   {
