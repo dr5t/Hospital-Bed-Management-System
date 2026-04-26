@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -13,7 +13,7 @@ const Register = () => {
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
         fullName: '', medicalCenter: '', email: '', password: '', confirmPassword: '',
-        hospitalName: '', registrationNumber: '', hospitalAddress: ''
+        hospitalName: '', hospitalId: '', hospitalAddress: ''
     });
 
     useEffect(() => {
@@ -200,10 +200,10 @@ const Register = () => {
                                 </div>
                                 {role !== 'user' && (
                                     <div className="md:col-span-2 space-y-2">
-                                        <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Registration No.</label>
+                                        <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Hospital ID</label>
                                         <div className="group relative">
                                             <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">pin</span>
-                                            <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="HOSP-123456" type="text" name="registrationNumber" value={formData.registrationNumber} onChange={handleInputChange} required />
+                                            <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="e.g. H-1001" type="text" name="hospitalId" value={formData.hospitalId} onChange={handleInputChange} required />
                                         </div>
                                     </div>
                                 )}
