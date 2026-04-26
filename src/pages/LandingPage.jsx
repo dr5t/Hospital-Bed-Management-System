@@ -35,7 +35,7 @@ const LandingPage = () => {
   const navigate = useNavigate();
   const [isDarkMode, setIsDarkMode] = useState(localStorage.getItem('theme') === 'dark');
 
-  const facilitiesList = ['Doon Medical College Hospital', 'Graphic Era Hospital', 'Synergy Institute of Medical Sciences', 'Max Super Speciality Hospital'];
+  const facilitiesList = ['Doon Medical College Hospital', 'Uttaranchal University', 'Synergy Institute of Medical Sciences', 'Max Super Speciality Hospital'];
   const departmentsList = ['ICU / Emergency', 'Cardiology', 'Neurology', 'Pediatrics', 'Surgery', 'Orthopedics'];
   
   const [facQuery, setFacQuery] = useState('');
@@ -357,7 +357,7 @@ const LandingPage = () => {
               </div>
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Facility / Hospital</label>
-                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 transition-colors" placeholder="e.g. Graphic Era Hospital" />
+                <input type="text" className="w-full bg-surface-container-low border border-outline/20 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/40 transition-colors" placeholder="e.g. Uttaranchal University" />
               </div>
               <div>
                 <label className="text-xs font-bold uppercase tracking-widest text-on-surface-variant mb-1 block">Feedback</label>

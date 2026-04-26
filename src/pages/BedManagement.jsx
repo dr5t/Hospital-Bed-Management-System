@@ -6,11 +6,11 @@ const BedManagement = () => {
     const [isModalOpen, setIsModalOpen] = useState(false);
 
     const beds = [
-        { id: 'GM-302', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
-        { id: 'ICU-108', ward: 'Critical Care (ICU)', sub: 'East Wing, Level 1', status: 'Occupied', color: 'bg-error-container text-error' },
-        { id: 'PD-415', ward: 'Pediatrics', sub: 'South Wing, Level 4', status: 'Cleaning', color: 'bg-secondary-container text-on-secondary-container' },
-        { id: 'OR-201', ward: 'Operating Theatre', sub: 'West Wing, Level 2', status: 'Out of Service', color: 'bg-slate-200 text-slate-600' },
-        { id: 'GM-304', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant' },
+        { id: 'GM-302', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant', price: 1500, comfort: 'General' },
+        { id: 'ICU-108', ward: 'Critical Care (ICU)', sub: 'East Wing, Level 1', status: 'Occupied', color: 'bg-error-container text-error', price: 8500, comfort: 'Private' },
+        { id: 'PD-415', ward: 'Pediatrics', sub: 'South Wing, Level 4', status: 'Cleaning', color: 'bg-secondary-container text-on-secondary-container', price: 3200, comfort: 'Semi-Private' },
+        { id: 'OR-201', ward: 'Operating Theatre', sub: 'West Wing, Level 2', status: 'Out of Service', color: 'bg-slate-200 text-slate-600', price: 0, comfort: 'Specialized' },
+        { id: 'GM-304', ward: 'General Medicine', sub: 'North Wing, Level 3', status: 'Available', color: 'bg-tertiary-fixed text-on-tertiary-fixed-variant', price: 1500, comfort: 'General' },
     ];
 
     return (
@@ -78,9 +78,10 @@ const BedManagement = () => {
                                 <thead>
                                     <tr className="text-outline text-[10px] font-black uppercase tracking-[0.2em]">
                                         <th className="px-8 pb-2">Unit ID</th>
-                                        <th className="px-8 pb-2">Ward Location</th>
-                                        <th className="px-8 pb-2">Operational Status</th>
-                                        <th className="px-8 pb-2 text-right">Telemetry</th>
+                                        <th className="px-8 pb-2">Ward / Comfort</th>
+                                        <th className="px-8 pb-2">Price / Day</th>
+                                        <th className="px-8 pb-2">Status</th>
+                                        <th className="px-8 pb-2 text-right">Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -91,7 +92,10 @@ const BedManagement = () => {
                                             </td>
                                             <td className="px-8 py-6 border-y border-outline-variant/10">
                                                 <div className="text-sm font-bold text-on-surface">{bed.ward}</div>
-                                                <div className="text-[10px] font-bold text-on-surface-variant uppercase tracking-wider opacity-60">{bed.sub}</div>
+                                                <div className="text-[10px] font-bold text-primary uppercase tracking-wider">{bed.comfort}</div>
+                                            </td>
+                                            <td className="px-8 py-6 border-y border-outline-variant/10">
+                                                <div className="text-lg font-black text-on-surface">₹{bed.price}</div>
                                             </td>
                                             <td className="px-8 py-6 border-y border-outline-variant/10">
                                                 <span className={`${bed.color} px-4 py-1.5 rounded-full text-[10px] font-black uppercase tracking-widest border border-transparent shadow-sm`}>
@@ -199,12 +203,17 @@ const BedManagement = () => {
                                 </div>
                                 <div className="grid grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Wing</label>
-                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="North" type="text"/>
+                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Price (₹/Day)</label>
+                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="e.g. 5000" type="number"/>
                                     </div>
                                     <div>
-                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Floor</label>
-                                        <input className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary placeholder:text-outline/40" placeholder="Level 3" type="text"/>
+                                        <label className="block text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-3 opacity-70">Comfort Level</label>
+                                        <select className="w-full bg-[#f3f4f5] border-none rounded-2xl py-4 px-6 text-sm font-bold focus:ring-2 focus:ring-primary appearance-none">
+                                            <option>General Ward</option>
+                                            <option>Semi-Private</option>
+                                            <option>Private Room</option>
+                                            <option>Luxury Suite</option>
+                                        </select>
                                     </div>
                                 </div>
                             </div>

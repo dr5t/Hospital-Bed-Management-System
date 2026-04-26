@@ -107,13 +107,22 @@ const UserDashboardView = () => {
                                         ))}
                                     </div>
 
-                                    <button 
-                                        onClick={() => navigate(hospital.active ? '/admissions' : '/hospital-overview')}
-                                        className={`btn-neon-flow w-full py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl ${hospital.active ? 'bg-primary text-white shadow-primary/20' : 'bg-white text-primary border-2 border-primary/10'}`}
-                                    >
-                                        {hospital.active ? 'Request Admission' : 'View Full Matrix'}
-                                        <span className="material-symbols-outlined text-lg">{hospital.active ? 'clinical_notes' : 'arrow_forward'}</span>
-                                    </button>
+                                    <div className="flex gap-4">
+                                        <button 
+                                            onClick={() => navigate('/admissions')}
+                                            className="btn-neon-flow flex-1 py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl bg-primary text-white shadow-primary/20"
+                                        >
+                                            Request Admission
+                                            <span className="material-symbols-outlined text-lg">clinical_notes</span>
+                                        </button>
+                                        <button 
+                                            onClick={() => alert('Viewing specialized bed inventory for ' + hospital.name + '. Pricing starts from ₹1500/day.')}
+                                            className="btn-neon-flow flex-1 py-5 rounded-2xl font-black text-[11px] uppercase tracking-[0.25em] flex items-center justify-center gap-3 shadow-xl bg-white text-primary border-2 border-primary/10"
+                                        >
+                                            Browse Beds
+                                            <span className="material-symbols-outlined text-lg">bed</span>
+                                        </button>
+                                    </div>
                                 </motion.div>
                             ))}
                         </div>

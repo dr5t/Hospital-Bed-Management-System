@@ -86,7 +86,8 @@ export const AuthProvider = ({ children }) => {
         name: userData.name || 'User',
         role: userData.role || 'user',
         organization: userData.hospitalName || 'Clinical Horizon',
-        hospitalId: 'h1',
+        registrationNumber: userData.registrationNumber || '',
+        hospitalId: userData.role === 'hospital_admin' ? `h-${firebaseUser.uid}` : 'h1',
         createdAt: new Date().toISOString()
       };
 

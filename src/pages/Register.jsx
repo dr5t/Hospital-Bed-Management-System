@@ -22,7 +22,11 @@ const Register = () => {
         e.preventDefault();
         setLoading(true);
 
-        const userData = { role, ...formData };
+        const userData = { 
+            role, 
+            name: formData.fullName, 
+            ...formData 
+        };
         await register(formData.email, formData.password, userData);
 
         if (role === 'user') {
@@ -107,7 +111,7 @@ const Register = () => {
 
                             <div className="space-y-4">
                                 <label className="text-[10px] font-black text-primary uppercase tracking-[0.3em] ml-1">Account Role</label>
-                                <div className="grid grid-cols-2 p-1.5 bg-[#edeeef] rounded-full shadow-inner border border-outline-variant/5">
+                                <div className="grid grid-cols-3 p-1.5 bg-[#edeeef] rounded-full shadow-inner border border-outline-variant/5">
                                     <label className="relative cursor-pointer">
                                         <input
                                             checked={role === 'user'}
@@ -117,63 +121,75 @@ const Register = () => {
                                             type="radio"
                                             value="user"
                                         />
-                                        <div className="flex items-center justify-center gap-3 py-3 px-6 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[10px] uppercase tracking-widest peer-checked:text-primary">
-                                            <span className="material-symbols-outlined text-lg">person</span>
+                                        <div className="flex items-center justify-center gap-2 py-3 px-2 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[9px] uppercase tracking-widest peer-checked:text-primary">
+                                            <span className="material-symbols-outlined text-base">person</span>
                                             User
                                         </div>
                                     </label>
                                     <label className="relative cursor-pointer">
                                         <input
-                                            checked={role === 'hospital'}
-                                            onChange={() => setRole('hospital')}
+                                            checked={role === 'hospital_admin'}
+                                            onChange={() => setRole('hospital_admin')}
                                             className="peer sr-only"
                                             name="role"
                                             type="radio"
-                                            value="hospital"
+                                            value="hospital_admin"
                                         />
-                                        <div className="flex items-center justify-center gap-3 py-3 px-6 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[10px] uppercase tracking-widest peer-checked:text-primary">
-                                            <span className="material-symbols-outlined text-lg">local_hospital</span>
+                                        <div className="flex items-center justify-center gap-2 py-3 px-2 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[9px] uppercase tracking-widest peer-checked:text-primary">
+                                            <span className="material-symbols-outlined text-base">local_hospital</span>
                                             Hospital
+                                        </div>
+                                    </label>
+                                    <label className="relative cursor-pointer">
+                                        <input
+                                            checked={role === 'superadmin'}
+                                            onChange={() => setRole('superadmin')}
+                                            className="peer sr-only"
+                                            name="role"
+                                            type="radio"
+                                            value="superadmin"
+                                        />
+                                        <div className="flex items-center justify-center gap-2 py-3 px-2 rounded-full transition-all peer-checked:bg-white peer-checked:shadow-lg text-on-surface-variant font-black text-[9px] uppercase tracking-widest peer-checked:text-primary">
+                                            <span className="material-symbols-outlined text-base">admin_panel_settings</span>
+                                            Admin
                                         </div>
                                     </label>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                {role === 'user' ? (
-                                    <>
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Full Name</label>
-                                            <div className="group relative">
-                                                <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">badge</span>
-                                                <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="Dr. John Doe" type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} required={role === 'user'} />
-                                            </div>
+                                <div className="space-y-2">
+                                    <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Full Name</label>
+                                    <div className="group relative">
+                                        <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">badge</span>
+                                        <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="e.g. John Doe" type="text" name="fullName" value={formData.fullName} onChange={handleInputChange} required />
+                                    </div>
+                                </div>
+                                <div className="space-y-2">
+                                    <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">
+                                        {role === 'user' ? 'Associated Hospital (Optional)' : 'Hospital Name'}
+                                    </label>
+                                    <div className="group relative">
+                                        <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">corporate_fare</span>
+                                        <input 
+                                            className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" 
+                                            placeholder="e.g. Uttaranchal University" 
+                                            type="text" 
+                                            name="hospitalName" 
+                                            value={formData.hospitalName} 
+                                            onChange={handleInputChange} 
+                                            required={role !== 'user'} 
+                                        />
+                                    </div>
+                                </div>
+                                {role !== 'user' && (
+                                    <div className="md:col-span-2 space-y-2">
+                                        <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Registration No.</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">pin</span>
+                                            <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="HOSP-123456" type="text" name="registrationNumber" value={formData.registrationNumber} onChange={handleInputChange} required />
                                         </div>
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Medical Center</label>
-                                            <div className="group relative">
-                                                <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">corporate_fare</span>
-                                                <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="Central City Hospital" type="text" name="medicalCenter" value={formData.medicalCenter} onChange={handleInputChange} required={role === 'user'} />
-                                            </div>
-                                        </div>
-                                    </>
-                                ) : (
-                                    <>
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Hospital Name</label>
-                                            <div className="group relative">
-                                                <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">local_hospital</span>
-                                                <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="Central City Hospital" type="text" name="hospitalName" value={formData.hospitalName} onChange={handleInputChange} required={role === 'hospital'} />
-                                            </div>
-                                        </div>
-                                        <div className="space-y-2">
-                                            <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Registration No.</label>
-                                            <div className="group relative">
-                                                <span className="material-symbols-outlined absolute left-5 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">pin</span>
-                                                <input className="w-full pl-14 pr-6 py-4 bg-surface-container-high border-none rounded-2xl focus:ring-4 focus:ring-primary/10 transition-all text-sm font-bold text-on-surface placeholder:text-outline-variant/50" placeholder="HOSP-123456" type="text" name="registrationNumber" value={formData.registrationNumber} onChange={handleInputChange} required={role === 'hospital'} />
-                                            </div>
-                                        </div>
-                                    </>
+                                    </div>
                                 )}
                                 <div className="md:col-span-2 space-y-2">
                                     <label className="text-[10px] font-black text-outline px-1 uppercase tracking-widest">Contact Email</label>

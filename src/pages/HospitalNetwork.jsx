@@ -165,7 +165,7 @@ const HospitalNetwork = () => {
                                 <>
                                     {[
                                         { name: 'Doon Medical College Hospital', type: 'Primary Level 1 Trauma', load: 94, beds: '128 / 136', dist: '1.2 km • City Center', tags: ['Cardiology', 'Neurology'], color: 'error' },
-                                        { name: "Graphic Era Hospital", type: 'Multi-Specialty', load: 62, beds: '54 / 88', dist: '4.5 km • Clement Town', tags: ['Pediatrics', 'Surgery'], color: 'tertiary', border: true },
+                                        { name: "Uttaranchal University", type: 'Multi-Specialty', load: 62, beds: '54 / 88', dist: '4.5 km • Clement Town', tags: ['Pediatrics', 'Surgery'], color: 'tertiary', border: true },
                                         { name: 'Synergy Institute of Medical Sciences', type: 'General Community', load: 81, beds: '97 / 120', dist: '7.8 km • Canal Road', tags: ['Orthopedics', 'Rehab'], color: 'primary' },
                                         { name: 'Max Super Speciality Hospital', type: 'Advanced Care', load: 45, beds: '18 / 40', dist: '10.2 km • Malsi', tags: ['Oncology', 'Neurology'], color: 'primary' },
                                     ].map((hospital, i) => (
