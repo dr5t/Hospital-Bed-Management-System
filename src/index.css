@@ -112,7 +112,6 @@
     @apply font-body bg-background text-on-surface antialiased;
     line-height: 1.6;
     overflow-x: hidden;
-    padding-top: var(--header-height);
   }
 }
 
