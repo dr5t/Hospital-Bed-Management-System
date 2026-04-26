@@ -9,7 +9,7 @@ import {
   signInWithPopup,
   GoogleAuthProvider
 } from 'firebase/auth';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, collection, query, where, getDocs } from 'firebase/firestore';
 
 const AuthContext = createContext();
 
@@ -76,10 +76,23 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (email, password, userData) => {
     try {
+      // 1. Check if hospital registration number is unique (if applicable)
+      if (userData.role === 'hospital_admin' && userData.registrationNumber) {
+        const q = query(collection(db, 'users'), where('registrationNumber', '==', userData.registrationNumber));
+        const querySnapshot = await getDocs(q);
+        if (!querySnapshot.empty) {
+          return { success: false, message: 'Hospital with this Registration Number already exists' };
+        }
+      }
+
+      // 2. Create the Auth user
       const userCredential = await createUserWithEmailAndPassword(auth, email, password);
       const firebaseUser = userCredential.user;
 
-      // Create user profile in Firestore
+      // 3. Send verification email immediately after creation
+      await sendEmailVerification(firebaseUser);
+
+      // 4. Create user profile in Firestore
       const userProfile = {
         uid: firebaseUser.uid,
         email: email,
@@ -88,20 +101,19 @@ export const AuthProvider = ({ children }) => {
         organization: userData.hospitalName || 'Clinical Horizon',
         registrationNumber: userData.registrationNumber || '',
         hospitalId: userData.role === 'hospital_admin' ? `h-${firebaseUser.uid}` : 'h1',
+        emailVerified: false,
         createdAt: new Date().toISOString()
       };
 
       await setDoc(doc(db, 'users', firebaseUser.uid), userProfile);
       
-      // Send verification email
-      await sendEmailVerification(firebaseUser);
-
       return { success: true, verificationSent: true };
     } catch (error) {
       let message = 'Registration failed';
       if (error.code === 'auth/email-already-in-use') message = 'Email already registered';
       if (error.code === 'auth/weak-password') message = 'Password is too weak';
-      return { success: false, message };
+      if (error.code === 'auth/invalid-email') message = 'Invalid email address';
+      return { success: false, message: error.message || message };
     }
   };
 
