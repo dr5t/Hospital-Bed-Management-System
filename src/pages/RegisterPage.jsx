@@ -8,10 +8,14 @@ const RegisterPage = () => {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [name, setName] = useState('');
     const [role, setRole] = useState('user');
-    const [hospitalName, setHospitalName] = useState('');
+    const [hospitalId, setHospitalId] = useState('');
     const [error, setError] = useState('');
     const [verificationSent, setVerificationSent] = useState(false);
-    const { register } = useAuth();
+    const { register, user, loading } = useAuth();
+
+    if (!loading && user) {
+        return <Navigate to="/dashboard" />;
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -21,7 +25,7 @@ const RegisterPage = () => {
             return;
         }
         try {
-            const result = await register(email, password, { name, role, hospitalName });
+            const result = await register(email, password, { name, role, hospitalName, hospitalId });
             if (result.success && result.verificationSent) {
                 setVerificationSent(true);
             } else if (!result.success) {
@@ -172,6 +176,22 @@ const RegisterPage = () => {
                                             />
                                         </div>
                                     </div>
+                                    {role === 'hospital_admin' && (
+                                        <div className="space-y-2">
+                                            <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Hospital ID</label>
+                                            <div className="group relative">
+                                                <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">tag</span>
+                                                <input
+                                                    className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                    placeholder="H-1001"
+                                                    type="text"
+                                                    value={hospitalId}
+                                                    onChange={(e) => setHospitalId(e.target.value)}
+                                                    required
+                                                />
+                                            </div>
+                                        </div>
+                                    )}
                                     <div className="md:col-span-2 space-y-2">
                                         <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Email Address</label>
                                         <div className="group relative">

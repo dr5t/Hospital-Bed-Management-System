@@ -76,12 +76,12 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (email, password, userData) => {
     try {
-      // 1. Check if hospital registration number is unique (if applicable)
-      if (userData.role === 'hospital_admin' && userData.registrationNumber) {
-        const q = query(collection(db, 'users'), where('registrationNumber', '==', userData.registrationNumber));
+      // 1. Check if hospital ID is unique (if applicable)
+      if (userData.role === 'hospital_admin' && userData.hospitalId) {
+        const q = query(collection(db, 'users'), where('hospitalId', '==', userData.hospitalId));
         const querySnapshot = await getDocs(q);
         if (!querySnapshot.empty) {
-          return { success: false, message: 'Hospital with this Registration Number already exists' };
+          return { success: false, message: 'Hospital with this Hospital ID already exists' };
         }
       }
 
@@ -99,8 +99,7 @@ export const AuthProvider = ({ children }) => {
         name: userData.name || 'User',
         role: userData.role || 'user',
         organization: userData.hospitalName || 'Clinical Horizon',
-        registrationNumber: userData.registrationNumber || '',
-        hospitalId: userData.role === 'hospital_admin' ? `h-${firebaseUser.uid}` : 'h1',
+        hospitalId: userData.role === 'hospital_admin' ? userData.hospitalId : 'h1',
         emailVerified: false,
         createdAt: new Date().toISOString()
       };

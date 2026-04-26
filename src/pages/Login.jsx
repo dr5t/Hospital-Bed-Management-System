@@ -1,12 +1,16 @@
 import React, { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, Navigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 
 const Login = () => {
     const navigate = useNavigate();
-    const { login } = useAuth();
-    const [loading, setLoading] = useState(false);
+    const { login, user, loading } = useAuth();
+
+    if (!loading && user) {
+        return <Navigate to="/dashboard" />;
+    }
+    const [isSubmitting, setIsSubmitting] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
@@ -14,7 +18,7 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        setLoading(true);
+        setIsSubmitting(true);
         setError('');
 
         const res = await login(email, password);
@@ -22,7 +26,7 @@ const Login = () => {
             navigate('/dashboard');
         } else {
             setError(res.message || 'Authentication failed. Please verify credentials.');
-            setLoading(false);
+            setIsSubmitting(false);
         }
     };
 
@@ -176,11 +180,11 @@ const Login = () => {
                             </div>
 
                             <button
-                                disabled={loading}
+                                disabled={isSubmitting}
                                 className="w-full py-5 btn-neon-flow bg-gradient-to-br from-primary to-primary-container text-white rounded-2xl"
                                 type="submit"
                             >
-                                {loading ? (
+                                {isSubmitting ? (
                                     <>
                                         <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
                                         Authenticating...
