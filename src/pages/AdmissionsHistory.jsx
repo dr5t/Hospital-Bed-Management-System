@@ -1,4 +1,5 @@
 import React from 'react';
+import DashboardLayout from '../components/DashboardLayout';
 import { motion } from 'framer-motion';
 import { Line, Bar } from 'react-chartjs-2';
 import {
@@ -97,7 +98,7 @@ const AdmissionsHistory = () => {
     };
 
     return (
-        <div className="max-w-7xl mx-auto space-y-12 pb-20">
+        <DashboardLayout><div className="max-w-7xl mx-auto space-y-12 pb-20">
 
             <div className="flex items-end justify-between">
                 <div>
@@ -235,7 +236,7 @@ const AdmissionsHistory = () => {
                     </table>
                 </div>
             </div>
-        </div>
+        </div></DashboardLayout>
     );
 };
 

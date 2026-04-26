@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import DashboardLayout from '../components/DashboardLayout';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const StepIndicator = ({ step, currentStep, label, icon }) => {
@@ -38,11 +39,11 @@ const DischargeFlow = () => {
     const prevStep = () => currentStep > 1 && setCurrentStep(currentStep - 1);
 
     return (
-        <div className="space-y-12 max-w-7xl mx-auto pb-20">
+        <DashboardLayout><div className="space-y-12 max-w-7xl mx-auto pb-20">
 
             <div className="flex justify-between items-end">
                 <div>
-                    <h2 className="font-manrope font-black text-4xl text-primary tracking-tighter">Patient Discharge Workflow</h2>
+                    <h2 className="font-headline font-black text-4xl text-primary tracking-tighter">Patient Discharge Workflow</h2>
                     <p className="text-on-surface-variant mt-2 font-bold text-sm uppercase tracking-widest opacity-70">Finalizing Clinical Care Cycle • Case ID: #DC-22019</p>
                 </div>
                 <div className="flex items-center gap-4">
@@ -73,7 +74,7 @@ const DischargeFlow = () => {
                         >
                             <div className="mb-10">
                                 <span className="px-4 py-1.5 bg-primary/5 text-primary text-[10px] font-black uppercase tracking-[0.2em] rounded-lg">Step {currentStep} of 4</span>
-                                <h3 className="text-3xl font-manrope font-black text-primary mt-4 tracking-tight">
+                                <h3 className="text-3xl font-headline font-black text-primary mt-4 tracking-tight">
                                     {currentStep === 1 && "Complete Clinical Summary"}
                                     {currentStep === 2 && "Capture Terminal Vitals"}
                                     {currentStep === 3 && "Medication Reconciliation"}
@@ -114,7 +115,7 @@ const DischargeFlow = () => {
                                                     <span className={`material-symbols-outlined ${vital.color} text-3xl opacity-60`}>{vital.icon}</span>
                                                     <div>
                                                         <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-widest">{vital.label}</p>
-                                                        <p className="text-2xl font-manrope font-black">{vital.value} <span className="text-xs opacity-40">{vital.unit}</span></p>
+                                                        <p className="text-2xl font-headline font-black">{vital.value} <span className="text-xs opacity-40">{vital.unit}</span></p>
                                                     </div>
                                                 </div>
                                                 <button className="material-symbols-outlined text-slate-300 opacity-0 group-hover:opacity-100 hover:text-primary transition-all">save</button>
@@ -156,7 +157,7 @@ const DischargeFlow = () => {
                                                 <span className="material-symbols-outlined text-4xl" style={{ fontVariationSettings: "'FILL' 1" }}>auto_mode</span>
                                             </div>
                                             <div>
-                                                <h4 className="text-xl font-manrope font-black text-primary tracking-tight">Auto-Trigger System Turnover</h4>
+                                                <h4 className="text-xl font-headline font-black text-primary tracking-tight">Auto-Trigger System Turnover</h4>
                                                 <p className="text-[11px] font-medium text-on-surface-variant leading-relaxed mt-1">Completing this discharge will automatically notify the <span className="font-black text-tertiary">Maintenance Hub</span> to initiate bed cleaning protocols for Bed 202-A.</p>
                                             </div>
                                         </div>
@@ -215,7 +216,7 @@ const DischargeFlow = () => {
                                 </div>
                             </div>
                             <div>
-                                <h4 className="font-manrope font-black text-2xl text-primary tracking-tight">Alicia Thorne</h4>
+                                <h4 className="font-headline font-black text-2xl text-primary tracking-tight">Alicia Thorne</h4>
                                 <p className="text-[10px] text-on-surface-variant font-black uppercase tracking-[0.2em] mt-1 opacity-60">DOB: 12 July 1984</p>
                             </div>
                         </div>
@@ -255,7 +256,7 @@ const DischargeFlow = () => {
                     <div className="bg-slate-900 rounded-3xl p-8 text-white relative overflow-hidden shadow-2xl group cursor-pointer active:scale-95 transition-transform">
                         <div className="absolute top-[-20px] right-[-20px] w-40 h-40 bg-primary/30 rounded-full blur-3xl group-hover:bg-primary/50 transition-colors"></div>
                         <div className="relative z-10">
-                            <h5 className="font-manrope font-black text-xl mb-2 tracking-tight">Institutional Survey</h5>
+                            <h5 className="font-headline font-black text-xl mb-2 tracking-tight">Institutional Survey</h5>
                             <p className="text-xs text-blue-100/60 font-medium leading-relaxed">Ensure patient completes satisfaction telemetry via the terminal bedside tablet before final check-out.</p>
                             <div className="mt-8 flex items-center justify-between">
                                 <span className="text-[9px] font-black uppercase tracking-[0.3em] text-blue-300">Start Digital Survey</span>
@@ -265,7 +266,7 @@ const DischargeFlow = () => {
                     </div>
                 </aside>
             </div>
-        </div>
+        </div></DashboardLayout>
     );
 };
 

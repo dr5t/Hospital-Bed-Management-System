@@ -1,11 +1,12 @@
 import React from 'react';
+import DashboardLayout from '../components/DashboardLayout';
 import { motion } from 'framer-motion';
 
 const MetricCard = ({ label, value, indicator, subtext, colorClass }) => (
     <div className="bg-surface-container-low rounded-2xl p-6 shadow-sm border border-outline-variant/10">
         <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-4">{label}</p>
         <div className="flex items-baseline gap-2">
-            <span className={`font-manrope text-4xl font-black ${colorClass || 'text-primary'}`}>{value}</span>
+            <span className={`font-headline text-4xl font-black ${colorClass || 'text-primary'}`}>{value}</span>
             {indicator && <span className="material-symbols-outlined text-tertiary text-xl">{indicator}</span>}
         </div>
         {subtext && <p className="text-xs mt-2 text-on-surface-variant font-medium">{subtext}</p>}
@@ -53,11 +54,11 @@ const StaffRoster = () => {
     ];
 
     return (
-        <div className="space-y-8 max-w-7xl mx-auto">
+        <DashboardLayout><div className="space-y-8 max-w-7xl mx-auto">
 
             <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
                 <div>
-                    <h2 className="font-manrope font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
+                    <h2 className="font-headline font-black text-3xl text-primary tracking-tighter">Staff Roster</h2>
                     <p className="text-on-surface-variant mt-1 font-bold text-sm uppercase tracking-widest opacity-70">Managing ICU Ward - North Wing - April 22, 2026</p>
                 </div>
                 <button className="px-8 py-3.5 btn-neon-flow horizon-gradient text-white rounded-2xl">
@@ -85,7 +86,7 @@ const StaffRoster = () => {
                 <div className="bg-surface-container-low rounded-2xl p-6 shadow-sm border border-outline-variant/10">
                     <p className="text-[10px] font-black text-on-surface-variant uppercase tracking-[0.2em] mb-4">Active Doctors</p>
                     <div className="flex items-baseline gap-2">
-                        <span className="font-manrope text-4xl font-black text-on-surface">12</span>
+                        <span className="font-headline text-4xl font-black text-on-surface">12</span>
                         <span className="text-on-surface-variant text-[10px] font-black uppercase tracking-widest opacity-60">/ 14 scheduled</span>
                     </div>
                     <div className="flex -space-x-2 mt-4">
@@ -103,7 +104,7 @@ const StaffRoster = () => {
                         <div className="w-10 h-10 rounded-full bg-error/10 flex items-center justify-center text-error animate-pulse">
                             <span className="material-symbols-outlined text-2xl" style={{ fontVariationSettings: "'FILL' 1" }}>warning</span>
                         </div>
-                        <span className="font-manrope text-sm font-black text-on-error-container leading-tight">Night Shift (22:00)<br/>2 Nurses Required</span>
+                        <span className="font-headline text-sm font-black text-on-error-container leading-tight">Night Shift (22:00)<br/>2 Nurses Required</span>
                     </div>
                 </div>
             </div>
@@ -111,7 +112,7 @@ const StaffRoster = () => {
             <div className="bg-white dark:bg-slate-900 rounded-2xl overflow-hidden shadow-sm border border-outline-variant/10">
                 <div className="p-6 bg-surface-container/50 flex flex-col md:flex-row justify-between items-center gap-4">
                     <div className="flex items-center gap-8">
-                        <h3 className="font-manrope font-black text-lg tracking-tight">Shift Timeline</h3>
+                        <h3 className="font-headline font-black text-lg tracking-tight">Shift Timeline</h3>
                         <div className="flex bg-white dark:bg-slate-800 rounded-full p-1 border border-outline-variant/10 shadow-sm">
                             <button className="px-5 py-1.5 text-[10px] rounded-full btn-neon-flow bg-primary text-white shadow-lg shadow-primary/20 transition-all">Daily</button>
                             <button className="px-5 py-1.5 text-[10px] rounded-full btn-neon-flow text-on-surface-variant transition-all">Weekly</button>
@@ -196,7 +197,7 @@ const StaffRoster = () => {
 
             <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <div className="lg:col-span-2 space-y-6">
-                    <h4 className="font-manrope font-black text-2xl flex items-center gap-3 tracking-tight">
+                    <h4 className="font-headline font-black text-2xl flex items-center gap-3 tracking-tight">
                         <span className="p-2 bg-primary/10 rounded-xl">
                             <span className="material-symbols-outlined text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>analytics</span>
                         </span>
@@ -209,14 +210,14 @@ const StaffRoster = () => {
                                 <circle className="text-primary" cx="80" cy="80" fill="transparent" r="72" stroke="currentColor" strokeDasharray="452" strokeDashoffset="54" strokeWidth="12" strokeLinecap="round" />
                             </svg>
                             <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                <span className="font-manrope font-black text-4xl text-primary">88%</span>
+                                <span className="font-headline font-black text-4xl text-primary">88%</span>
                                 <span className="text-[10px] font-black uppercase tracking-[0.2em] text-on-surface-variant opacity-60">System Load</span>
                             </div>
                         </div>
                         <div className="flex-1 grid grid-cols-2 gap-8 w-full">
                             <div className="space-y-1">
                                 <p className="text-[11px] font-black text-on-surface-variant/60 uppercase tracking-widest">Available Beds</p>
-                                <p className="text-3xl font-black font-manrope text-primary tracking-tighter">06 Units</p>
+                                <p className="text-3xl font-black font-headline text-primary tracking-tighter">06 Units</p>
                             </div>
                             <div className="space-y-1">
                                 <p className="text-[11px] font-black text-on-surface-variant/60 uppercase tracking-widest">Patient Acuity</p>
@@ -235,7 +236,7 @@ const StaffRoster = () => {
                 </div>
 
                 <div className="space-y-6">
-                    <h4 className="font-manrope font-black text-2xl flex items-center gap-3 tracking-tight">
+                    <h4 className="font-headline font-black text-2xl flex items-center gap-3 tracking-tight">
                         <span className="p-2 bg-tertiary-fixed text-tertiary rounded-xl">
                             <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>person_search</span>
                         </span>
@@ -270,7 +271,7 @@ const StaffRoster = () => {
                     </div>
                 </div>
             </div>
-        </div>
+        </div></DashboardLayout>
     );
 };
 
