@@ -6,15 +6,15 @@ import { useAuth } from '../context/AuthContext';
 const Login = () => {
     const navigate = useNavigate();
     const { login, user, loading } = useAuth();
-
-    if (!loading && user) {
-        return <Navigate to="/dashboard" />;
-    }
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
+
+    if (!loading && user) {
+        return <Navigate to="/dashboard" />;
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
