@@ -311,7 +311,7 @@ const LandingPage = () => {
                       <img
                         className="w-16 h-16 rounded-full object-cover border-2 border-white/40"
                         alt="Dr. Hardik Arora"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0XB_KeGmvxehVJIw5ikupbNfYooO0BL73n32N94pBZRPUxTYSsXv0ZFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA"
+                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0XB_KeGmvxehVJIw5ikupbNfYooO0BL73n32N94pBZRPUxTYSsXv0ZFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA?v=2"
                       />
                     <div className="text-left">
                       <p className="text-on-primary font-bold">Dr. Hardik Arora</p>

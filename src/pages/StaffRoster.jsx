@@ -33,7 +33,7 @@ const StaffRoster = () => {
             color: "bg-secondary-container text-on-secondary-container",
             span: 5,
             offset: 1,
-            avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuCp7GBvWMXCd_fjHL_vKQhFG5q3wP679TGbMMGMtNmOF0x0s_99RA3BnVX8qEfaEfVhxeM2H3PTQshfl2diS9VXHwoOPB1n6t1BkcqIJ1NT3RdmeKxJsAuUFg5O5cbKiMuRfS-ZrhpIHnlnURLW7sYOB8Oap6yf7vVZAyYp2mzx-xV4yaKzNBf-If26_eDAbGsGo2PUrq9T1zjhKIL2TvMCEEliXyK2lRCoDERTyMUrcgn_Ol04wlM3qc0FIG9VWmimsmw29V-0dk87"
+            avatar: "https://lh3.googleusercontent.com/aida-public/AB6AXuAK7lAkXO2n6X3CYhj2gmw8G6SEpSAX3VkdDqy9IGrhn9HoPyGCEl-vSVsavKDkeyZfzR3LuldZrIID4WL_08UcmNLjWfqcpnR2YqvC5Q_ARn3_GjnsXZlxtDTVDbKPTAYO9IxKEK2UHdGckf8pBbG6co0-AB_Hv9MR74pwLxzEq3X59iuX3j0WFhRD6dv55P9bAjKAI4kKrigNmuZFf2C7w9rA?v=2"
         },
         {
             name: "Dr. Himanshu Thorne",
