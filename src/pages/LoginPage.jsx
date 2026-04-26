@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate, Link } from 'react-router-dom';
+import { useNavigate, Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const LoginPage = () => {
@@ -7,8 +7,18 @@ const LoginPage = () => {
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
     const [showResend, setShowResend] = useState(false);
-    const { login, loginWithGoogle, resendVerification } = useAuth();
+    const { login, loginWithGoogle, resendVerification, user, loading } = useAuth();
     const navigate = useNavigate();
+
+    if (!loading && user) {
+        if (user.role === 'admin' || user.role === 'superadmin') {
+            return <Navigate to="/admin" />;
+        } else if (user.role === 'user') {
+            return <Navigate to="/nearby" />;
+        } else {
+            return <Navigate to="/dashboard" />;
+        }
+    }
 
     const handleSubmit = async (e) => {
         e.preventDefault();
