@@ -8,7 +8,6 @@ const Register = () => {
     const { register, user } = useAuth();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
-    const [success, setSuccess] = useState(false);
     const [role, setRole] = useState('user');
     const [showPassword, setShowPassword] = useState(false);
     const [formData, setFormData] = useState({
@@ -44,7 +43,6 @@ const Register = () => {
         const res = await register(formData.email, formData.password, userData);
 
         if (res.success) {
-            setSuccess(true);
             setLoading(false);
         } else {
             setError(res.message);
@@ -122,6 +120,12 @@ const Register = () => {
                             <h3 className="font-headline text-4xl font-black text-primary tracking-tighter uppercase leading-none mb-3">Create Account</h3>
                             <p className="text-on-surface-variant font-medium text-sm tracking-wide">Step into your new institutional command center.</p>
                         </div>
+
+                        {error && (
+                            <div className="mb-6 p-4 bg-error-container/20 text-error text-xs font-bold rounded-xl text-left border border-error/10">
+                                {error}
+                            </div>
+                        )}
 
                         <form onSubmit={handleSubmit} className="space-y-8">
 

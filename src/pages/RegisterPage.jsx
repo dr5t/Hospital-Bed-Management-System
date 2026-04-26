@@ -8,6 +8,7 @@ const RegisterPage = () => {
     const [confirmPassword, setConfirmPassword] = useState('');
     const [name, setName] = useState('');
     const [role, setRole] = useState('user');
+    const [hospitalName, setHospitalName] = useState('');
     const [hospitalId, setHospitalId] = useState('');
     const [error, setError] = useState('');
     const [verificationSent, setVerificationSent] = useState(false);
