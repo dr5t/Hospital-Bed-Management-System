@@ -5,12 +5,33 @@ import SkeletonLoader from '../components/SkeletonLoader';
 
 const ResourceHub = () => {
     const [isLoading, setIsLoading] = useState(true);
+    const [microProgress, setMicroProgress] = useState(85);
+    const [microStatus, setMicroStatus] = useState('85% COMPLETE');
+    const [isValidating, setIsValidating] = useState(false);
 
     useEffect(() => {
         const timer = setTimeout(() => setIsLoading(false), 1500);
         return () => clearTimeout(timer);
     }, []);
-
+    const handleValidation = () => {
+        setIsValidating(true);
+        setMicroStatus('ANALYZING...');
+        
+        let current = microProgress;
+        const interval = setInterval(() => {
+            current += Math.floor(Math.random() * 5) + 1;
+            if (current >= 100) {
+                current = 100;
+                setMicroProgress(100);
+                setMicroStatus('VALIDATION COMPLETE');
+                setIsValidating(false);
+                clearInterval(interval);
+            } else {
+                setMicroProgress(current);
+                setMicroStatus(`${current}% COMPLETE`);
+            }
+        }, 150);
+    };
     return (
         <div className="bg-surface text-on-surface min-h-screen font-body">
 
@@ -166,18 +187,25 @@ const ResourceHub = () => {
                                         <div className="mt-8">
                                             <div className="flex justify-between text-[10px] font-black text-on-surface-variant tracking-widest mb-3 uppercase">
                                                 <span className="opacity-40 tracking-[0.3em]">Reading Horizon</span>
-                                                <span className="text-primary">85% COMPLETE</span>
+                                                <span className={microStatus === 'VALIDATION COMPLETE' ? 'text-tertiary' : 'text-primary'}>{microStatus}</span>
                                             </div>
                                             <div className="w-full bg-surface-container-high h-2.5 rounded-full overflow-hidden shadow-inner p-0.5">
                                                 <motion.div
-                                                    initial={{ width: '0%' }}
-                                                    animate={{ width: '85%' }}
-                                                    transition={{ duration: 1.5, ease: "easeOut" }}
-                                                    className="bg-primary h-full rounded-full shadow-sm"
+                                                    initial={{ width: '85%' }}
+                                                    animate={{ width: `${microProgress}%` }}
+                                                    className={`${microStatus === 'VALIDATION COMPLETE' ? 'bg-tertiary' : 'bg-primary'} h-full rounded-full shadow-sm transition-all duration-300`}
                                                 />
                                             </div>
                                         </div>
-                                        <motion.button whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} onClick={() => alert("Validation check triggered successfully!")} className="btn-neon-flow w-full mt-6 py-4 text-primary font-black text-[10px] uppercase tracking-widest border-2 border-primary/10 hover:border-primary/30 rounded-2xl bg-surface-container-low transition-colors">Resume Validation</motion.button>
+                                        <motion.button 
+                                            whileHover={{ scale: 1.02 }} 
+                                            whileTap={{ scale: 0.98 }} 
+                                            onClick={handleValidation}
+                                            disabled={isValidating || microProgress === 100}
+                                            className={`btn-neon-flow w-full mt-6 py-4 font-black text-[10px] uppercase tracking-widest border-2 rounded-2xl bg-surface-container-low transition-colors ${microProgress === 100 ? 'border-tertiary/20 text-tertiary' : 'border-primary/10 text-primary hover:border-primary/30'}`}
+                                        >
+                                            {microProgress === 100 ? 'Review Final Report' : (isValidating ? 'Validating...' : 'Resume Validation')}
+                                        </motion.button>
                                     </>
                                 )}
                             </motion.div>
@@ -203,7 +231,42 @@ const ResourceHub = () => {
                 </section>
 
                 <section className="mt-24">
-                    <h2 className="text-2xl font-black font-headline text-on-surface mb-10 uppercase tracking-tight px-2 font-headline">Asset Directories</h2>
+                    <div className="flex items-end justify-between px-2 mb-10">
+                        <div>
+                            <h2 className="text-2xl font-black font-headline text-on-surface uppercase tracking-tight">Featured Documentation</h2>
+                            <p className="text-on-surface-variant font-bold text-xs uppercase tracking-widest opacity-40 mt-1">Direct access to critical manuals and clinical SOPs</p>
+                        </div>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        {[
+                            { title: 'Ventilator V4-Elite User Manual', type: 'Manual', size: '12.4 MB', updated: '2h ago' },
+                            { title: 'Infection Control Protocol v9.2', type: 'Protocol', size: '4.8 MB', updated: '1d ago' },
+                            { title: 'MRI Calibration Workflow 2026', type: 'Manual', size: '22.1 MB', updated: '5h ago' },
+                            { title: 'Pediatric Emergency Dosage Chart', type: 'Clinical', size: '1.2 MB', updated: 'Recently' },
+                        ].map((doc, i) => (
+                            <motion.div
+                                key={i}
+                                whileHover={{ x: 10 }}
+                                className="bg-white rounded-3xl p-6 flex items-center gap-6 border border-white/60 shadow-lg shadow-blue-900/5 group cursor-pointer"
+                            >
+                                <div className="w-16 h-16 bg-surface-container-high rounded-2xl flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                                    <span className="material-symbols-outlined text-3xl">description</span>
+                                </div>
+                                <div className="flex-1 text-left">
+                                    <div className="flex items-center gap-3 mb-1">
+                                        <h6 className="font-bold text-on-surface group-hover:text-primary transition-colors">{doc.title}</h6>
+                                        <span className="bg-surface-container-highest text-[8px] font-black px-2 py-0.5 rounded-md uppercase tracking-widest opacity-60">{doc.type}</span>
+                                    </div>
+                                    <p className="text-[10px] font-bold text-on-surface-variant uppercase tracking-widest opacity-40">Size: {doc.size} • Updated {doc.updated}</p>
+                                </div>
+                                <span className="material-symbols-outlined text-outline group-hover:text-primary transition-colors">download</span>
+                            </motion.div>
+                        ))}
+                    </div>
+                </section>
+
+                <section className="mt-24">
+                    <h2 className="text-2xl font-black font-headline text-on-surface mb-10 uppercase tracking-tight px-2">Asset Directories</h2>
                     <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
                         {isLoading ? (
                             Array.from({ length: 6 }).map((_, i) => <SkeletonLoader key={i} className="h-32 !rounded-[2rem]" />)
