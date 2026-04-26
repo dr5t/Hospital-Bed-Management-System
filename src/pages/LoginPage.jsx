@@ -5,28 +5,51 @@ import { useAuth } from '../context/AuthContext';
 const LoginPage = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-    const { login } = useAuth();
+    const [showResend, setShowResend] = useState(false);
+    const { login, loginWithGoogle, resendVerification } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
+        setShowResend(false);
         try {
             const res = await login(email, password);
             if (res.success) {
-                if (res.user.role === 'admin' || res.user.role === 'superadmin') {
-                    navigate('/admin');
-                } else if (res.user.role === 'user') {
-                    navigate('/nearby');
-                } else {
-                    navigate('/dashboard');
-                }
+                handleRedirect(res.user);
+            } else if (res.message === 'VERIFICATION_REQUIRED') {
+                setError('Email not verified. Please check your inbox for the verification link.');
+                setShowResend(true);
             } else {
                 setError(res.message || 'Invalid credentials.');
             }
-        } catch (err) {
+        } catch {
             setError('System error. Please try again.');
         }
+    };
+
+    const handleGoogleLogin = async () => {
+        const res = await loginWithGoogle();
+        if (res.success) {
+            handleRedirect(res.user);
+        } else {
+            setError(res.message);
+        }
+    };
+
+    const handleRedirect = (user) => {
+        if (user.role === 'admin' || user.role === 'superadmin') {
+            navigate('/admin');
+        } else if (user.role === 'user') {
+            navigate('/nearby');
+        } else {
+            navigate('/dashboard');
+        }
+    };
+
+    const handleResend = async () => {
+        await resendVerification();
+        alert('Verification email resent!');
     };
 
     return (
@@ -80,8 +103,13 @@ const LoginPage = () => {
                         </div>
 
                         {error && (
-                            <div className="mb-6 p-4 bg-error-container text-error text-xs font-bold rounded-xl animate-in fade-in slide-in-from-top-2">
+                            <div className="mb-6 p-4 bg-error-container text-error text-xs font-bold rounded-xl animate-in fade-in slide-in-from-top-2 text-left">
                                 {error}
+                                {showResend && (
+                                    <button onClick={handleResend} className="block mt-2 text-primary hover:underline uppercase tracking-widest text-[10px]">
+                                        Resend Link?
+                                    </button>
+                                )}
                             </div>
                         )}
 
@@ -132,6 +160,24 @@ const LoginPage = () => {
                                 type="submit"
                             >
                                 Authenticate Securely
+                            </button>
+
+                            <div className="relative py-4">
+                                <div className="absolute inset-0 flex items-center">
+                                    <div className="w-full border-t border-outline-variant/20"></div>
+                                </div>
+                                <div className="relative flex justify-center text-[10px] font-black uppercase tracking-[0.2em] text-outline">
+                                    <span className="bg-white/70 px-4">OR CONTINUE WITH</span>
+                                </div>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleGoogleLogin}
+                                className="w-full py-4 bg-white border border-outline-variant/30 rounded-xl flex items-center justify-center gap-3 hover:bg-surface-container-low transition-all shadow-sm"
+                            >
+                                <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google" className="w-5 h-5" />
+                                <span className="text-xs font-black text-on-surface uppercase tracking-widest">Medical ID (Google)</span>
                             </button>
                         </form>
 

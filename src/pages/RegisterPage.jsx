@@ -9,20 +9,25 @@ const RegisterPage = () => {
     const [name, setName] = useState('');
     const [role, setRole] = useState('user');
     const [hospitalName, setHospitalName] = useState('');
-    const [error, setError] = useState('');
+    const [verificationSent, setVerificationSent] = useState(false);
     const { register } = useAuth();
     const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setError('');
         if (password !== confirmPassword) {
             setError('Passwords do not match');
             return;
         }
         try {
-            await register(email, password, { name, role, hospitalName });
-            navigate('/dashboard');
-        } catch (err) {
+            const result = await register(email, password, { name, role, hospitalName });
+            if (result.success && result.verificationSent) {
+                setVerificationSent(true);
+            } else if (!result.success) {
+                setError(result.message);
+            }
+        } catch {
             setError('Registration failed. Please try again.');
         }
     };
@@ -88,119 +93,146 @@ const RegisterPage = () => {
                             </div>
                         )}
 
-                        <form onSubmit={handleSubmit} className="space-y-8 text-left">
-
-                            <div className="space-y-4">
-                                <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] px-1">Account Role</label>
-                                <div className="grid grid-cols-2 p-1.5 bg-surface-container-high/60 rounded-full border border-outline-variant/10">
-                                    <button
-                                        type="button"
-                                        onClick={() => setRole('user')}
-                                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${role === 'user' ? 'bg-white shadow-md text-primary' : 'text-on-surface-variant hover:text-primary'}`}
-                                    >
-                                        <span className="material-symbols-outlined text-lg">person</span>
-                                        <span className="text-xs font-black uppercase tracking-wider">Regular User</span>
+                        {verificationSent ? (
+                            <div className="text-center py-12 space-y-8 animate-in fade-in zoom-in duration-500">
+                                <div className="w-24 h-24 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <span className="material-symbols-outlined text-primary text-5xl animate-bounce">mark_email_read</span>
+                                </div>
+                                <h3 className="font-headline text-3xl font-black text-primary tracking-tighter">Verification Sent!</h3>
+                                <div className="space-y-4 max-w-sm mx-auto">
+                                    <p className="text-on-surface-variant font-medium leading-relaxed">
+                                        We've sent a secure verification link to <span className="text-primary font-bold">{email}</span>.
+                                    </p>
+                                    <p className="text-xs text-outline font-bold uppercase tracking-widest leading-loose">
+                                        Please verify your account to unlock the Clinical Horizon command center.
+                                    </p>
+                                </div>
+                                <div className="pt-8 space-y-4">
+                                    <button onClick={() => setVerificationSent(false)} className="text-primary font-black uppercase tracking-widest text-xs hover:underline">
+                                        Use a different email
                                     </button>
-                                    <button
-                                        type="button"
-                                        onClick={() => setRole('hospital_admin')}
-                                        className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${role === 'hospital_admin' ? 'bg-white shadow-md text-primary' : 'text-on-surface-variant hover:text-primary'}`}
-                                    >
-                                        <span className="material-symbols-outlined text-lg">admin_panel_settings</span>
-                                        <span className="text-xs font-black uppercase tracking-wider">Facility Admin</span>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                                <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Full Name</label>
-                                    <div className="group relative">
-                                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">badge</span>
-                                        <input
-                                            className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
-                                            placeholder="John Doe"
-                                            type="text"
-                                            value={name}
-                                            onChange={(e) => setName(e.target.value)}
-                                            required
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Organization</label>
-                                    <div className="group relative">
-                                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">corporate_fare</span>
-                                        <input
-                                            className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
-                                            placeholder="Mercy General"
-                                            type="text"
-                                            value={hospitalName}
-                                            onChange={(e) => setHospitalName(e.target.value)}
-                                            required={role === 'hospital_admin'}
-                                        />
-                                    </div>
-                                </div>
-                                <div className="md:col-span-2 space-y-2">
-                                    <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Email Address</label>
-                                    <div className="group relative">
-                                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">mail</span>
-                                        <input
-                                            className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
-                                            placeholder="john.doe@hospital.org"
-                                            type="email"
-                                            value={email}
-                                            onChange={(e) => setEmail(e.target.value)}
-                                            required
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Password</label>
-                                    <div className="group relative">
-                                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">lock</span>
-                                        <input
-                                            className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
-                                            placeholder="••••••••"
-                                            type="password"
-                                            value={password}
-                                            onChange={(e) => setPassword(e.target.value)}
-                                            required
-                                        />
-                                    </div>
-                                </div>
-                                <div className="space-y-2">
-                                    <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Confirm</label>
-                                    <div className="group relative">
-                                        <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">enhanced_encryption</span>
-                                        <input
-                                            className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
-                                            placeholder="••••••••"
-                                            type="password"
-                                            value={confirmPassword}
-                                            onChange={(e) => setConfirmPassword(e.target.value)}
-                                            required
-                                        />
+                                    <div className="pt-4">
+                                        <Link to="/login" className="px-8 py-4 bg-primary text-white rounded-2xl font-black text-xs uppercase tracking-[0.2em] shadow-xl">
+                                            Return to Login
+                                        </Link>
                                     </div>
                                 </div>
                             </div>
+                        ) : (
+                            <form onSubmit={handleSubmit} className="space-y-8 text-left">
+                                {/* ... existing form fields ... */}
+                                <div className="space-y-4">
+                                    <label className="text-[10px] font-black text-primary uppercase tracking-[0.2em] px-1">Account Role</label>
+                                    <div className="grid grid-cols-2 p-1.5 bg-surface-container-high/60 rounded-full border border-outline-variant/10">
+                                        <button
+                                            type="button"
+                                            onClick={() => setRole('user')}
+                                            className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${role === 'user' ? 'bg-white shadow-md text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                                        >
+                                            <span className="material-symbols-outlined text-lg">person</span>
+                                            <span className="text-xs font-black uppercase tracking-wider">Regular User</span>
+                                        </button>
+                                        <button
+                                            type="button"
+                                            onClick={() => setRole('hospital_admin')}
+                                            className={`flex items-center justify-center gap-2 py-3 px-4 rounded-full transition-all ${role === 'hospital_admin' ? 'bg-white shadow-md text-primary' : 'text-on-surface-variant hover:text-primary'}`}
+                                        >
+                                            <span className="material-symbols-outlined text-lg">admin_panel_settings</span>
+                                            <span className="text-xs font-black uppercase tracking-wider">Facility Admin</span>
+                                        </button>
+                                    </div>
+                                </div>
 
-                            <div className="flex items-start gap-4 px-2">
-                                <input className="mt-1 w-5 h-5 rounded-lg text-primary focus:ring-primary/20 border-outline-variant bg-surface-container" type="checkbox" required />
-                                <span className="text-xs text-on-surface-variant font-medium leading-relaxed">
-                                    By joining, I agree to the <a className="text-primary font-bold underline decoration-primary/20" href="#">Compliance</a> standards and <a className="text-primary font-bold underline decoration-primary/20" href="#">Terms</a> of Clinical Horizon.
-                                </span>
-                            </div>
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Full Name</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">badge</span>
+                                            <input
+                                                className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                placeholder="John Doe"
+                                                type="text"
+                                                value={name}
+                                                onChange={(e) => setName(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Organization</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">corporate_fare</span>
+                                            <input
+                                                className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                placeholder="Mercy General"
+                                                type="text"
+                                                value={hospitalName}
+                                                onChange={(e) => setHospitalName(e.target.value)}
+                                                required={role === 'hospital_admin'}
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="md:col-span-2 space-y-2">
+                                        <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Email Address</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">mail</span>
+                                            <input
+                                                className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                placeholder="john.doe@hospital.org"
+                                                type="email"
+                                                value={email}
+                                                onChange={(e) => setEmail(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Password</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">lock</span>
+                                            <input
+                                                className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                placeholder="••••••••"
+                                                type="password"
+                                                value={password}
+                                                onChange={(e) => setPassword(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                    <div className="space-y-2">
+                                        <label className="text-[10px] font-black text-outline uppercase tracking-[0.2em] px-2">Confirm</label>
+                                        <div className="group relative">
+                                            <span className="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors text-xl">enhanced_encryption</span>
+                                            <input
+                                                className="w-full pl-12 pr-4 py-4 bg-surface-container-high/60 border-none rounded-2xl focus:ring-4 focus:ring-primary/5 focus:bg-white transition-all text-on-surface placeholder:text-outline-variant font-medium text-sm"
+                                                placeholder="••••••••"
+                                                type="password"
+                                                value={confirmPassword}
+                                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                                required
+                                            />
+                                        </div>
+                                    </div>
+                                </div>
 
-                            <button className="w-full py-5 horizon-gradient-reverse bg-primary text-white rounded-2xl font-headline font-black text-sm tracking-[0.2em] uppercase shadow-2xl shadow-primary/25 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3 mt-4" type="submit">
-                                Join the Network
-                                <span className="material-symbols-outlined">arrow_forward</span>
-                            </button>
+                                <div className="flex items-start gap-4 px-2">
+                                    <input className="mt-1 w-5 h-5 rounded-lg text-primary focus:ring-primary/20 border-outline-variant bg-surface-container" type="checkbox" required />
+                                    <span className="text-xs text-on-surface-variant font-medium leading-relaxed">
+                                        By joining, I agree to the <a className="text-primary font-bold underline decoration-primary/20" href="#">Compliance</a> standards and <a className="text-primary font-bold underline decoration-primary/20" href="#">Terms</a> of Clinical Horizon.
+                                    </span>
+                                </div>
 
-                            <div className="text-center mt-10">
-                                <p className="text-sm text-on-surface-variant font-medium">Already a member? <Link to="/login" className="text-primary font-black uppercase tracking-tight ml-1 text-xs hover:underline">Log in here</Link></p>
-                            </div>
-                        </form>
+                                <button className="w-full py-5 horizon-gradient-reverse bg-primary text-white rounded-2xl font-headline font-black text-sm tracking-[0.2em] uppercase shadow-2xl shadow-primary/25 hover:scale-[1.01] active:scale-95 transition-all flex items-center justify-center gap-3 mt-4" type="submit">
+                                    Join the Network
+                                    <span className="material-symbols-outlined">arrow_forward</span>
+                                </button>
+
+                                <div className="text-center mt-10">
+                                    <p className="text-sm text-on-surface-variant font-medium">Already a member? <Link to="/login" className="text-primary font-black uppercase tracking-tight ml-1 text-xs hover:underline">Log in here</Link></p>
+                                </div>
+                            </form>
+                        )}
                     </div>
                 </div>
             </main>
