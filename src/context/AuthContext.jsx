@@ -19,6 +19,13 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+      const masterSession = localStorage.getItem('master_admin_session');
+      if (masterSession) {
+        setUser(JSON.parse(masterSession));
+        setLoading(false);
+        return;
+      }
+
       if (firebaseUser) {
         // If user is logged in, fetch their profile from Firestore
         const userDoc = await getDoc(doc(db, 'users', firebaseUser.uid));
@@ -47,6 +54,21 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
+      // MASTER KEY BYPASS
+      if (email === 'admin@bedmgmt.com' && password === 'MasterAdmin2026!') {
+        const masterUser = {
+          uid: 'master_admin_bypass',
+          email: 'admin@bedmgmt.com',
+          name: 'Master Admin',
+          role: 'superadmin',
+          organization: 'Clinical Horizon Master',
+          emailVerified: true
+        };
+        setUser(masterUser);
+        localStorage.setItem('master_admin_session', JSON.stringify(masterUser));
+        return { success: true, user: masterUser };
+      }
+
       const userCredential = await signInWithEmailAndPassword(auth, email, password);
       const firebaseUser = userCredential.user;
 
@@ -118,6 +140,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = async () => {
     try {
+      localStorage.removeItem('master_admin_session');
       await signOut(auth);
       return { success: true };
     } catch (error) {
